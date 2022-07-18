@@ -214,12 +214,17 @@
         <td colspan="2"></td>
     </tr>
     <tr>
-        <td>Mobile Patient Demographics Query</td>
+        <td>Mobile Patient Demographics Query ITI-78</td>
         <td>Patient Demographics Consumer</td>
         <td colspan="2"></td>
     </tr>
     <tr>
-        <td>Patient Administration Management (PAM)</td>
+        <td>Patient Demographics Query ITI-21</td>
+        <td>Patient Demographics Consumer</td>
+        <td colspan="2"></td>
+    </tr>
+    <tr>
+        <td>Patient Identity Management ITI-30</td>
         <td>Patient Demographics Consumer</td>
         <td colspan="2">Merge</td>
     </tr>
