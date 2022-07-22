@@ -21,13 +21,6 @@
 - [Version 5.14.x](https://cdn.githubraw.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.14/index.html)
 - [Version 5.13.x](https://cdn.githubraw.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.13/index.html)
 - [Version 5.12.x](https://cdn.githubraw.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.12/index.html)
-- [Version 5.11.x](https://cdn.githubraw.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.11-2/index.html)
-- [Version 5.10.x](https://cdn.githubraw.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.10/index.html)
-- [Version 5.9.x](https://cdn.githubraw.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.9/index.html)
-- [Version 5.8.x](https://cdn.githubraw.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.8/index.html)
-- [Version 5.7.x](https://cdn.githubraw.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.7/index.html)
-- [Version 5.6.x](https://cdn.githubraw.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.6/index.html)
-- [Version 5.5.x](https://cdn.githubraw.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.5/index.html)
 
 ## SQL Scripts for PostgreSQL
 - [create-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/create-psql.sql)
