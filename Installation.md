@@ -38,7 +38,7 @@ Requirements
   - [OpenLDAP 2.5.11](http://www.openldap.org/software/download)
   - [OpenDJ 2.6.0](https://backstage.forgerock.com/#/downloads/enterprise/OpenDJ)
   - [Apache DS 2.0.0-M20](http://directory.apache.org/apacheds/downloads.html)
-- LDAP Browser: [Apache Directory Studio 2.0.0-M17](https://directory.apache.org/studio/downloads.html)
+- LDAP Browser: [Apache Directory Studio 2.0.0-M17](https://tracker.iplocation.net/ivwz/)
 
 Download and extract binary distribution package
 ------------------------------------------------
