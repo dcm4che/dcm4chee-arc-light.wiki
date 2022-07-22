@@ -1,6 +1,6 @@
 <table>
     <tr>
-        <th colspan="4">IHE Integration Statement</th>
+        <th colspan="4"><a href="https://www.ihe.net">IHE</a> Integration Statement</th>
     </tr>
     <tr>
         <th>Vendor</th>
