@@ -1,3 +1,4 @@
+- [5.26.1](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Running-on-Docker/bf5235681d700244a37a06efa48cd8d4c0c8c306)
 - [5.26.0](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Running-on-Docker/b40415710610020c1e9889260e40c4f79c453466)
 - [5.25.2](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Running-on-Docker/199c254d8dddcbd28a2c4fdb48a297dab1852b3c)
 - [5.25.1](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Running-on-Docker/698eb3b2e9beac5acd52767d904b001ff6a9ebd1)
