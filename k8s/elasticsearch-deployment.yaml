@@ -32,8 +32,8 @@ spec:
               value: X-Requested-With,Content-Length,Content-Type,Authorization
             - name: discovery.type
               value: single-node
-            - name: TAKE_FILE_OWNERSHIP
-              value: "1"
+            - name: xpack.security.enabled
+              value: "false"
           ports:
             - containerPort: 9200
             - containerPort: 9300
