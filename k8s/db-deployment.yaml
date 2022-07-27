@@ -20,7 +20,7 @@ spec:
         kubernetes.io/hostname: gunter-nb
       containers:
         - name: db
-          image: dcm4che/postgres-dcm4chee:14.2-26
+          image: dcm4che/postgres-dcm4chee:14.4-27
           envFrom:
             - secretRef:
                 name: postgres-secret

@@ -20,7 +20,7 @@ spec:
         kubernetes.io/hostname: gunter-nb
       containers:
         - name: logstash
-          image: dcm4che/logstash-dcm4chee:7.17.0-14
+          image: dcm4che/logstash-dcm4chee:8.3.2-14
           ports:
             - containerPort: 12201
               protocol: UDP

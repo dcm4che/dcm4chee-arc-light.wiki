@@ -20,7 +20,7 @@ spec:
         kubernetes.io/hostname: gunter-nb
       containers:
         - name: kibana
-          image: kibana:7.17.0
+          image: kibana:8.3.2
           ports:
             - containerPort: 5601
           volumeMounts:

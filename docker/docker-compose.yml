@@ -1,7 +1,7 @@
 version: "3.5"
 services:
   elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.0
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.3.2
     logging:
       driver: json-file
       options:
@@ -22,13 +22,13 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro
-      - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
+      - /var/local/dcm4chee-arc/esdatadir:/usr/share/elasticsearch/data
     deploy:
       endpoint_mode: dnsrr
       placement:
         constraints: [node.hostname == elk-node]
   kibana:
-    image: docker.elastic.co/kibana/kibana:7.17.0
+    image: docker.elastic.co/kibana/kibana:8.3.2
     logging:
       driver: json-file
       options:
@@ -46,7 +46,7 @@ services:
       placement:
         constraints: [node.hostname == elk-node]
   logstash:
-    image: dcm4che/logstash-dcm4chee:7.17.0-14
+    image: dcm4che/logstash-dcm4chee:8.3.2-14
     logging:
       driver: json-file
       options:
@@ -73,7 +73,7 @@ services:
       placement:
         constraints: [node.hostname == elk-node]
   ldap:
-    image: dcm4che/slapd-dcm4chee:2.6.2-26.1
+    image: dcm4che/slapd-dcm4chee:2.6.2-27.0
     logging:
       driver: gelf
       options:
@@ -156,7 +156,7 @@ services:
       placement:
         constraints: [node.hostname == arc-node]
   db:
-    image: dcm4che/postgres-dcm4chee:14.2-26
+    image: dcm4che/postgres-dcm4chee:14.4-27
     logging:
       driver: gelf
       options:
@@ -177,7 +177,7 @@ services:
       placement:
         constraints: [node.hostname == db-node]
   arc:
-    image: dcm4che/dcm4chee-arc-psql:5.26.1-secure
+    image: dcm4che/dcm4chee-arc-psql:5.27.0-secure
     logging:
       driver: gelf
       options:

@@ -13,7 +13,7 @@ spec:
     name: elasticsearch-pvc
     namespace: default
   local:
-    path: /var/local/microk8s/elasticsearch
+    path: /var/local/microk8s/esdatadir
   nodeAffinity:
     required:
       nodeSelectorTerms:

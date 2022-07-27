@@ -20,7 +20,7 @@ spec:
         kubernetes.io/hostname: gunter-nb
       containers:
         - name: elasticsearch
-          image: elasticsearch:7.17.0
+          image: elasticsearch:8.3.2
           env:
             - name: ES_JAVA_OPTS
               value: -Xms1024m -Xmx1024m
@@ -57,5 +57,5 @@ spec:
             type: File
         - name: data
           hostPath:
-            path: /var/local/microk8s/elasticsearch
+            path: /var/local/microk8s/esdatadir
             type: DirectoryOrCreate

@@ -20,7 +20,7 @@ spec:
         kubernetes.io/hostname: gunter-nb
       containers:
         - name: ldap
-          image: dcm4che/slapd-dcm4chee:2.6.2-26.1
+          image: dcm4che/slapd-dcm4chee:2.6.2-27.0
           env:
             - name: LDAP_URLS
               value: ldap:/// ldaps:///

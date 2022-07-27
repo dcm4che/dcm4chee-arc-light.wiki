@@ -26,6 +26,19 @@ $ sudo -i
 # exit
 ```
 
+##### [Ensure that Elasticsearch has write access to bind-mounted config, data and log dirs](https://www.elastic.co/guide/en/elasticsearch/reference/8.3/docker.html#_configuration_files_must_be_readable_by_the_elasticsearch_user)
+
+If you are bind-mounting a local directory or file, it must be readable by the elasticsearch user. In addition, this user
+must have write access to the config, data and log dirs (Elasticsearch needs write access to the config directory so that
+it can generate a keystore). A good strategy is to grant group access to gid 0 for the local directory.
+
+For example, to prepare a local directory for storing data through a bind-mount:
+```
+$ sudo mkdir -p /var/local/dcm4chee-arc/esdatadir
+$ sudo chmod g+rwx /var/local/dcm4chee-arc/esdatadir
+$ sudo chgrp 0 /var/local/dcm4chee-arc/esdatadir
+```
+
 ##### Ensure that Logstash has write access to the file used to persist the fingerprint of the last audit message
 
 You have to mount the file or parent directory specified by environment variable [HASH_FILE](https://github.com/dcm4che-dockerfiles/logstash-dcm4chee#hashtree_file)
@@ -58,24 +71,24 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     $ docker run --network=dcm4chee_default --name elasticsearch \
                -e ES_JAVA_OPTS="-Xms1024m -Xmx1024m" \
-               -e TAKE_FILE_OWNERSHIP=1 \
                -e discovery.type=single-node \
+               -e xpack.security.enabled=false \
                -p 9200:9200 \
                -p 9300:9300 \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
-               -v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data \
-               -d docker.elastic.co/elasticsearch/elasticsearch:7.17.0
+               -v /var/local/dcm4chee-arc/esdatadir:/usr/share/elasticsearch/data \
+               -d docker.elastic.co/elasticsearch/elasticsearch:8.3.2
     ```
 
     `-e ES_JAVA_OPTS="-Xms1024m -Xmx1024m"` - sets the [JVM heap size used by Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/master/heap-size.html).
 
-    `-e TAKE_FILE_OWNERSHIP=1` - forces the container to [mutate the ownership of bind-mounts](https://www.elastic.co/guide/en/elasticsearch/reference/master/docker.html#_notes_for_production_use_and_defaults)
-    used for the data and log dirs to uid:gid 1000:0, providing read/write access to the Elasticsearch process as required.
-
     `-e discovery.type=single-node` - sets the discovery type to `single-node`; otherwise Elasticsearch will not start
     caused by failed [Bootstrap Checks](https://www.elastic.co/guide/en/elasticsearch/reference/master/bootstrap-checks.html)
     upon startup.
+
+    `-e xpack.security.enabled=false` - disable security features, otherwise Logstash will not be able to connect
+    to Elasticsearch via plain http.
 
     ```
     -p 9200:9200 \
@@ -90,19 +103,19 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     `/etc/timezone` on your host, you have to create one (e.g.: `$ echo "Europe/Vienna" > /etc/timezone`) before
     launching the container, otherwise the container will not start.
     
-    Bind mount `-v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data` takes care to store the data
+    Bind mount `-v /var/local/dcm4chee-arc/esdatadir:/usr/share/elasticsearch/data` takes care to store the data
     in the specified host directory. It is initialized on first container start-up if it is not already
     present in the specified host directory. That ensures that the data does not get lost on deletion and re-creation
     of the Elasticsearch container.
 
-3. ##### Start Kibana
+4. ##### Start Kibana
 
     Launch a container providing Kibana into the created network, e.g:
     ```
     $ docker run --network=dcm4chee_default --name kibana \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
-               -d docker.elastic.co/kibana/kibana:7.17.0
+               -d docker.elastic.co/kibana/kibana:8.3.2
     ```
 
     You may enable accessing Kibana from any web browser without user authentication publishing the http port of Kibana
@@ -116,7 +129,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     `/etc/timezone` on your host, you have to create one (e.g.: `$ echo "Europe/Vienna" > /etc/timezone`) before
     launching the container, otherwise the container will not start.
 
-4. ##### Start Logstash
+5. ##### Start Logstash
 
     Launch a container providing Logstash into the created network, e.g:
     ```
@@ -127,7 +140,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/logstash/filter-hashtree:/usr/share/logstash/data/filter-hashtree \
-               -d dcm4che/logstash-dcm4chee:7.17.0-14
+               -d dcm4che/logstash-dcm4chee:8.3.2-14
     ```
 
     ```
@@ -152,7 +165,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     on every re-creation of the container. **Attention:**  The file must already exist and must be writable by the
     logstash user of the container (uid=1000).
 
-5. ##### Start OpenLDAP Server
+6. ##### Start OpenLDAP Server
 
     Launch a container providing the LDAP server into the created network, e.g:
     ```
@@ -167,7 +180,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e SYSLOG_PROTOCOL=TLS \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.6.2-26.1
+               -d dcm4che/slapd-dcm4chee:2.6.2-27.0
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server)
     by 
@@ -177,7 +190,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
       LDAP server container and audit logs from the Keycloak and Archive application to the Logstash container,
       using TLS (default: UDP).
 
-6. ##### Start Keycloak Authentication Server
+7. ##### Start Keycloak Authentication Server
 
     Launch a container providing preconfigured Keycloak Authentication Server into the created network, e.g:
     ```
@@ -218,7 +231,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     - `-e KIBANA_CLIENT_SECRET=<kibana-client-secret>` - specifies client secret for _Confidential_ type _kibana_ client. 
       The same value shall be used in _oauth2-proxy_ container startup explained below.
 
-7. ##### Start PostgreSQL Server
+8. ##### Start PostgreSQL Server
 
     Launch a container providing the database server into the created network, e.g:
     ```
@@ -233,7 +246,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-               -d dcm4che/postgres-dcm4chee:14.2-26
+               -d dcm4che/postgres-dcm4chee:14.4-27
     ```
 
     which differs from [Run secured archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server)
@@ -241,7 +254,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201` -
       configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
 
-8. ##### Start Wildfly with deployed dcm4che Archive 5 application
+9. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
@@ -266,7 +279,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.26.1-secure
+               -d dcm4che/dcm4chee-arc-psql:5.27.0-secure
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
@@ -277,11 +290,11 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
       PostgreSQL **and Logstash** are listening on the specified ports.
 
-9. ##### Verify OIDC client for Archive UI in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#verify-oidc-client-for-archive-ui-in-keycloak)
+10. ##### Verify OIDC client for Archive UI in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#verify-oidc-client-for-archive-ui-in-keycloak)
 
-10. ##### Verify OIDC client for Wildfly Administration Console in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#verify-oidc-client-for-wildfly-administration-console-in-keycloak)
+11. ##### Verify OIDC client for Wildfly Administration Console in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#verify-oidc-client-for-wildfly-administration-console-in-keycloak)
 
-11. ##### Verify OIDC client for OAuth2-Proxy securing Kibana in Keycloak
+12. ##### Verify OIDC client for OAuth2-Proxy securing Kibana in Keycloak
 
     Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
     `https://<docker-host>:8843/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
@@ -308,7 +321,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     which you can/should `Regenerate Secret` and copy the new value for passing it as environment variable
     `OAUTH2_PROXY_CLIENT_SECRET` to OAuth2 Proxy container in the next step.
 
-12. ##### Start OAuth2 Proxy securing Kibana
+13. ##### Start OAuth2 Proxy securing Kibana
     
     [Oauth2-proxy can be configured via command line options, environment variables or config file (in decreasing order of precedence,
     i.e. command line options will overwrite environment variables and environment variables will overwrite configuration file settings).](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/overview/)
@@ -419,11 +432,11 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch:7.17.0
+        image: docker.elastic.co/elasticsearch/elasticsearch:8.3.2
         environment:
           ES_JAVA_OPTS: -Xms1024m -Xmx1024m
-          TAKE_FILE_OWNERSHIP: 1
           discovery.type: single-node
+          xpack.security.enabled: "false"
         logging:
           driver: json-file
           options:
@@ -434,9 +447,9 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
-          - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
+          - /var/local/dcm4chee-arc/esdatadir:/usr/share/elasticsearch/data
       kibana:
-        image: docker.elastic.co/kibana/kibana:7.17.0
+        image: docker.elastic.co/kibana/kibana:8.3.2
         logging:
           driver: json-file
           options:
@@ -447,7 +460,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       logstash:
-        image: dcm4che/logstash-dcm4chee:7.17.0-14
+        image: dcm4che/logstash-dcm4chee:8.3.2-14
         logging:
           driver: json-file
           options:
@@ -463,7 +476,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/logstash/filter-hashtree:/usr/share/logstash/data/filter-hashtree
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.2-26.1
+        image: dcm4che/slapd-dcm4chee:2.6.2-27.0
         logging:
           driver: gelf
           options:
@@ -531,7 +544,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
         depends_on:
           - keycloak
       db:
-        image: dcm4che/postgres-dcm4chee:14.2-26
+        image: dcm4che/postgres-dcm4chee:14.4-27
         logging:
           driver: gelf
           options:
@@ -547,7 +560,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.26.1-secure
+        image: dcm4che/dcm4chee-arc-psql:5.27.0-secure
         logging:
           driver: gelf
           options:

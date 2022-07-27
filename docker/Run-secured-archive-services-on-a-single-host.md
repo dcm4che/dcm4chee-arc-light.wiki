@@ -86,7 +86,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_LEGACY_LOGOUT_REDIRECT_URI=true
     ```
-    enables legacy `redirect_uri` query parameter for logout - required for logout by UI of current archive version (5.26.1).
+    enables legacy `redirect_uri` query parameter for logout - required for logout by UI of current archive version (5.27.0).
 
     If you set the environment variables `LDAP_BASE_DN`, `LDAP_ROOTPASS` for the LDAP server container, you have to set
     that environment variables also for the Keycloak container. Otherwise Keycloak will fail to connect to the LDAP
@@ -163,15 +163,15 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.26.1-secure
+               -d dcm4che/dcm4chee-arc-psql:5.27.0-secure
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     only by
     - `-e AUTH_SERVER_URL=https://<docker-host>:8843` - you have to replace _\<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
-    - `-d dcm4che/dcm4chee-arc-psql:5.26.1-secure` - to select the Docker image for the Archive with secured UI and
+    - `-d dcm4che/dcm4chee-arc-psql:5.27.0-secure` - to select the Docker image for the Archive with secured UI and
       secured RESTful services. If you want to secure the Archive UI without securing the RESTful services use
-      `-d dcm4che/dcm4chee-arc-psql:5.26.1-secure-ui` instead.
+      `-d dcm4che/dcm4chee-arc-psql:5.27.0-secure-ui` instead.
 
     If you set the environment variables `REALM_NAME` or `SSL_REQUIRED` for the Keycloak server container, you have to
     set that environment variables also for the Archive container. Otherwise the background out of band REST invocation
@@ -345,7 +345,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.2-26.1
+        image: dcm4che/slapd-dcm4chee:2.6.2-27.0
         logging:
           driver: json-file
           options:
@@ -381,7 +381,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       db:
-        image: dcm4che/postgres-dcm4chee:14.2-26
+        image: dcm4che/postgres-dcm4chee:14.4-27
         logging:
           driver: json-file
           options:
@@ -394,7 +394,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.26.1-secure
+        image: dcm4che/dcm4chee-arc-psql:5.27.0-secure
         ports:
           - "8080:8080"
           - "8443:8443"
