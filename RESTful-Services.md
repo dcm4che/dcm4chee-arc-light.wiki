@@ -1,5 +1,5 @@
 
-### [Swagger UI](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json)
+### [Swagger UI](http://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json)
 
 ## Service Classes
 - [QIDO_RS](#qido_rs)

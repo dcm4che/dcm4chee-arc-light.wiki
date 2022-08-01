@@ -1,10 +1,10 @@
 ## Overview
 
 This page briefly describes an alternative to current existing implementation of : 
-- [Retrieve studies specified in CSV from external archive](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/RetrieveStudiesCSV)
-- [Mark studies for retrieve specified in CSV from external archive](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/MarkForRetrieveStudiesCSV)
-- [Retrieve matching studies from external archive](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/QueryRetrieveMatchingStudies) 
-- [Mark matching studies for retrieve from external archive](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/QueryAndMarkMatchingStudiesForRetrieve) 
+- [Retrieve studies specified in CSV from external archive](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/MOVE-RS/RetrieveStudiesCSV)
+- [Mark studies for retrieve specified in CSV from external archive](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/MOVE-RS/MarkForRetrieveStudiesCSV)
+- [Retrieve matching studies from external archive](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/MOVE-RS/QueryRetrieveMatchingStudies) 
+- [Mark matching studies for retrieve from external archive](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/MOVE-RS/QueryAndMarkMatchingStudiesForRetrieve) 
 
 These services are currently processed by Wildfly's Java Message Service API (JMS) subsystem, which is slated to be  
 completely replaced by [Unified Worklist](http://dicom.nema.org/medical/dicom/current/output/html/part04.html#chapter_CC) 
@@ -49,7 +49,7 @@ instance UID and Patient ID with issuer in HL7CX format.
 
 ### UPS records creation for external matching studies
 
-Test [Create UPS records for external matching studies](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/UPS-RS/CreateWorkitemsForExternalMatchingStudies)
+Test [Create UPS records for external matching studies](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/UPS-RS/CreateWorkitemsForExternalMatchingStudies)
 - Select the desired UPS Template Workitem attributes received in [response](UPS-Template-Workitem#search-ups-template-workitems) 
   and create a JSON file using this dataset. This JSON file shall be sent as request payload in the invoked service.
   ````

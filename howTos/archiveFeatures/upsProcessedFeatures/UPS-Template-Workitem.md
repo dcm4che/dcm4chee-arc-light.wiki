@@ -14,7 +14,7 @@ for studies available in local as well as in external remote archives.
 
 ### Create new UPS Template Workitem
 
-As [Create new UPS Template Workitem](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/UPS-RS/CreateWorkitem) 
+As [Create new UPS Template Workitem](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/UPS-RS/CreateWorkitem) 
 service using query filter `template=true` is [yet to be implemented in UI](https://github.com/dcm4che/dcm4chee-arc-light/issues/2768), 
 use [curl](https://curl.haxx.se/) to create new UPS Template Workitem.
   
@@ -31,7 +31,7 @@ use [curl](https://curl.haxx.se/) to create new UPS Template Workitem.
 ### Search UPS Template Workitems
 
 The above created UPS Template Workitem may be used in creation / processing of further new UPS workitems. In order to 
-select such a UPS Template Workitem in those services / features [search for UPS Template Workitems](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/UPS-RS/SearchForWorkitems) 
+select such a UPS Template Workitem in those services / features [search for UPS Template Workitems](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/UPS-RS/SearchForWorkitems) 
 using query filter `template=true`. Use [curl](https://curl.haxx.se/) to select required UPS Template Workitem
   
   ````

@@ -24,7 +24,7 @@ storage system and creates database records for them.
 
 Assuming the objects present in `path/to/old/storage/directory/2010` folder are to be imported and the [[Generic Storage]] 
 which refers this storage directory `path/to/old/storage/directory` is configured as `migrated-data`, the 
-[Import Instances](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/IMPORT-RS/ImportInstances)
+[Import Instances](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/IMPORT-RS/ImportInstances)
 RESTful service can be invoked as follows :
 
 ```

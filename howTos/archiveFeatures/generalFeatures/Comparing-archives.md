@@ -41,9 +41,9 @@ One may either
 //TODO : Currently due to a known [issue](https://github.com/dcm4che/dcm4chee-arc-light/issues/2507) the testing is not 
 possible with archive UI.
 
-This feature can also be used with curl, by directly invoking one of the [Compare Studies between archives](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/DIFF-RS) 
+This feature can also be used with curl, by directly invoking one of the [Compare Studies between archives](http://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/DIFF-RS) 
 RESTful services.
 
-If [Compare Studies](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/DIFF-RS/CompareStudies) is done over queue, i.e. `queue = true` or [Compare Studies specified in CSV](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/DIFF-RS/CompareStudiesCSV) 
+If [Compare Studies](http://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/DIFF-RS/CompareStudies) is done over queue, i.e. `queue = true` or [Compare Studies specified in CSV](http://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/DIFF-RS/CompareStudiesCSV) 
 is used, then one can also monitor it in `Monitoring page -> Queues tab` by selecting `Diff Tasks` from the `Queue Name` 
 field or also in `Monitoring page -> Diffs tab`.

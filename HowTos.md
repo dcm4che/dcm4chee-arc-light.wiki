@@ -89,7 +89,7 @@ retrieved from Keycloak in HTTP _Authorization_ header as _Bearer {Token}_. See 
 - [[STOW RS Upload Performance Measurements]]
 - [[UI Triggered DICOM Export]]
 
-One can also refer to the [complete list of RESTful services supported by the archive](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json)
+One can also refer to the [complete list of RESTful services supported by the archive](http://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json)
 
 ### Scheduler Triggered Features
 - [[Compression of images]]

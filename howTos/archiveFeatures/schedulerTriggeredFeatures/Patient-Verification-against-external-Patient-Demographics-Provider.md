@@ -3,7 +3,7 @@
 This feature allows scheduler triggered or user triggered patient(s) verification against external Patient Demographics 
 Provider(s). It also provides an option to verify the patient(s) once or to periodically verify it .
 
-[Patient Demographics Query REST services](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/PDQ-RS)
+[Patient Demographics Query REST services](http://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/PDQ-RS)
 
 ## Configuration
 
@@ -186,7 +186,7 @@ PID|||PDQ-4711^^^DCM4CHE-TEST&1.2.40.0.13.1.1.999&ISO||DOE^JOHN||19471111|M|||ST
   <system value="http://hl7.org/fhir/sid/us-ssn"/>
   <value value="999-22-1962"/>
   ````
-- Use the returned patient identifier and system value as issuer of patient identifier in archive's [Query Patient Demographics](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/PDQ-RS/queryPatientDemographics) 
+- Use the returned patient identifier and system value as issuer of patient identifier in archive's [Query Patient Demographics](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/PDQ-RS/queryPatientDemographics) 
   service using [curl](https://curl.se/).
   ````
   curl -v -X GET 'http://localhost:8880/dcm4chee-arc/pdq/testHAPI/patients/e925b0f3%2D8006%2D43f6%2Daa31%2D94bd215e55e7%5E%5E%5Ehttps%3A%2F%2Fgithub%2Ecom%2Fsynthetichealth%2Fsynthea'

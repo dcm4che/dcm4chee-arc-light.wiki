@@ -7,7 +7,7 @@ DICOM Objects in the archive may be rejected for
 - Quality
 
 reasons. These rejections may be triggered either by [Rejection Note Stored [RAD-66]](https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol2.pdf#page=455)
-transaction or by invocation any one of the [Imaging Object Change Management - rejection](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/IOCM-RS) services. 
+transaction or by invocation any one of the [Imaging Object Change Management - rejection](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/IOCM-RS) services. 
 
 Each query retrieve view is capable of either showing or hiding instances which are not rejected or rejected. 
 Additionally, these views are also capable of showing or hiding rejection notes created in the archive on rejection of 

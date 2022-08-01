@@ -56,6 +56,6 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 Querying from an external archive 1 and retrieving from another external archive is currently available in UI. However, 
 one may make use of following services using curl
-- [Query from C-FIND SCP and Retrieve matching Studies from external C-MOVE SCP](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/QueryCFindRetrieveMatchingStudies)
-- [Query from C-FIND SCP and Retrieve matching Series of Study from external C-MOVE SCP](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/QueryCFindRetrieveMatchingSeriesOfStudy)
-- [Query from C-FIND SCP and Retrieve matching Instances of Series from external C-MOVE SCP](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/QueryCFindRetrieveMatchingInstancesOfSeries)
+- [Query from C-FIND SCP and Retrieve matching Studies from external C-MOVE SCP](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/MOVE-RS/QueryCFindRetrieveMatchingStudies)
+- [Query from C-FIND SCP and Retrieve matching Series of Study from external C-MOVE SCP](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/MOVE-RS/QueryCFindRetrieveMatchingSeriesOfStudy)
+- [Query from C-FIND SCP and Retrieve matching Instances of Series from external C-MOVE SCP](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/MOVE-RS/QueryCFindRetrieveMatchingInstancesOfSeries)

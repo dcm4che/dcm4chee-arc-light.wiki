@@ -1,9 +1,9 @@
 ## Overview 
 
 This page briefly describes an alternative to current existing implementation of : 
-- [Export Studies specified in CSV](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/EXPORT-RS/ExportStudiesCSV) 
-- [Mark studies for Export](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/EXPORT-RS/MarkForExportStudiesCSV) 
-- [Export matching studies](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/EXPORT-RS/exportMatchingStudies) 
+- [Export Studies specified in CSV](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/EXPORT-RS/ExportStudiesCSV) 
+- [Mark studies for Export](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/EXPORT-RS/MarkForExportStudiesCSV) 
+- [Export matching studies](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/EXPORT-RS/exportMatchingStudies) 
 
 ## Configuration
 
@@ -43,7 +43,7 @@ instance UID and Patient ID with issuer in HL7CX format.
 
 ### UPS records creation for local matching studies
 
-Test [Create UPS records for local matching studies](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/UPS-RS/CreateWorkitemsForLocalMatchingStudy).
+Test [Create UPS records for local matching studies](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/UPS-RS/CreateWorkitemsForLocalMatchingStudy).
 - Select the desired UPS Template Workitem attributes received in [response](UPS-Template-Workitem#search-ups-template-workitems) 
   and create a JSON file using this dataset. This JSON file shall be sent as request payload in the invoked service.
   ````

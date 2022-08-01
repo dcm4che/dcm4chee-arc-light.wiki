@@ -51,7 +51,7 @@ considered to correctly encapsulate the file.
 
 Any server capable of supporting [Store Instances over Web (STOW) transaction of DICOM web services](https://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_10.5) 
 can be used in the following examples. 
-We make use of Dcm4chee Archive v5.x [STOW-RS](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/STOW-RS) 
+We make use of Dcm4chee Archive v5.x [STOW-RS](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/STOW-RS) 
 server in the example below.
 
 [Dcm4chee Archive v5.x](https://github.com/dcm4che/dcm4chee-arc-light#dcm4chee-archive-5x) may be installed as an 
@@ -419,7 +419,7 @@ Sent 1 objects (=51.243MB) in 8.829s (=5.804MB/s) in this http request and TCP c
 
 Any server capable of supporting [Retrieve Capabilities (WADO) transactions of DICOM web services](https://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_8.9)
 can be used in the following examples.
-We make use of Dcm4chee Archive v5.x [WADO-RS](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/WADO-RS)
+We make use of Dcm4chee Archive v5.x [WADO-RS](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/WADO-RS)
 server in the examples below.
 
 **Note**: For simplicity of tests and documentation, we use [unsecured version of Dcm4chee archive v5.x](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Run-minimum-set-of-archive-services-on-a-single-host). 

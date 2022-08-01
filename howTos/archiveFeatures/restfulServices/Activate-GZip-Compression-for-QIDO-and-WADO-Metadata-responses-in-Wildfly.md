@@ -14,7 +14,7 @@ settings in Wildfly. This enables the client to accept responses compressed and 
         
 ## Test
 
-- Invoke QIDO [Search for Studies](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/QIDO-RS/SearchForStudies) 
+- Invoke QIDO [Search for Studies](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/QIDO-RS/SearchForStudies) 
 service requesting response to be compressed in gzip format using [curl](https://curl.haxx.se/)
 
     ```
@@ -55,7 +55,7 @@ service requesting response to be compressed in gzip format using [curl](https:/
     $ gunzip /tmp/studies.json.gz
     ```
 
-- Invoke WADO [Retrieve Study Metadata](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/WADO-RS/RetrieveStudyMetadata) 
+- Invoke WADO [Retrieve Study Metadata](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/WADO-RS/RetrieveStudyMetadata) 
 service requesting response to be compressed in gzip format using [curl](https://curl.haxx.se/)
 
     ```
