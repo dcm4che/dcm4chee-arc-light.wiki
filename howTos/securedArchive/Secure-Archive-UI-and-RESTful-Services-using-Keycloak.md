@@ -22,14 +22,14 @@ is no longer supported.**_
 Configurations
 --------------
 
-- Get the latest Java 11, [Wildfly-24.0.1.Final](https://download.jboss.org/wildfly/24.0.1.Final/wildfly-24.0.1.Final.zip), 
-version 15.0.2 of [Keycloak Standalone Server](https://github.com/keycloak/keycloak/releases/download/15.0.2/keycloak-15.0.2.zip) 
-and [Client Adapter for Wildfly](https://github.com/keycloak/keycloak/releases/download/15.0.2/keycloak-oidc-wildfly-adapter-15.0.2.zip)
+- Get the latest Java 11, [Wildfly-26.0.1.Final](https://github.com/wildfly/wildfly/releases/download/26.1.1.Final/wildfly-26.1.1.Final.zip), 
+version 16.1.1 of [Keycloak Standalone Server](https://github.com/keycloak/keycloak/releases/download/16.1.1/keycloak-16.1.1.zip) 
+and [Client Adapter for Wildfly](https://github.com/keycloak/keycloak/releases/download/16.1.1/keycloak-oidc-wildfly-adapter-16.1.1.zip)
 - Note the following have been used in the below Configuration steps : 
   - `$KEYCLOAK_HOME`            : replace by your unzipped Keycloak Standalone Server location
   - `$KEYCLOAK_WILDFLY_ADAPTER` : replace by your unzipped Keycloak Client Adapter for Wildfly location 
   - `$DCM4CHEE_ARC`             : replace by your unzipped [DCM4CHEE Archive release](https://github.com/dcm4che/dcm4chee-arc-light/releases) location.
-  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 24.0.1.Final location  
+  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 26.1.1.Final location  
   - `$KEYCLOAK`                 : replace by [keycloak and keystores folders](https://github.com/dcm4che-dockerfiles/keycloak/tree/master/configuration)  
   - `<ldap-host>`               : replace with hostname where LDAP shall be started
   - `389`                       : replace with port where LDAP shall be started (if default port of LDAP `389` is not used)
@@ -105,19 +105,18 @@ installation in location `$KEYCLOAK_HOME/standalone/configuration`
     ````
     [standalone@localhost:9980 /] /subsystem=keycloak-server/:list-add(name=providers,index=1,value=module:org.dcm4che.audit-keycloak)
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener:add()
-    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:add(enabled=true)
-    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:map-put(name=properties,key=include-events,value=[LOGIN,LOGIN_ERROR,LOGOUT,LOGOUT_ERROR,UPDATE_PASSWORD,UPDATE_PASSWORD_ERROR])    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:add(enabled=true)    
     ````
 - Add CA certificate present in Keycloak configuration at `$KEYCLOAK_HOME/standalone/configuration/keystores/cacerts.p12` 
 to JDK truststore
     ````
     sudo -i
-    keytool -importkeystore -srckeystore /work/secure/keycloak-15.0.2/standalone/configuration/keystores/cacerts.p12 -srcstorepass secret -destkeystore /usr/lib/jvm/java-13-oracle/lib/security/cacerts -deststorepass changeit
+    keytool -importkeystore -srckeystore /home/vrinda/work/secure/latest/keycloak-16.1.1/standalone/configuration/keystores/cacerts.p12 -srcstorepass secret -destkeystore /usr/lib/jvm/java-13-oracle/lib/security/cacerts -deststorepass changeit
     exit
     ````
 - For logins to work with https as well, add the following
     ````
-    [standalone@localhost:9980 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=PKCS12,path=/home/vrinda/work/secure/keycloak-15.0.2/standalone/configuration/keystores/key.p12)
+    [standalone@localhost:9980 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=PKCS12,path=/home/vrinda/work/secure/latest/keycloak-16.1.1/standalone/configuration/keystores/key.p12)
     [standalone@localhost:9980 /] /subsystem=elytron/key-manager=httpsKM:add(algorithm=SunX509,key-store=httpsKS,credential-reference={clear-text=secret})
     [standalone@localhost:9980 /] /subsystem=elytron/server-ssl-context=httpsSSC:add(protocols=[TLSv1.2],key-manager=httpsKM)
     [standalone@localhost:9980 /] /subsystem=undertow/server=default-server/https-listener=https:remove()
@@ -127,13 +126,10 @@ to JDK truststore
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=file,value=/usr/lib/jvm/java-13-oracle/lib/security/cacerts)    
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=password,value=changeit)
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=hostname-verification-policy,value=ANY)    
-    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=disabled,value=false)    
-    [standalone@localhost:9980 /] /core-service=management/security-realm=ManagementRealm/authentication=properties:remove()    
-    [standalone@localhost:9980 /] /core-service=management/security-realm=ManagementRealm/authentication=ldap:add(connection=ldap,base-dn="ou=users,dc=dcm4che,dc=org",advanced-filter="(&(uid={0})(uid=admin))")    
-    [standalone@localhost:9980 /] /core-service=management/security-realm=ApplicationRealm/server-identity=ssl:remove()    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=disabled,value=false)        
+    [standalone@localhost:9980 /] /core-service=management/security-realm=ManagementRealm/authentication=ldap:add(connection=ldap,base-dn="ou=users,dc=dcm4che,dc=org",advanced-filter="(&(uid={0})(uid=admin))")        
     [standalone@localhost:9980 /] /core-service=management/management-interface=http-interface:write-attribute(name=ssl-context,value=httpsSSC)    
-    [standalone@localhost:9980 /] /core-service=management/management-interface=http-interface:write-attribute(name=secure-socket-binding,value=management-https)    
-    [standalone@localhost:9980 /] /core-service=management/management-interface=http-interface:undefine-attribute(name=security-realm)    
+    [standalone@localhost:9980 /] /core-service=management/management-interface=http-interface:write-attribute(name=secure-socket-binding,value=management-https)        
     [standalone@localhost:9980 /] /core-service=management/ldap-connection=ldap:add(url=ldap://<ldap-host>:389,search-dn="cn=admin,dc=dcm4che,dc=org",search-credential=secret)    
     ````
   - Replace the paths for `keystore` and `truststore` with your keystore (in Keycloak configuration) and truststore (of JDK) locations respectively. 
@@ -232,6 +228,19 @@ which can be changed if required.
 - To verify roles assigned to a particular user, for each of the users in `Users` page go to its `Role Mappings` tab and  
   view the list of roles assigned in `Realm Roles` user. Additionally, select `realm-management` in `Client Roles` to view
   if any keycloak administration realm management roles are assigned to a particular user. 
+
+**Note : Due to a [known issue in Keycloak starting with version 14.0.0 onwards](https://github.com/keycloak/keycloak/issues/10021) 
+Keycloak does not automatically assign _manage-account_ and _view-profile_ roles which are part of the _account_ client. 
+You have to manually assign these to the created users. For super user _root_ you may choose to assign additional roles of this client**
+
+Note that _default-roles-dcm4che_ **Realm role** is not required!
+
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/account-client-roles-root-user.png)
+
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/account-client-roles-admin-user.png)
+
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/account-client-roles-user-user.png)
+
 
 For logins with an Identity Provider refer [[Forward Authorization Requests]]
 
@@ -344,25 +353,24 @@ bit and Mac OS X caused by missing native components for these platforms):
     Verify, that JBoss started successfully, e.g.:
 
         =========================================================================
-        
-          JBoss Bootstrap Environment
 
-          JBOSS_HOME: /home/vrinda/work/secure/wildfly-24.0.1.Final
+        JBoss Bootstrap Environment
 
-          JAVA: /usr/lib/jvm/java-13-oracle/bin/java
+        JBOSS_HOME: /home/vrinda/work/secure/latest/wildfly-26.1.1.Final
 
-          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n  --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED 
-        
+        JAVA: /usr/lib/jvm/java-13-oracle/bin/java
+
+        JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true  --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED -Djava.security.manager=allow
+
         =========================================================================
-        
-        Listening for transport dt_socket at address: 8787
-        17:48:40,092 INFO  [org.jboss.modules] (main) JBoss Modules version 1.11.0.Final
-        17:48:40,693 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.12.Final
-        17:48:40,702 INFO  [org.jboss.threads] (main) JBoss Threads version 2.4.0.Final
-        17:48:40,803 INFO  [org.jboss.as] (MSC service thread 1-2) WFLYSRV0049: WildFly Full 24.0.1.Final (WildFly Core 16.0.1.Final) starting
-        17:48:41,665 INFO  [org.wildfly.security] (ServerService Thread Pool -- 20) ELY00001: WildFly Elytron version 1.16.1.Final
+
+        11:06:04,437 INFO  [org.jboss.modules] (main) JBoss Modules version 2.0.2.Final
+        11:06:04,815 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.13.Final
+        11:06:04,820 INFO  [org.jboss.threads] (main) JBoss Threads version 2.4.0.Final
+        11:06:04,905 INFO  [org.jboss.as] (MSC service thread 1-2) WFLYSRV0049: WildFly Full 26.1.1.Final (WildFly Core 18.1.1.Final) starting
+        11:06:05,475 INFO  [org.wildfly.security] (ServerService Thread Pool -- 21) ELY00001: WildFly Elytron version 1.19.0.Final
         :
-        17:48:47,423 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 24.0.1.Final (WildFly Core 16.0.1.Final) started in 22863ms - Started 2890 of 3102 services (445 services are lazy, passive or on-demand)
+        11:06:07,269 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 26.1.1.Final (WildFly Core 18.1.1.Final) started in 3094ms - Started 382 of 622 services (348 services are lazy, passive or on-demand) - Server configuration file in use: dcm4chee-arc.xml
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
@@ -492,7 +500,7 @@ bit and Mac OS X caused by missing native components for these platforms):
     ````
   - To enable archive UI login with `https` as well, configure the following : 
       ````
-      [standalone@localhost:9990 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=PKCS12,path=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/key.p12)
+      [standalone@localhost:9990 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=PKCS12,path=/home/vrinda/work/secure/latest/wildfly-26.1.1.Final/standalone/configuration/keystores/key.p12)
       [standalone@localhost:9990 /] /subsystem=elytron/key-manager=httpsKM:add(algorithm=SunX509,key-store=httpsKS,credential-reference={clear-text=secret})
       [standalone@localhost:9990 /] /subsystem=elytron/server-ssl-context=httpsSSC:add(protocols=[TLSv1.2],key-manager=httpsKM)
       [standalone@localhost:9990 /] /core-service=management/management-interface=http-interface:write-attribute(name=ssl-context,value=httpsSSC)
@@ -523,7 +531,7 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
 
 - Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/latest/wildfly-26.1.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
     ````
   - Replace `truststore` path pointing to your truststore location in archive's wildfly.
 - Restart your archive and deploy 
@@ -545,8 +553,8 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
 
 - Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/latest/wildfly-26.1.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/latest/wildfly-26.1.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
     ````
   - Replace `truststore` path pointing to your truststore location in archive's wildfly.
 - Also note in the above step, for `dcm4chee-arc-rs` we have `bearer-only` as `true`. This means that if any application, 
@@ -572,8 +580,8 @@ The Archive UI (as a Client) handles this case already.
 
 - Add `wildfly-console` and `wildfly-management` to Keycloak Standalone Server subsystem in your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=wildfly-console/:add(realm=dcm4che,resource=wildfly-console,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
-    /subsystem=keycloak/secure-deployment=wildfly-management/:add(realm=dcm4che,resource=wildfly-management,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
+    /subsystem=keycloak/secure-deployment=wildfly-console/:add(realm=dcm4che,resource=wildfly-console,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/latest/wildfly-26.1.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=wildfly-management/:add(realm=dcm4che,resource=wildfly-management,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/latest/wildfly-26.1.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
     ````
   - Replace `truststore` path pointing to your truststore location in archive's wildfly.
 Sign out, before verifying that accessing the WildFly Administration Console at `http://<archive-host>:9990` or
