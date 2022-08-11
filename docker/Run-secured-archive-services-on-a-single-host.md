@@ -183,7 +183,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 6. ##### Verify OIDC client for Archive UI in Keycloak
 
     Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
-    `https://<docker-host>:8843/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
+    `https://<docker-host>:8843/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
     the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
