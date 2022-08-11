@@ -594,8 +594,8 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 11. ##### Verify OIDC client for OAuth2-Proxy securing Kibana in Keycloak
 
     Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
-    `https://<docker-host>:8843/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
-    the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
+    `https://<arc-node>:8843/admin/dcm4che/console` - you have to replace _\<arc-node>_ by the hostname of
+    the archive node. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
     the URL.
     
@@ -631,8 +631,8 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e OAUTH2_PROXY_PROVIDER=keycloak-oidc \
                -e OAUTH2_PROXY_SKIP_PROVIDER_BUTTON="true" \
                -e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601 \
-               -e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/realms/dcm4che \
-               -e OAUTH2_PROXY_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback \
+               -e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<arc-node>:8843/realms/dcm4che \
+               -e OAUTH2_PROXY_REDIRECT_URL=https://<arc-node>:8643/oauth2/callback \
                -e OAUTH2_PROXY_ALLOWED_ROLE=auditlog \
                -e OAUTH2_PROXY_CLIENT_ID=kibana \
                -e OAUTH2_PROXY_CLIENT_SECRET=<kibana-client-secret> \
@@ -648,11 +648,11 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
        ```
 
 Note :
-- `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/realms/dcm4che"` applies **only for** Keycloak v18.0+
+- `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<arc-node>:8843/realms/dcm4che"` applies **only for** Keycloak v18.0+
   **and if** default [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
   is used.
 - If lower versions of Keycloak are used **or** if [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
-  is set to `/auth` for Keycloak v18.0+, then `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/auth/realms/dcm4che"`
+  is set to `/auth` for Keycloak v18.0+, then `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<arc-node>:8843/auth/realms/dcm4che"`
 
      - `-p 8643:8643` - publishes the https (`8643`) port of the OAuth2-Proxy from the container to the host to
        enable connections from external https clients to the OAuth2-Proxy, which have to match with
@@ -661,10 +661,10 @@ Note :
      - `-e OAUTH2_PROXY_SKIP_PROVIDER_BUTTON` is optional. If set to `true`, it will skip sign-in-page specifying
        `Sign-on with Keycloak` and directly show the Keycloak login page.
      - `-e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601` - specifies Kibana https URL as upstream endpoint
-     - `-e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/realms/dcm4che` - specifies OpenID Connect issuer URL,
+     - `-e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<arc-node>:8843/realms/dcm4che` - specifies OpenID Connect issuer URL,
        wherein (`8843`) port refers `KC_HTTPS_PORT` used on Keycloak container startup
-     - `-e OAUTH2_PROXY_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback` - the redirection URL for the Keycloak Authentication
-       Server callback URL - you have to replace _\<docker-host>_ by the hostname of the docker host, which must be
+     - `-e OAUTH2_PROXY_REDIRECT_URL=https://<arc-node>:8643/oauth2/callback` - the redirection URL for the Keycloak Authentication
+       Server callback URL - you have to replace _\<arc-node>_ by the hostname of the archive node, which must be
        resolvable by your DNS server.
      - `-e OAUTH2_PROXY_ALLOWED_ROLE=auditlog` - (keycloak-oidc) restrict logins to members of these roles (may be given multiple times)
      - `-e OAUTH2_PROXY_CLIENT_ID=kibana` - specifies the Client ID used to authenticate to the Keycloak Server,
@@ -901,8 +901,8 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           OAUTH2_PROXY_PROVIDER: keycloak-oidc
           OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
           OAUTH2_PROXY_UPSTREAMS: "http://kibana:5601"
-          OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/realms/dcm4che"
-          OAUTH2_PROXY_REDIRECT_URL: "https://<docker-host>:8643/oauth2/callback"
+          OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<arc-node>:8843/realms/dcm4che"
+          OAUTH2_PROXY_REDIRECT_URL: "https://<arc-node>:8643/oauth2/callback"
           OAUTH2_PROXY_ALLOWED_ROLE: auditlog
           OAUTH2_PROXY_CLIENT_ID: kibana
           OAUTH2_PROXY_CLIENT_SECRET: changeit
@@ -999,11 +999,11 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     and Elastic Stack node.
 
 Note :
-- `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/realms/dcm4che"` applies **only for** Keycloak v18.0+
+- `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<arc-node>:8843/realms/dcm4che"` applies **only for** Keycloak v18.0+
   **and if** default [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
   is used.
 - If lower versions of Keycloak are used **or** if [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
-  is set to `/auth` for Keycloak v18.0+, then `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/auth/realms/dcm4che"`
+  is set to `/auth` for Keycloak v18.0+, then `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<arc-node>:8843/auth/realms/dcm4che"`
 
 2. ##### Specify the environment variables in the referenced file [`docker-compose.env`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/docker-compose.env) (e.g.):
     ```INI
