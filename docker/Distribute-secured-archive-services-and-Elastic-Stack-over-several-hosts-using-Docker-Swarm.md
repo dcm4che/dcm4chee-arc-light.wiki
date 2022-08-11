@@ -986,7 +986,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
         environment:
           LOGSTASH_HOST: logstash
           WILDFLY_CHOWN: /opt/wildfly/standalone /storage
-          WILDFLY_WAIT_FOR: ldap:389 db:5432 logstash:8514
+          WILDFLY_WAIT_FOR: <db-node>:5432 <db-node>:389 <elk-node>:8514
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
