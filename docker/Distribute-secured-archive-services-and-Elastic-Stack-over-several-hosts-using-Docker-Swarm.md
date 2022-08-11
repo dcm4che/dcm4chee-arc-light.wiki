@@ -1018,6 +1018,7 @@ Note :
     POSTGRES_DB=pacsdb
     POSTGRES_USER=pacs
     POSTGRES_PASSWORD=pacs
+    ARCHIVE_HOST=<arc-node>
     AUTH_SERVER_URL=https://<arc-node>:8843
     ```
     you have to replace `<arc-node>` by the hostname of the Archive node, which must be resolvable by your DNS server.

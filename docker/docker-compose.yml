@@ -8,8 +8,8 @@ services:
         max-size: "10m"
     environment:
       ES_JAVA_OPTS: -Xms1024m -Xmx1024m
-      TAKE_FILE_OWNERSHIP: 1
       discovery.type: single-node
+      xpack.security.enabled: "false"
     ports:
       - target: 9200
         published: 9200
@@ -116,41 +116,44 @@ services:
       LOGSTASH_HOST: logstash
       KIBANA_ROOT_URL: "https://arc-node:8643"
       KEYCLOAK_WAIT_FOR: ldap:389 logstash:8514
-      volumes:
-        - /etc/localtime:/etc/localtime:ro
-        - /etc/timezone:/etc/timezone:ro
-        - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
     deploy:
       endpoint_mode: dnsrr
       placement:
         constraints: [node.hostname == arc-node]
-  keycloak-gatekeeper:
-    image: dcm4che/keycloak-gatekeeper:10.0.1
+  oauth2-proxy:
+    image: dcm4che/oauth2-proxy:7.3.0
     logging:
       driver: gelf
       options:
         gelf-address: "udp://elk-node:12201"
-        tag: keycloak-gatekeeper
+        tag: oauth2-proxy
     ports:
       - target: 8643
         published: 8643
         protocol: tcp
         mode: host
     environment:
-      PROXY_LISTEN: :8643
-      PROXY_REDIRECTION_URL: https://arc-node:8643
-      PROXY_UPSTREAM_URL: http://kibana:5601
-      PROXY_DISCOVERY_URL: https://arc-node:8843/realms/dcm4che
-      PROXY_CLIENT_ID: kibana
-      PROXY_CLIENT_SECRET: d1SBhpuitW13e46JooJTf9nVAHvzUDcS
-      PROXY_ENCRYPTION_KEY: AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
-    command:
-      - "--openid-provider-timeout=120s"
-      - "--tls-cert=/etc/certs/cert.pem"
-      - "--tls-private-key=/etc/certs/key.pem"
-      - "--skip-openid-provider-tls-verify=true"
-      - "--enable-refresh-tokens=true"
-      - "--resources=uri=/*|roles=auditlog"
+      OAUTH2_PROXY_HTTPS_ADDRESS: 0.0.0.0:8643
+      OAUTH2_PROXY_PROVIDER: keycloak-oidc
+      OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
+      OAUTH2_PROXY_UPSTREAMS: "http://kibana:5601"
+      OAUTH2_PROXY_OIDC_ISSUER_URL: "https://arc-node:8843/realms/dcm4che"
+      OAUTH2_PROXY_REDIRECT_URL: "https://arc-node:8643/oauth2/callback"
+      OAUTH2_PROXY_ALLOWED_ROLE: auditlog
+      OAUTH2_PROXY_CLIENT_ID: kibana
+      OAUTH2_PROXY_CLIENT_SECRET: changeit
+      OAUTH2_PROXY_EMAIL_DOMAINS: "*"
+      OAUTH2_PROXY_OIDC_EMAIL_CLAIM: "sub"
+      OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL: "true"
+      OAUTH2_PROXY_COOKIE_SECRET: T0F1dGhLaWJhbmFUZXN0cw==
+      OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY: "true"
+      OAUTH2_PROXY_TLS_CERT_FILE: /etc/certs/cert.pem
+      OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
+      OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /templates
     deploy:
       endpoint_mode: dnsrr
       placement:
