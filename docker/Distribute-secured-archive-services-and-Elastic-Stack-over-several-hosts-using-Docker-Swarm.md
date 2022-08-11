@@ -895,7 +895,10 @@ Alternatively to [Docker Service](#use-docker-service) one may use
       oauth2-proxy:
         image: dcm4che/oauth2-proxy:7.3.0
         ports:
-          - "8643:8643"
+          - target: 8643
+            published: 8643
+            protocol: tcp
+            mode: host
         environment:
           OAUTH2_PROXY_HTTPS_ADDRESS: 0.0.0.0:8643
           OAUTH2_PROXY_PROVIDER: keycloak-oidc
