@@ -154,8 +154,8 @@
    ```
 5. Transfer node specific configuration scripts (e.g.
    [`init-arc-node.sh`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/init-arc-node.sh),
-   [`init-db-node.sh`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/init-db-node.sh),) 
-   [`init-elk-node.sh`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/init-elk-node.sh),) 
+   [`init-db-node.sh`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/init-db-node.sh),
+   [`init-elk-node.sh`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/init-elk-node.sh), 
    [`docker-compose.yml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/docker-compose.yml),
    [`docker-compose.env`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/docker-compose.env))
    to the new created VMs (e.g.):
@@ -211,7 +211,7 @@
    ubuntu@elk-node:~$ docker swarm join --token SWMTKN-1-4rceln8o0wwcmoqjv67wg17svij7mzj3kkyhrnbk4f1tejz8eu-3lxvhgmmzv1gbmmvpkir4wz9m 10.109.53.4:2377
    This node joined a swarm as a worker.
    ```
-8. Now you can are ready to create services individually or deploy stacks of services at the node acting as swarm manager (e.g):
+8. Now you are ready to create services individually or deploy stacks of services at the node acting as swarm manager (e.g):
    ```console
    ubuntu@arc-node:~$ docker stack deploy -c docker-compose.yml dcm4che
    Creating network dcm4che_default
