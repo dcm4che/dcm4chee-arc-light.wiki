@@ -167,7 +167,7 @@
    $ multipass transfer init-db-node.sh db-node:
    ```
    ```console
-   $ multipass transfer init-elk-node.sh elk-node:init-elk-node.sh
+   $ multipass transfer init-elk-node.sh elk-node:
    ```
 6. Open a shell prompt on each instance and run the node specific initialization script as root:
    ```console
