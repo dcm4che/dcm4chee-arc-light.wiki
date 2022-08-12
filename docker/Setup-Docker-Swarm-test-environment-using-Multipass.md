@@ -1,11 +1,12 @@
 [Multipass](https://multipass.run) is a tool to generate cloud-style Ubuntu VMs on Linux, macOS, and Windows.
 
 1. Install Multipass
+
     Multipass’s installation method differs based on one's platforms
     - [How to install Multipass on Linux](https://multipass.run/docs/installing-on-linux)
     - [How to install Multipass on macOS](https://multipass.run/docs/installing-on-macos)
     - [How to install Multipass on Windows](https://multipass.run/docs/installing-on-windows)
-2. Prepare a [Cloud-init](https://cloud-init.io/) YAML file [`docker-cloud-config.yml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/docker-cloud-config.yml):
+3. Prepare a [Cloud-init](https://cloud-init.io/) YAML file [`docker-cloud-config.yml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/docker-cloud-config.yml):
     ```yaml
     #cloud-config
     
@@ -41,7 +42,7 @@
         groups: [docker]
     ```
     to facilitate installation of Docker Engine on launching a new VM.
-3. Create and start a new VM with installed Docker Engine for each node (e.g.):
+4. Create and start a new VM with installed Docker Engine for each node (e.g.):
     ```console
     $ multipass launch -n arc-node -d 10G -m 4G --cloud-init docker-cloud-config.yaml
     Launched: arc-node
@@ -128,7 +129,7 @@
                                             http://, https://, or file:// format.
     ```
     for all available options.
-4. List created instances and add entries in your DNS or hosts file:
+5. List created instances and add entries in your DNS or hosts file:
    ```console
    $ multipass list
    Name                    State             IPv4             Image
@@ -152,7 +153,7 @@
    # exit
    logout
    ```
-5. Transfer node specific configuration scripts (e.g.
+6. Transfer node specific configuration scripts (e.g.
    [`init-arc-node.sh`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/init-arc-node.sh),
    [`init-db-node.sh`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/init-db-node.sh),
    [`init-elk-node.sh`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/init-elk-node.sh), 
@@ -169,7 +170,7 @@
    ```console
    $ multipass transfer init-elk-node.sh elk-node:
    ```
-6. Open a shell prompt on each instance and run the node specific initialization script as root:
+7. Open a shell prompt on each instance and run the node specific initialization script as root:
    ```console
    $ multipass shell arc-node
       Welcome to Ubuntu 20.04.4 LTS (GNU/Linux 5.4.0-124-generic x86_64)
@@ -191,7 +192,7 @@
    ubuntu@elk-node$ sudo bash -v ~ubuntu/init-elk-node.sh 
    ...
    ```
-7. Initialize a Docker Swarm in the shell prompt of the node acting as swarm manager:
+8. Initialize a Docker Swarm in the shell prompt of the node acting as swarm manager:
    ```console
    ubuntu@arc-node:~$ docker swarm init
    Swarm initialized: current node (reney80x2dbg82aqh5b5130zc) is now a manager.
@@ -211,7 +212,7 @@
    ubuntu@elk-node:~$ docker swarm join --token SWMTKN-1-4rceln8o0wwcmoqjv67wg17svij7mzj3kkyhrnbk4f1tejz8eu-3lxvhgmmzv1gbmmvpkir4wz9m 10.109.53.4:2377
    This node joined a swarm as a worker.
    ```
-8. Now you are ready to create services individually or deploy stacks of services at the node acting as swarm manager (e.g):
+9. Now you are ready to create services individually or deploy stacks of services at the node acting as swarm manager (e.g):
    ```console
    ubuntu@arc-node:~$ docker stack deploy -c docker-compose.yml dcm4che
    Creating network dcm4che_default
@@ -224,14 +225,14 @@
    Creating service dcm4che_oauth2-proxy
    Creating service dcm4che_db
    ```
-9. You may stop and restart created VMs by (e.g.)
-   ```console
-   $ multipass stop arc-node db-node elk-node
-   ```
-   ```console
-   $ multipass start arc-node db-node elk-node
-   ```
-10. You may delete and finally purge created VMs by (e.g.)
+10. You may stop and restart created VMs by (e.g.)
+    ```console
+    $ multipass stop arc-node db-node elk-node
+    ```
+    ```console
+    $ multipass start arc-node db-node elk-node
+    ```
+11. You may delete and finally purge created VMs by (e.g.)
     ```console
     $ multipass delete -p arc-node db-node elk-node
     ```
