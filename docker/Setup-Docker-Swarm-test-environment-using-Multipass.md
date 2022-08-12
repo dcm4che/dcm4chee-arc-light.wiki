@@ -224,3 +224,14 @@
    Creating service dcm4che_oauth2-proxy
    Creating service dcm4che_db
    ```
+9. You may stop and restart created VMs by (e.g.)
+```console
+$ multipass stop arc-node db-node elk-node
+```
+```console
+$ multipass start arc-node db-node elk-node
+```
+10. You may delete and finally purge created VMs by (e.g.)
+```console
+$ multipass delete -p arc-node db-node elk-node
+```
