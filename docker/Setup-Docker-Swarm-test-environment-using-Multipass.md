@@ -44,15 +44,15 @@
     to facilitate installation of Docker Engine on launching a new VM.
 3. Create and start a new VM with installed Docker Engine for each node (e.g.):
     ```console
-    $ multipass launch -n arc-node -d 10G -m 4G --cloud-init docker-cloud-config.yaml
+    $ multipass launch -n arc-node -d 10G -m 4G --cloud-init docker-cloud-config.yml
     Launched: arc-node
     ```
     ```console
-    $ multipass launch -n db-node -d 10G -m 4G --cloud-init docker-cloud-config.yaml
+    $ multipass launch -n db-node -d 10G -m 4G --cloud-init docker-cloud-config.yml
     Launched: db-node
     ```
     ```console
-    $ multipass launch -n elk-node -d 10G -m 4G --cloud-init docker-cloud-config.yaml
+    $ multipass launch -n elk-node -d 10G -m 4G --cloud-init docker-cloud-config.yml
     Launched: elk-node
     ```
     with
