@@ -625,28 +625,35 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
       [Oauth2-proxy can be configured via command line options, environment variables or config file (in decreasing order of precedence,
     i.e. command line options will overwrite environment variables and environment variables will overwrite configuration file settings).](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/overview/)
 
-       Launch a container providing OAuth2 Proxy securing Kibana into the created network, e.g:
+       Create a Swarm Service running OAuth2 Proxy on the Archive node, e.g:, e.g:
        ```
-       $ docker run --network=dcm4chee_default --name oauth2-proxy \
-               -p 8643:8643 \
-               -e OAUTH2_PROXY_HTTPS_ADDRESS=0.0.0.0:8643 \
-               -e OAUTH2_PROXY_PROVIDER=keycloak-oidc \
-               -e OAUTH2_PROXY_SKIP_PROVIDER_BUTTON="true" \
-               -e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601 \
-               -e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<arc-node>:8843/realms/dcm4che \
-               -e OAUTH2_PROXY_REDIRECT_URL=https://<arc-node>:8643/oauth2/callback \
-               -e OAUTH2_PROXY_ALLOWED_ROLE=auditlog \
-               -e OAUTH2_PROXY_CLIENT_ID=kibana \
-               -e OAUTH2_PROXY_CLIENT_SECRET=<kibana-client-secret> \
-               -e OAUTH2_PROXY_EMAIL_DOMAINS="*" \
-               -e OAUTH2_PROXY_OIDC_EMAIL_CLAIM="preferred_username" \
-               -e OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL="true" \
-               -e OAUTH2_PROXY_COOKIE_SECRET=T0F1dGhLaWJhbmFUZXN0cw== \
-               -e OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY="true" \
-               -e OAUTH2_PROXY_TLS_CERT_FILE=/etc/certs/cert.pem \
-               -e OAUTH2_PROXY_TLS_KEY_FILE=/etc/certs/key.pem \
-               -e OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR=/templates \
-               -d dcm4che/oauth2-proxy:7.3.0 \
+       $ docker service create \
+           --network dcm4chee_default \
+           --name oauth2-proxy \
+           --constraint 'node.hostname == <arc-node>' \
+           --log-driver gelf \
+           --log-opt gelf-address=udp://elk-node:12201 \
+           --log-opt tag=oauth2-proxy \
+           -p published=8643,target=8643,mode=host \
+           --endpoint-mode dnsrr \
+           -e OAUTH2_PROXY_HTTPS_ADDRESS=0.0.0.0:8643 \
+           -e OAUTH2_PROXY_PROVIDER=keycloak-oidc \
+           -e OAUTH2_PROXY_SKIP_PROVIDER_BUTTON=true \
+           -e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601 \
+           -e OAUTH2_PROXY_OIDC_ISSUER_URL=https://arc-node:8843/realms/dcm4che \
+           -e OAUTH2_PROXY_REDIRECT_URL=https://arc-node:8643/oauth2/callback \
+           -e OAUTH2_PROXY_ALLOWED_ROLE=auditlog \
+           -e OAUTH2_PROXY_CLIENT_ID=kibana \
+           -e OAUTH2_PROXY_CLIENT_SECRET=changeit \
+           -e OAUTH2_PROXY_EMAIL_DOMAINS=* \
+           -e OAUTH2_PROXY_OIDC_EMAIL_CLAIM=sub \
+           -e OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL=true \
+           -e OAUTH2_PROXY_COOKIE_SECRET=T0F1dGhLaWJhbmFUZXN0cw== \
+           -e OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY=true \
+           -e OAUTH2_PROXY_TLS_CERT_FILE=/etc/certs/cert.pem \
+           -e OAUTH2_PROXY_TLS_KEY_FILE=/etc/certs/key.pem \
+           -e OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR=/templates \
+           -d dcm4che/oauth2-proxy:7.3.0
        ```
 
 Note :
