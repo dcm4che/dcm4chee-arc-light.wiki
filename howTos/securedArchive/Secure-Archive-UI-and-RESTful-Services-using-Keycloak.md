@@ -10,7 +10,8 @@ Content
 - [Configurations](#configurations)
   - [Keycloak Standalone Server Configuration](#keycloak-standalone-server-configuration)
     - [LDAP Configuration and Keycloak User Federation](#ldap-configuration-and-keycloak-user-federation)
-    - [(Optional) Register WildFly Administration Console as OIDC client in Keycloak](#(optional)-register-wildfly-administration-console-as-oidc-client-in-keycloak)
+    - [Manually fix account client role mappings to users](#manually-fix-account-client-role-mappings-to-users)
+    - [(Optional) Register WildFly Administration Console as OIDC client in Keycloak](#optional-register-wildfly-administration-console-as-oidc-client-in-keycloak)
   - [Wildfly Configuration](#wildfly-configuration)
     - [Secured UI and Unsecured RESTful services](#secured-ui-and-unsecured-restful-services)
     - [Secured UI and Secured RESTful services](#secured-ui-and-secured-restful-services)
@@ -228,6 +229,8 @@ which can be changed if required.
 - To verify roles assigned to a particular user, for each of the users in `Users` page go to its `Role Mappings` tab and  
   view the list of roles assigned in `Realm Roles` user. Additionally, select `realm-management` in `Client Roles` to view
   if any keycloak administration realm management roles are assigned to a particular user. 
+
+### Manually fix _account_ client role mappings to users
 
 **Note : Due to a [known issue in Keycloak starting with version 14.0.0 onwards](https://github.com/keycloak/keycloak/issues/10021) 
 Keycloak does not automatically assign _manage-account_ and _view-profile_ roles which are part of the _account_ client. 
