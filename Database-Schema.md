@@ -5,6 +5,7 @@
 - [SQL Scripts for SQL Server](#sql-scripts-for-sql-server)
 
 ## Database Schema for PostgreSQL
+- [Version 5.28.x](https://dcm4che.github.io/dcm4chee-arc-light/dbschema-5.28/index.html)
 - [Version 5.27.x](https://dcm4che.github.io/dcm4chee-arc-light/dbschema-5.27/index.html)
 - [Version 5.26.x](https://dcm4che.github.io/dcm4chee-arc-light/dbschema-5.26/index.html)
 - [Version 5.25.x](https://dcm4che.github.io/dcm4chee-arc-light/dbschema-5.25/index.html)
@@ -30,10 +31,11 @@
 - [Version 5.5.x](https://dcm4che.github.io/dcm4chee-arc-light/dbschema-5.5/index.html)
 
 ## SQL Scripts for PostgreSQL
-- [create-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/create-psql.sql)
-- [create-fk-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/create-fk-index.sql)
-- [create-case-insensitive-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/create-case-insensitive-index.sql)
-- [drop-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/drop-psql.sql)
+- [create-psql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqlpsql/create-psql.sql)
+- [create-fk-index.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqlpsql/create-fk-index.sql)
+- [create-case-insensitive-index.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqlpsql/create-case-insensitive-index.sql)
+- [drop-psql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqlpsql/drop-psql.sql)
+- [update-5.28-psql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/psql/update-5.28-psql.sql)
 - [update-5.27-psql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/psql/update-5.27-psql.sql)
 - [update-5.26-psql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/psql/update-5.26-psql.sql)
 - [update-5.25-psql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/psql/update-5.25-psql.sql)
@@ -63,8 +65,9 @@
 - [update-5.1-psql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/psql/update-5.1-psql.sql)
 
 ## SQL Scripts for MySQL
-- [create-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/create-mysql.sql)
-- [drop-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/drop-mysql.sql)
+- [create-mysql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqlmysql/create-mysql.sql)
+- [drop-mysql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqlmysql/drop-mysql.sql)
+- [update-5.28-mysql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/mysql/update-5.28-mysql.sql)
 - [update-5.27-mysql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/mysql/update-5.27-mysql.sql)
 - [update-5.26-mysql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/mysql/update-5.26-mysql.sql)
 - [update-5.25-mysql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/mysql/update-5.25-mysql.sql)
@@ -94,10 +97,11 @@
 - [update-5.1-mysql.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/mysql/update-5.1-mysql.sql)
 
 ## SQL Scripts for Oracle
-- [create-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/create-oracle.sql)
-- [create-fk-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/create-fk-index.sql)
-- [create-case-insensitive-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/create-case-insensitive-index.sql)
-- [drop-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/drop-oracle.sql)
+- [create-oracle.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqloracle/create-oracle.sql)
+- [create-fk-index.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqloracle/create-fk-index.sql)
+- [create-case-insensitive-index.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqloracle/create-case-insensitive-index.sql)
+- [drop-oracle.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqloracle/drop-oracle.sql)
+- [update-5.28-oracle.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/oracle/update-5.28-oracle.sql)
 - [update-5.27-oracle.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/oracle/update-5.27-oracle.sql)
 - [update-5.26-oracle.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/oracle/update-5.26-oracle.sql)
 - [update-5.25-oracle.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/oracle/update-5.25-oracle.sql)
@@ -127,10 +131,11 @@
 - [update-5.1-oracle.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/oracle/update-5.1-oracle.sql)
 
 ## SQL Scripts for SQL Server
-- [create-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/create-sqlserver.sql)
-- [create-fk-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/create-fk-index.sql)
-- [create-case-insensitive-index-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/create-case-insensitive-index-sqlserver.sql)
-- [drop-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/drop-sqlserver.sql)
+- [create-sqlserver.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqlsqlserver/create-sqlserver.sql)
+- [create-fk-index.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqlsqlserver/create-fk-index.sql)
+- [create-case-insensitive-index-sqlserver.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqlsqlserver/create-case-insensitive-index-sqlserver.sql)
+- [drop-sqlserver.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sqlsqlserver/drop-sqlserver.sql)
+- [update-5.28-sqlserver.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/sqlserver/update-5.28-sqlserver.sql)
 - [update-5.27-sqlserver.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/sqlserver/update-5.27-sqlserver.sql)
 - [update-5.26-sqlserver.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/sqlserver/update-5.26-sqlserver.sql)
 - [update-5.25-sqlserver.sql](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-entity/src/main/resources/sql/sqlserver/update-5.25-sqlserver.sql)
