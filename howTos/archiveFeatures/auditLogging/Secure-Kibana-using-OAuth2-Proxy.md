@@ -48,7 +48,7 @@ services:
       OAUTH2_PROXY_UPSTREAMS: "http://kibana:5601"
       OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/realms/dcm4che"
       OAUTH2_PROXY_REDIRECT_URL: "https://<docker-host>:8643/oauth2/callback"
-      OAUTH2_PROXY_ALLOWED_ROLE: auditlog
+      OAUTH2_PROXY_ALLOWED_ROLES: auditlog
       OAUTH2_PROXY_CLIENT_ID: kibana
       OAUTH2_PROXY_CLIENT_SECRET: changeit
       OAUTH2_PROXY_EMAIL_DOMAINS: "*"
@@ -88,7 +88,7 @@ trusted issuer; bind mount the PEM files with the certificate and corresponding 
   - `OAUTH2_PROXY_REDIRECT_URL` specifies the redirection URL for the Keycloak Authentication Server callback URL. 
   - `OAUTH2_PROXY_OIDC_ISSUER_URL` specifies OpenID Connect issuer URL, wherein (`8843`) port refers to `KC_HTTPS_PORT`
     used on Keycloak container startup
-  - `OAUTH2_PROXY_ALLOWED_ROLE=auditlog` - (keycloak-oidc) restrict logins to members of these roles (may be given multiple times)
+  - `OAUTH2_PROXY_ALLOWED_ROLES=auditlog` - (keycloak-oidc) restrict logins to members of these roles (may be given multiple times)
   - `OAUTH2_PROXY_EMAIL_DOMAINS` as `*` specifies to authenticate any email. 
   - `OAUTH2_PROXY_OIDC_EMAIL_CLAIM="preferred_username"` which OIDC claim contains the user's email (default "email")
   - `OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL="true"` specifies to not fail if an email address in an id_token is not verified

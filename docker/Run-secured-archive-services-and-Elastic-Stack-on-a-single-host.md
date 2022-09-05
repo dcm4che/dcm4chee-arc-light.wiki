@@ -336,7 +336,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601 \
                -e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/realms/dcm4che \
                -e OAUTH2_PROXY_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback \
-               -e OAUTH2_PROXY_ALLOWED_ROLE=auditlog \
+               -e OAUTH2_PROXY_ALLOWED_ROLES=auditlog \
                -e OAUTH2_PROXY_CLIENT_ID=kibana \
                -e OAUTH2_PROXY_CLIENT_SECRET=<kibana-client-secret> \
                -e OAUTH2_PROXY_EMAIL_DOMAINS="*" \
@@ -369,7 +369,7 @@ Note :
     - `-e OAUTH2_PROXY_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback` - the redirection URL for the Keycloak Authentication
       Server callback URL - you have to replace _\<docker-host>_ by the hostname of the docker host, which must be
       resolvable by your DNS server.
-    - `-e OAUTH2_PROXY_ALLOWED_ROLE=auditlog` - (keycloak-oidc) restrict logins to members of these roles (may be given multiple times)
+    - `-e OAUTH2_PROXY_ALLOWED_ROLES=auditlog` - (keycloak-oidc) restrict logins to members of these roles (may be given multiple times)
     - `-e OAUTH2_PROXY_CLIENT_ID=kibana` - specifies the Client ID used to authenticate to the Keycloak Server,
     - `-e OAUTH2_PROXY_CLIENT_SECRET=<kibana-client-secret>` - specifies the Client Secret used to authenticate
       to the Keycloak Authentication Server for _Confidential_ type _kibana_ client. The value should match with that used 
@@ -530,7 +530,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           OAUTH2_PROXY_UPSTREAMS: "http://kibana:5601"
           OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/realms/dcm4che"
           OAUTH2_PROXY_REDIRECT_URL: "https://<docker-host>:8643/oauth2/callback"
-          OAUTH2_PROXY_ALLOWED_ROLE: auditlog
+          OAUTH2_PROXY_ALLOWED_ROLES: auditlog
           OAUTH2_PROXY_CLIENT_ID: kibana
           OAUTH2_PROXY_CLIENT_SECRET: changeit
           OAUTH2_PROXY_EMAIL_DOMAINS: "*"
