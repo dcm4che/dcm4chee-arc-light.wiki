@@ -134,13 +134,13 @@
    $ multipass list
    Name                    State             IPv4             Image
    arc-node                Running           10.109.53.4      Ubuntu 20.04 LTS
-                                             172.18.0.1
+                                             172.19.0.1
                                              172.17.0.1
    db-node                 Running           10.109.53.75     Ubuntu 20.04 LTS
                                              172.17.0.1
-                                             172.18.0.1
+                                             172.19.0.1
    elk-node                Running           10.109.53.139    Ubuntu 20.04 LTS
-                                             172.18.0.1
+                                             172.19.0.1
                                              172.17.0.1
    ```
    ```console

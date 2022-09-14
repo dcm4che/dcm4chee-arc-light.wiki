@@ -733,7 +733,7 @@ spec:
         kubernetes.io/hostname: <arc-node>
       containers:
         - name: keycloak
-          image: dcm4che/keycloak:18.0.1
+          image: dcm4che/keycloak:19.0.1
           env:
             - name: LDAP_URL
               value: "ldap://ldap:389"
@@ -878,7 +878,7 @@ the node exposing Keycloak endpoint(s). If you changed the default realm name: `
 Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
 the URL.
 
-Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates an OIDC client for OAuth2 Proxy for securing Kibana
+Keycloak docker image `dcm4che/keycloak:19.0.1` and newer creates an OIDC client for OAuth2 Proxy for securing Kibana
 on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
 [`KIBANA_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_client_id),
 [`KIBANA_CLIENT_SECRET`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#elastic_client_secret) and
@@ -1181,7 +1181,7 @@ Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycl
 the node exposing the Keycloak endpoint(s). If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
 Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
-Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates an OIDC client for the Archive UI on first
+Keycloak docker image `dcm4che/keycloak:19.0.1` and newer creates an OIDC client for the Archive UI on first
 startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
 [`UI_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#ui_client_id),
 [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host),
@@ -1195,7 +1195,7 @@ startup, customizable by [environment variables](https://github.com/dcm4che-dock
 
 Access to the [Wildfly Administration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting%20Wildfly%20Adminstration%20Console%20With%20Keycloak.html).
 
-Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates also another OIDC client for the Wildfly Administration
+Keycloak docker image `dcm4che/keycloak:19.0.1` and newer creates also another OIDC client for the Wildfly Administration
 Console on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
 [`WILDFLY_CONSOLE`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#wildfly_console),
 [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host) and
@@ -1222,7 +1222,7 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     kibana              1/1     1            1           129m    kibana              kibana:8.3.2                              app=kibana
     ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.2-27.0         app=ldap
     db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:14.4-27         app=db
-    keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:18.0.0                   app=keycloak
+    keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:19.0.1                   app=keycloak
     mariadb             1/1     1            1           54m     mariadb             mariadb:10.7.3                            app=mariadb
     kibana-oauth2proxy  1/1     1            1           9m56s   kibana-oauth2proxy  dcm4che/oauth2-proxy:7.3.0                app=kibana-oauth2proxy
     arc                 1/1     1            1           6m25s   arc                 dcm4che/dcm4chee-arc-psql:5.27.0-secure   app=arc

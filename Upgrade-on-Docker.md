@@ -43,7 +43,7 @@ $ docker run --name prev-ldap --rm -d \
    -e LDAP_CONFIGPASS=secret \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.6.2-27.0
+   dcm4che/slapd-dcm4chee:2.6.2-28.0
 $ docker exec prev-ldap export-data > /tmp/backup/data.ldif
 $ docker exec prev-ldap export-users > /tmp/backup/users.ldif
 $ docker exec prev-ldap export-realm-management > /tmp/backup/realm-management.ldif # Note 1
@@ -75,7 +75,7 @@ $ docker run --rm \
    -v /tmp/backup:/backup \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.6.2-27.0
+   dcm4che/slapd-dcm4chee:2.6.2-28.0
 62a9d986.01beefec 0x7f3fbc703b48 @(#) $OpenLDAP: slapd 2.6.2 (May  8 2022 09:18:01) $
         openldap
 62a9d986.033a9a70 0x7f3fbc703b48 slapd starting
@@ -105,7 +105,7 @@ $ docker run --network=dcm4chee_default --name ldap \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.6.2-27.0
+           -d dcm4che/slapd-dcm4chee:2.6.2-28.0
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
@@ -128,16 +128,16 @@ modifying entry "cn={7}dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.25.1 to 5.27.0,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.25.2 to 5.28.0,
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec slapd-container-name update-data 5.25.2
 $ docker exec slapd-container-name update-data 5.26.0
 $ docker exec slapd-container-name update-data 5.26.1
+$ docker exec slapd-container-name update-data 5.27.0
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.27.0
+$ docker exec slapd-container-name update-data 5.28.0
 adding entry "cn=dicom-tls,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -292,15 +292,15 @@ Optionally backup database into a text file, by
 ```
 $ docker exec postgres-container-name dump > db_backup.sql
 ```
-To update from an older version than the most-recent previous version, e.g. from 5.24.x to 5.27.x, one has to
+To update from an older version than the most-recent previous version, e.g. from 5.25.x to 5.28.x, one has to
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec postgres-container-name update-schema 5.25
 $ docker exec postgres-container-name update-schema 5.26
+$ docker exec postgres-container-name update-schema 5.27
 ```
 before one can update PostgreSQL to the current version by:
 ```
-$ docker exec postgres-container-name update-schema 5.27
+$ docker exec postgres-container-name update-schema 5.28
 ALTER TABLE
 :
 ```
@@ -363,7 +363,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.27.0
+           -d dcm4che/dcm4chee-arc-psql:5.28.0
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
@@ -375,16 +375,19 @@ Creating dcm4cheearc_arc_1  ... done
 
 ## (Optional) purge docker images of previous version
 ```console
-$ docker rmi dcm4che/slapd-dcm4chee:2.6.2-26.1 dcm4che/dcm4chee-arc-psql:5.26.1 dcm4che/postgres-dcm4chee:14.2-26
-Untagged: dcm4che/slapd-dcm4chee:2.6.2-26.1
-Untagged: dcm4che/slapd-dcm4chee@sha256:1091fb03e7d7bfda52b54bd8ef8051d85e378887f7c598047997c8861e348155
-Deleted: sha256:853838aa6bcc77fc18499659d40dae3b77cfbee037839c7edf57e8a716f52ed0
-Untagged: dcm4che/dcm4chee-arc-psql:5.26.1
-Untagged: dcm4che/dcm4chee-arc-psql@sha256:e40dc77764cae06820fd3682e42f108fce4c6dffae4693a4127a5e5b00e008dd
-Deleted: sha256:d585eb4c23b48335dd6082369e71ec88d9ed665cd4155bd9636906c6dda18736
-Deleted: sha256:24a468fb3457309ea9a4a0091d63d4175acd156f6c890eaee7ee85a0890010ce
-Deleted: sha256:63a23f74e6e551e79b88610206b715723ec142af46e5cef2d587b37b8e930287
-Deleted: sha256:9b06f4c16e269728ef31f407f0f20a4726ab4321fb47f3a20cd2dcb2cb8e7027
-Untagged: dcm4che/postgres-dcm4chee:14.2-26
-Untagged: dcm4che/postgres-dcm4chee@sha256:b505d768164e493718b7675be7de7c0b47eb2bd8229321f96d69f677d21ba2f2
+$ docker rmi dcm4che/slapd-dcm4chee:2.6.2-27.0 dcm4che/dcm4chee-arc-psql:5.27.0 dcm4che/postgres-dcm4chee:14.4-27
+Untagged: dcm4che/slapd-dcm4chee:2.6.2-27.0
+Untagged: dcm4che/slapd-dcm4chee@sha256:31ef1f9c1c33eeea5cfb758526fef255c6c1725cd84640cf91c697a76d2f61f0
+Deleted: sha256:3035a9769a26d234145cad66655953133463d3202600b676e595a47d60314325
+Deleted: sha256:44c223a3a2372dd5c13af02aa7cf6595d9aa6adf7717c3a425b7098468774489
+Deleted: sha256:e44d2afc2cfe2936e31286aba7c19445bd7756fac57435b0f239cdcfda5026b9
+Deleted: sha256:e2fe0cb8ee068ab627f63aa76feb1f4e6167973c8767cb989fb7f9a2551c99d5
+Untagged: dcm4che/dcm4chee-arc-psql:5.27.0
+Untagged: dcm4che/dcm4chee-arc-psql@sha256:2faf8d50be029c631eb985a2e335f918a741c53076f0bfbb08e1082e28e20bdc
+Deleted: sha256:dd25a7991f647913954cd37a273c1d378d810687a121f0d1cbd6ef83cdca66ad
+Deleted: sha256:9b88626374b7460defcd6cac217de3aceac474c4993fbf05cdfa52f68cd2b0db
+Deleted: sha256:59ef0c44d7263ea0a52ad227032835b40eada03d8a384c44f3c4c6e7a588be25
+Deleted: sha256:7eb3c5402322de7cee2067de0e6e10c60e9ac7a9d7578b3ce9fdda2f0aa7752e
+Untagged: dcm4che/postgres-dcm4chee:14.4-27
+Untagged: dcm4che/postgres-dcm4chee@sha256:25bea30367bbfb6face5f9a7cf481183e2e62b39cd6916d2554d80e75ef4af98
 ```
