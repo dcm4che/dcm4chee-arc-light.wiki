@@ -451,7 +451,7 @@ Import default configuration into LDAP Server
 Setup WildFly
 -------------
 
-Latest released archive version is 5.27.0
+Latest released archive version is 5.28.0
 
 NOTE : _**Below configurations for Wildfly can be done only with archive versions 5.16.1 onwards. Older archive versions
 rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly versions 13.0.0 onwards.**_
@@ -721,8 +721,8 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
 18. Version 5.23.3 onwards, archive UI and archive backend are independent of each other and shall be deployed separately. 
     Deploy DCM4CHEE Archive Backend 5.x and DCM4CHEE Archive UI 5.x using JBoss CLI, e.g.:
 
-        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.27.0-psql.ear
-        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.27.0.war
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.28.0-psql.ear
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.28.0.war
 
     Verify that DCM4CHEE Archive Backend and UI was deployed and started successfully, e.g.:
 
@@ -734,21 +734,21 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
         11:00:42,813 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Start TCP Listener on /0.0.0.0:12575
         11:00:43,095 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 20) WFLYUT0021: Registered web context: /dcm4chee-arc/xdsi
         11:00:43,095 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 20) WFLYUT0021: Registered web context: /dcm4chee-arc
-        11:00:43,157 INFO  [org.jboss.as.server] (management-handler-thread - 3) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.27.0-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.27.0-psql.ear")
+        11:00:43,157 INFO  [org.jboss.as.server] (management-handler-thread - 3) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.28.0-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.28.0-psql.ear")
         :
         11:00:43,177 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-2) WFLYSRV0027: Starting deployment of "dcm4chee-arc-ui2-5.26.1.war" (runtime-name: "dcm4chee-arc-ui2-5.x-SNAPSHOT.war")
         11:00:43,277 INFO  [org.jboss.weld.deployer] (MSC service thread 1-6) WFLYWELD0003: Processing weld deployment dcm4chee-arc-ui2-5.26.1.war
         11:00:33,639 INFO  [io.jaegertracing.internal.JaegerTracer] (MSC service thread 1-6) No shutdown hook registered: Please call close() manually on application shutdown.
         11:00:33,735 INFO  [io.smallrye.metrics] (MSC service thread 1-5) MicroProfile: Metrics activated (SmallRye Metrics version: 2.4.0)
         11:00:34,043 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 211) WFLYUT0021: Registered web context: '/dcm4chee-arc/ui2' for server 'default-server'
-        11:00:34,062 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0010: Deployed "dcm4chee-arc-ui2-5.27.0.war" (runtime-name : "dcm4chee-arc-ui2-5.27.0.war")
+        11:00:34,062 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0010: Deployed "dcm4chee-arc-ui2-5.28.0.war" (runtime-name : "dcm4chee-arc-ui2-5.28.0.war")
 
     Verify that the archive web UI is accessible at `http://localhost:8080/dcm4chee-arc/ui2`.
 
     Undeploy DCM4CHEE Archive Backend and UI at any time using JBoss CLI, e.g.:
 
-        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.27.0-psql.ear
-        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ui2-5.27.0.war
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.28.0-psql.ear
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ui2-5.28.0.war
 
         11:05:23,905 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 75) WFLYUT0022: Unregistered web context: /dcm4chee-arc
         11:05:23,912 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Stop TCP Listener on /0.0.0.0:11112
@@ -756,11 +756,11 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
         11:05:23,915 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Stop TCP Listener on /0.0.0.0:12575
         11:05:23,915 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Stop TCP Listener on /0.0.0.0:2575
         :
-        11:05:24,023 INFO  [org.jboss.as.server] (management-handler-thread - 8) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.27.0-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.26.1-psql.ear")
+        11:05:24,023 INFO  [org.jboss.as.server] (management-handler-thread - 8) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.28.0-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.26.1-psql.ear")
         :
         11:06:28,919 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 183) WFLYUT0022: Unregistered web context: '/dcm4chee-arc/ui2' from server 'default-server'
-        11:06:28,978 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-4) WFLYSRV0028: Stopped deployment dcm4chee-arc-ui2-5.27.0.war (runtime-name: dcm4chee-arc-ui2-5.27.0.war) in 61ms
-        11:06:28,990 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0009: Undeployed "dcm4chee-arc-ui2-5.27.0.war" (runtime-name: "dcm4chee-arc-ui2-5.27.0.war")
+        11:06:28,978 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-4) WFLYSRV0028: Stopped deployment dcm4chee-arc-ui2-5.28.0.war (runtime-name: dcm4chee-arc-ui2-5.28.0.war) in 61ms
+        11:06:28,990 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0009: Undeployed "dcm4chee-arc-ui2-5.28.0.war" (runtime-name: "dcm4chee-arc-ui2-5.28.0.war")
 
 Refer [Secured Archive Installation](Secure-Archive-UI-and-RESTful-Services-using-Keycloak), for : 
 - Use / test of [secured DICOM Upper Layer services](https://github.com/dcm4che/dcm4chee-arc-light/issues/2703), optionally 

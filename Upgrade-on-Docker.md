@@ -309,18 +309,18 @@ You can minimize the downtime of the archive for the DB update, by performing th
 
 The first:
 ```
-$ docker exec postgres-container-name update-schema 5.27-1
+$ docker exec postgres-container-name update-schema 5.28-1
 ```
 can be already be applied on the running previous archive version.
 
 You have to stop the archive, before applying the second step:
 ```
-$ docker exec postgres-container-name update-schema 5.27-2
+$ docker exec postgres-container-name update-schema 5.28-2
 ```
 
 You can already start the new version of the archive, before applying the third step:
 ```
-$ docker exec postgres-container-name update-schema 5.27-3
+$ docker exec postgres-container-name update-schema 5.28-3
 ```
 As long you did not applied the third step, you may fallback to the previous version of the archive,
 without reverting the update of the DB schema by the first and second step.
