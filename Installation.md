@@ -1,4 +1,4 @@
-Install DCM4CHEE Archive light 5.x
+Install DCM4CHEE Archive light 5.xAA
 ==================================
 Content
 - [Requirements](#requirements)
