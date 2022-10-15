@@ -31,26 +31,32 @@
 | GET | /dcm4chee-arc/aets/{aet}/dimse/{findscp} | /studies/{study}/series/{series}/instances | Search for Instances of Series of Study from C-FIND SCP |
 
 #### WADO_RS
-| Method | Service Path | Append URL | Service Name |
-| --- | --- | --- | --- |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study} | Retrieve Study |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/metadata | Retrieve Study Metadata |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/rendered | Retrieve Rendered Study |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/thumbnail | Retrieve Study Thumbnail |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series} | Retrieve Series |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/metadata | Retrieve Series Metadata |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/rendered | Retrieve Rendered Series |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/thumbnail | Retrieve Series Thumbnail |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance} | Retrieve Instance |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/bulkdata/{bulkdata} | Retrieve Bulkdata |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/frames/{frames} | Retrieve Frames |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/frames/{frames}/thumbnail | Retrieve Frames Thumbnail |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/frames/{frames}/rendered | Retrieve Rendered Frames |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/thumbnail | Retrieve Instance Thumbnail |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/rendered | Retrieve Rendered Instance |
-| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/metadata | Retrieve Instance Metadata |
+| Method | Service Path | Append URL                                                                      | Service Name                 |
+| --- | --- |---------------------------------------------------------------------------------|------------------------------|
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}                                                                | Retrieve Study               |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/bulkdata                                                       | Retrieve Study Bulkdata      |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/pixeldata                                                      | Retrieve Study Pixel Data    |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/metadata                                                       | Retrieve Study Metadata      |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/rendered                                                       | Retrieve Rendered Study      |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/thumbnail                                                      | Retrieve Study Thumbnail     |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}                                                | Retrieve Series              |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/bulkdata                                       | Retrieve Series Bulkdata     |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/pixeldata                                      | Retrieve Series Pixel Data   |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/metadata                                       | Retrieve Series Metadata     |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/rendered                                       | Retrieve Rendered Series     |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/thumbnail                                      | Retrieve Series Thumbnail    |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}                           | Retrieve Instance            |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/bulkdata                  | Retrieve Instance Bulkdata   |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/pixeldata                 | Retrieve Instance Pixel Data |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/bulkdata/{bulkdata}       | Retrieve Bulkdata            |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/frames/{frames}           | Retrieve Frames              |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/frames/{frames}/thumbnail | Retrieve Frames Thumbnail    |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/frames/{frames}/rendered  | Retrieve Rendered Frames     |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/thumbnail                 | Retrieve Instance Thumbnail  |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/rendered                  | Retrieve Rendered Instance   |
+| GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/metadata                  | Retrieve Instance Metadata   |
 
-[Response media types by service](https://ghcdn.rawgit.org/wiki/dcm4che/dcm4chee-arc-light/html/wado-rs-retrieve-mediatypes.html)
+[Response media types by service](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/html/wado-rs-retrieve-mediatypes.html)
 
 #### WADO_URI
 | Method | Service Path | Append URL | Service Name |
