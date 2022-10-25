@@ -21,7 +21,7 @@ Update Database Schema
 -----------------------
 SQL scripts for updating the database schema from previous versions can be found in directory
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
-of the version number (e.g. from 5.27.x to 5.28.y). So one does not need to update the database schema
+of the version number (e.g. from 5.28.x to 5.29.y). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
 (e.g. from 5.26.0 to 5.26.1). For upgrading from an older version which second component of the version
 number in not the previous number, one has to first update the database schema to the previous
@@ -39,15 +39,15 @@ One has to start Wildfly before updating the tables using the H2 console. Access
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
 scheme by:
 
-        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.28-h2.sql'
+        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.29-h2.sql'
 
 ### PostgreSQL
 
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.28-psql.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.29-psql.sql
 
 ### MySQL and MariaDB
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.28-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.29-mysql.sql
 
 ### Firebird
 
@@ -55,7 +55,7 @@ scheme by:
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> connect 'localhost:<database-name>'
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/update-5.28-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/update-5.29-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -63,13 +63,13 @@ scheme by:
         > su <user-name>
         Password: <user-password>
         > db2 connect to <database-name>
-        > db2 -t < $DCM4CHEE_ARC/sql/update-5.28-db2.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/update-5.29-db2.sql
         > db2 terminate
 
 ### Oracle
 
         $ sqlplus <user-name>/<user-password>
-        SQL> @$DCM4CHEE_ARC/sql/update-5.28-oracle.sql
+        SQL> @$DCM4CHEE_ARC/sql/update-5.29-oracle.sql
 
 ### MS SQL Server
 
@@ -189,8 +189,7 @@ device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-li
         :
         ```
 - Note : 
-  - There are no update ldif scripts for archive versions 5.27.0
-  - There are no update ldif scripts for archive versions 5.25.1 and 5.25.2.
+  - There are no update ldif scripts for archive versions 5.25.1 / 5.25.2 / 5.27.0 / 5.29.0
   - There are no update ldif scripts for 5.24.2. However, if UI configuration has been previously imported in archive's 
   installation
   ````
@@ -273,7 +272,7 @@ the hostname of these connections from `localhost` to actual hostname or IP addr
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.28.0
+Latest version of DCM4CHEE Archive available is 5.29.0
 
 - Version 5.22.0 onwards, the private key `key.jks` and the trusted CA certificate `cacerts.jks` files shall be moved 
 from `$WILDFLY_HOME/standalone/configuration/dcm4chee-arc` to `$WILDFLY_HOME/standalone/configuration/keystores` to 
