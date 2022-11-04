@@ -1,3 +1,32 @@
+Content
+- [Audit Records](#audit-records)
+- [Archive Features](#archive-features)
+  - [Attribute Coercions](#attribute-coercions)
+  - [General Features](#general-features)
+  - [Lifecycle Management](#lifecycle-management)
+  - [Export Triggered Features](#export-triggered-features)
+  - [HL7 Related Features](#hl7-related-features)
+    - [General HL7 Specific Features](#general-hl7-specific-features)
+    - [HL7 Patient Administration Management](#hl7-patient-administration-management)
+    - [HL7 Order Management](#hl7-order-management)
+    - [HL7 Observation Reporting](#hl7-observation-reporting)
+  - [RESTful Services Specific Features](#restful-services-specific-features)
+  - [Scheduler Triggered Features](#scheduler-triggered-features)
+  - [Unified Procedure Step (UPS) Processing Specific Features](unified-procedure-step-ups-processing-specific-features)
+- [Configuration](#configuration)
+  - [Device](#device)
+  - [Device Extension](#device-extension)
+  - [Archive Device (extension to `Device Extension`)](#archive-device-extension-to-device-extension)
+    - [Exporter](#exporter)
+    - [Study Retention Policies](#study-retention-policies)
+    - [Storages](#storages)
+  - [UI Configuration (child of `Device Extension`)](#archive-device-extension-to-device-extension) 
+- [Secured Archive](#secured-archive) 
+- [Tests](#tests)
+- [Troubleshooting](#troubleshooting)
+- [Miscellaneous](#miscellaneous)
+- [Integration with 3rd Party Products](#integration-with-3rd-party-products)
+
 ## Audit Records
 - [[Emission of Audit Messages]]
   - [Supported Audit Trail Profiles](https://dcm4chee-arc-cs.readthedocs.io/en/latest/security/profiles.html#audit-trail-profiles)
@@ -50,27 +79,32 @@
 - [[Export Triggered Rejection of objects with Data Retention Expired]]
 
 ### HL7 Related Features
-#### General
+
+#### General HL7 Specific Features
 - [[Export Studies on receive of HL7 messages]]
 - [[Forward received HL7 messages]]
 - [[HL7 Receivers feeding MWL SCPs]]
 - [[HL7 Triggered Expire Studies]]
 - [[Log received HL7 messages]]
+- [[Notify external HL7 receivers on Procedure Status Updates]]
 - [[Prefetch Studies on receive of HL7 messages]]
 - [[Suppress Patient Creation by HL7 Messages]]
-- [[Synchronize external HL7 receivers]]
+- [[Synchronize external HL7 receivers on Patient Information Updates]]
+
 #### HL7 Patient Administration Management
 - [[Accessing external archive PAM Services]]
 - [[Ignore HL7 messages referring already merged Patient]]
+
 #### HL7 Order Management
 - [[Conditional extraction of Scheduled Protocol Code]]
 - [[Extract Scheduled Procedure Step Status]]
 - [[Extract Scheduled station details]]
 - [[Update MWL status to COMPLETED for received studies]]
+
 #### HL7 Observation Reporting
 - [[Import Report as DICOM]]
 
-### RESTful Services
+### RESTful Services Specific Features 
 
 Note : Any external clients which want to access secured RESTful services of archive, shall always pass an access token
 retrieved from Keycloak in HTTP _Authorization_ header as _Bearer {Token}_. See [[Getting OIDC Access Token using curl]]
@@ -106,7 +140,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Storage Verification]]
 - [[Study Size Query Attributes Calculation]]
 
-### Unified Procedure Step (UPS) Processed Features
+### Unified Procedure Step (UPS) Processing Specific Features
 - [[Create UPS for Failed UPS Processing]]
 - [[Replace Queuing of Export Tasks using UWL]]
 - [[Replace Queuing of Retrieve Tasks using UWL]]
@@ -142,7 +176,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[STOW-RS Exporter]]
 - [[XDS Exporter]]
 
-### Study Retention Policies
+#### Study Retention Policies
 
 - [[HL7 Study Retention Policy]]
 - [[Study Retention Policy]]
@@ -157,13 +191,11 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[UI Permission Configuration]]
 - [[User Role Access to Viewer]]
 
-### Keycloak Configuration (child of `Archive Device`)
-- [[Keycloak Realm Management]]
-
 ## Secured Archive
 - [[Enabling SSL HTTPS for the Keycloak Server]]
 - [[Forward Authorization Requests]]
 - [[Getting OIDC Access Token using curl]]
+- [[Keycloak Realm Management]]
 - [[Secure Archive Users and Roles]]
 - [[Secure Archive UI and RESTful Services using Keycloak]]
 - [[Upgrade Secured]]
@@ -185,7 +217,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 ## Troubleshooting
 - [[Monitor Archive on remote host or docker container by VisualVM]]
 
-## Misc
+## Miscellaneous
 - [[Customize Keycloak Login Page]]
 - [[Cluster Keycloak with MariaDB and LDAP using Docker Standalone]]
 - [[Compare Studies in Archive with CSV Entries]]

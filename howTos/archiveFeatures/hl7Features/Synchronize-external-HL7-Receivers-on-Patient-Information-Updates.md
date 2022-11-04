@@ -1,7 +1,7 @@
 ## Overview
 
-One can use this feature when there is need to notify the configured HL7 receivers whenever below RESTful services of the 
-archive are used : 
+Use this feature to notify one or more configured external [[HL7 Receiver]] on patient information changes in archive 
+triggered by : 
 
 - Create Patient by [system generated data](http://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/IOCM-RS/CreatePatient)
 - [Update Patient attributes](http://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/IOCM-RS/UpdateOrCreatePatient)
@@ -11,7 +11,7 @@ or [more](http://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dc
 
 ## Configuration
 
-- Add a [[HL7 Receiver]] if not configured already.
+- Configure one or more [[HL7 Receiver]].
 - Upload [[Vendor Data]] if not already uploaded.
 
 ### Using Archive UI
