@@ -12,7 +12,7 @@ Content
     - [HL7 Observation Reporting](#hl7-observation-reporting)
   - [RESTful Services Specific Features](#restful-services-specific-features)
   - [Scheduler Triggered Features](#scheduler-triggered-features)
-  - [Unified Procedure Step (UPS) Processing Specific Features](unified-procedure-step-ups-processing-specific-features)
+  - [Unified Procedure Step (UPS) Processing Specific Features](#unified-procedure-step-ups-processing-specific-features)
 - [Configuration](#configuration)
   - [Device](#device)
   - [Device Extension](#device-extension)
