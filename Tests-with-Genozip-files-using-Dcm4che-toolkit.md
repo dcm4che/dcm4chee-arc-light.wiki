@@ -17,7 +17,7 @@ Content
 # Overview
 
 [Dcm4che toolkit](https://github.com/dcm4che/dcm4che/tree/master/dcm4che-tool) provides utilities to work with and store 
-[Genozip compressed genomic files](https://genozip.readthedocs.io/) to archive.
+[Genozip compressed genomic files](https://genozip.com) to archive.
 - [pdf2dcm](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-pdf2dcm/README.md) tool to 
   encapsulate Genozip compressed genomic files into DICOM objects.
 - [dcm2pdf](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcm2pdf/README.md) tool to
@@ -27,7 +27,7 @@ Content
 - [wadors](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-wadors/README.md) tool to
   retrieve Genozip compressed genomic files either as DICOM objects or as Bulk Data from server.
 
-[Genozip compressed genomic files](https://genozip.readthedocs.io/) are treated as [Bulk Data](https://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_3.9) 
+[Genozip compressed genomic files](https://genozip.com) are treated as [Bulk Data](https://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_3.9) 
 and therefore requires to be properly encapsulated or decapsulated to / from DICOM objects before storing to archive or 
 after retrieving from archive.
 
