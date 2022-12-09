@@ -1,5 +1,3 @@
-# UI appearance customization
-
 There is a limited possibility to customize the appearance of the UI. One can change the Background Image, Logo Image or can define a custom CSS file ( the last one is in a experimental phase ).
 
 ## Changing the Background Image and Logo
