@@ -6,7 +6,7 @@ Enable redirection of WADO URI requests for unavailable objects in archive to an
 
 ## Configuration
 
-Create a [[Remote Application Entity]] for an external archive and also create [[Web Application(s)]] referencing 
+Create a [[Remote Application Entity]] for an external archive and also create [[Web Application]] referencing 
 `WADO_URI` as `Web Service Class`. The `Web Service Path` shall reflect the URL path of WADO-URI service used by the 
 external archive.
 
