@@ -13,7 +13,7 @@ environment variables](https://github.com/dcm4che/dcm4chee-arc-light/issues/3658
 new Keycloak image can be found [here](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
 
 Upgrade steps differ slightly depending upon which LDAP version one is upgrading from, as well as the type of DB backend 
-used for Keycloak. Ensure to upgrade to latest Keycloak (_dcm4che/keycloak:19.0.3_) and LDAP (_dcm4che/slapd-dcm4chee:2.6.3-29.0_)
+used for Keycloak. Ensure to upgrade to latest Keycloak (_dcm4che/keycloak:20.0.2_) and LDAP (_dcm4che/slapd-dcm4chee:2.6.3-29.0_)
 images.
 **Note: These upgrade steps are effective only for Keycloak setups with LDAP User Federation**
 
@@ -116,7 +116,7 @@ $ docker run --network=default --name keycloak \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/keycloak/data:/opt/keycloak/data \
            -v /var/local/dcm4chee-arc/keycloak/themes:/opt/keycloak/themes \
-           -d dcm4che/keycloak:19.0.3
+           -d dcm4che/keycloak:20.0.2
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images in `docker-compose.yaml` 
 and environment variables accordingly,
@@ -137,7 +137,7 @@ services:
       - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
       - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
   keycloak:
-    image: dcm4che/keycloak:19.0.3
+    image: dcm4che/keycloak:20.0.2
     logging:
       driver: json-file
       options:

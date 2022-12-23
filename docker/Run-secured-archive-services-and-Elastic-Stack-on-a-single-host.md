@@ -180,7 +180,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e SYSLOG_PROTOCOL=TLS \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.6.3-29.0
+               -d dcm4che/slapd-dcm4chee:2.6.3-29.1
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server)
     by 
@@ -204,7 +204,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e KEYCLOAK_ADMIN=admin \
                -e KEYCLOAK_ADMIN_PASSWORD=changeit \
                -e KC_LOG=file \
-               -e KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_LEGACY_LOGOUT_REDIRECT_URI=true \
+               -e KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN=true \
                -e ARCHIVE_HOST=<docker-host> \
                -e GELF_ENABLED=true \
                -e LOGSTASH_HOST=logstash \
@@ -215,7 +215,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
-               -d dcm4che/keycloak:19.0.3
+               -d dcm4che/keycloak:20.0.2
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-keycloak-authentication-server)
     by
@@ -279,7 +279,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.29.0-secure
+               -d dcm4che/dcm4chee-arc-psql:5.29.1-secure
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
@@ -302,7 +302,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
     the URL.
 
-    Keycloak docker image `dcm4che/keycloak:19.0.3` and newer creates an OIDC client for OAuth2-Proxy for
+    Keycloak docker image `dcm4che/keycloak:20.0.2` and newer creates an OIDC client for OAuth2-Proxy for
     securing Kibana on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
     [`KIBANA_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_client_id),
     [`KIBANA_CLIENT_SECRET`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_client_secret) and
@@ -476,7 +476,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/logstash/filter-hashtree:/usr/share/logstash/data/filter-hashtree
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.3-29.0
+        image: dcm4che/slapd-dcm4chee:2.6.3-29.1
         logging:
           driver: gelf
           options:
@@ -489,7 +489,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
       keycloak:
-        image: dcm4che/keycloak:19.0.3
+        image: dcm4che/keycloak:20.0.2
         logging:
           driver: gelf
           options:
@@ -504,7 +504,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           KEYCLOAK_ADMIN: admin
           KEYCLOAK_ADMIN_PASSWORD: changeit
           KC_LOG: file
-          KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_LEGACY_LOGOUT_REDIRECT_URI: "true"
+          KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN: "true"
           GELF_ENABLED: "true"
           LOGSTASH_HOST: logstash
           KIBANA_CLIENT_ID: kibana
@@ -560,7 +560,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.29.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.29.1-secure
         logging:
           driver: gelf
           options:

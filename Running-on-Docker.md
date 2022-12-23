@@ -3,13 +3,13 @@ For older releases go [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/
 ## Docker images
 Repository | Tag(s)                                                                             | Description
 --- |------------------------------------------------------------------------------------| ---
-[dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.6.3-29.0`                                                                       | OpenLDAP server (slapd) with schemas and default configuration for dcm4che Archive 5
+[dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.6.3-29.1`                                                                       | OpenLDAP server (slapd) with schemas and default configuration for dcm4che Archive 5
 [dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `9.4.26-29`, `9.6.24-29`, `10.22-29`, `11.17-29`, `12.12-29`, `13.8-29`, `14.5-29` | PostgreSQL 9.4/9.6/10/11/12/13/14 for dcm4che Archive 5
-[dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.29.0`, `5.29.0-secure`, `5.29.0-secure-ui`                                      | Wildfly 24.0.1 with deployed dcm4che Archive 5 for use with PostgreSQL as DB
-[dcm4che/keycloak](https://hub.docker.com/r/dcm4che/keycloak) | `19.0.3`                                                                           | Keycloak 19.0.3
+[dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.29.1`, `5.29.1-secure`, `5.29.1-secure-ui`                                      | Wildfly 24.0.1 with deployed dcm4che Archive 5 for use with PostgreSQL as DB
+[dcm4che/keycloak](https://hub.docker.com/r/dcm4che/keycloak) | `20.0.2`                                                                           | Keycloak 20.0.2
 [dcm4che/oauth2-proxy](https://hub.docker.com/r/dcm4che/oauth2-proxy) | `7.3.0`                                                                            | OAuth2 Proxy 7.3.0 for securing access to System and Audit Logs via [Kibana](https://www.elastic.co/products/kibana)
-[dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `8.4.2-15`                                                                         | Logstash 8.3.2 for dcm4che Archive 5.x
-[dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) | `5.29.0`                                                                           | dcm4che Library and Tools 
+[dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `8.4.2-15`                                                                         | Logstash 8.4.2 for dcm4che Archive 5.x
+[dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) | `5.29.1`                                                                           | dcm4che Library and Tools 
 
 
 ##### Notes:

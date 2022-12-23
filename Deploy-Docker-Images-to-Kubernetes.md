@@ -141,7 +141,7 @@ spec:
         kubernetes.io/hostname: <elk-node>
       containers:
         - name: elasticsearch
-          image: elasticsearch:8.3.2
+          image: elasticsearch:8.4.2
           env:
             - name: ES_JAVA_OPTS
               value: -Xms1024m -Xmx1024m
@@ -261,7 +261,7 @@ spec:
         kubernetes.io/hostname: <elk-node>
       containers:
         - name: logstash
-          image: dcm4che/logstash-dcm4chee:8.3.2-14
+          image: dcm4che/logstash-dcm4chee:8.4.2-15
           ports:
             - containerPort: 12201
               protocol: UDP
@@ -388,7 +388,7 @@ spec:
         kubernetes.io/hostname: <elk-node>
       containers:
         - name: kibana
-          image: kibana:8.3.2
+          image: kibana:8.4.2
           ports:
             - containerPort: 5601
           volumeMounts:
@@ -1217,9 +1217,9 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     ```
     ```
     NAME                READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS          IMAGES                                    SELECTOR
-    elasticsearch       1/1     1            1           133m    elasticsearch       elasticsearch:8.3.2                       app=elasticsearch
-    logstash            1/1     1            1           130m    logstash            dcm4che/logstash-dcm4chee:8.3.2-14        app=logstash
-    kibana              1/1     1            1           129m    kibana              kibana:8.3.2                              app=kibana
+    elasticsearch       1/1     1            1           133m    elasticsearch       elasticsearch:8.4.2                       app=elasticsearch
+    logstash            1/1     1            1           130m    logstash            dcm4che/logstash-dcm4chee:8.4.2-15        app=logstash
+    kibana              1/1     1            1           129m    kibana              kibana:8.4.2                              app=kibana
     ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.2-27.0         app=ldap
     db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:14.4-27         app=db
     keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:19.0.1                   app=keycloak
