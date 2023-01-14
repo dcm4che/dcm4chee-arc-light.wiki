@@ -1,6 +1,8 @@
 This page gives an overview of tests that can be performed if the application has to use a cache storage for paralleling 
 access of objects from storage systems which provides more bandwidth using multiple connections in parallel.
 
+**DICOM objects stored on _nearline storage_ systems may be retrieved back to online storage using an independent storage system specifically intended to be used as a _retrieve cache_.**
+
 ## Configuration 
 
 Below is the basic configuration of nearline and retrieve cache storage systems that need to be done for each of the [tests](Retrieve-Cache-for-Nearline-Storage#tests).
@@ -30,7 +32,7 @@ One may
         dn: dcmStorageID=retrieve-cache,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dcmStorage
         dcmStorageID: retrieve-cache
-        dcmURI: file:///home/work/mount
+        dcmURI: ${jboss.server.data.url}/retrieve-cache/
         dcmDigestAlgorithm: MD5
         dcmExportStorageID: fs1
         dcmProperty: pathFormat={now,date,yyyy/MM/dd}/{0020000D,hash}/{0020000E,hash}/{00080018,hash}
