@@ -13,21 +13,28 @@ shall be used by archive containers for its configurations and by the Keycloak c
 
 1. Create `docker-compose.env` for first and second clusters as follows : 
    ```INI
+   ARCHIVE_HOST=<host1-IP-addr>
    STORAGE_DIR=/storage/fs1
    POSTGRES_DB=pacsdb
    POSTGRES_USER=pacs
    POSTGRES_PASSWORD=pacs
-   AUTH_SERVER_URL=http://keycloak:8880/auth
+   AUTH_SERVER_URL=http://keycloak:8843
    ```
-   Note the `AUTH_SERVER_URL` here uses `keycloak` in its hostname. On the first node, map this host `keycloak` to the 
-   IP Address of the first node in its `/etc/hosts` file. This is done in order to simulate a loadbalancer for two clusters.
+   Note:  
+   - `AUTH_SERVER_URL` here uses `keycloak` in its hostname. On the first node, map this host `keycloak` to the
+     IP Address of the first node in its `/etc/hosts` file. This is done in order to simulate a loadbalancer for two clusters.
+   - Replace `<host1-IP-addr>` with IP address / hostname of _**first node**_
 
 2. Specify services for _**first**_ node in a configuration file `docker-compose.yml` (e.g.) :
     ```yaml
     version: "3"
     services:
       host1-ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.48-22.2
+        image: dcm4che/slapd-dcm4chee:2.6.3-29.1
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - "389:389"
         env_file: docker-compose.env
@@ -62,25 +69,27 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:10.0.1
+        image: dcm4che/keycloak:20.0.2
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"   
         ports:
-          - "8880:8880"
           - "8843:8843"
-          - "8990:8990"
-          - "8993:8993"
           - "7600:7600"
         environment:
-          DB_VENDOR: mysql
-          KEYCLOAK_DB_CONNECTION_URL: jdbc:mysql://mariadb:3306/keycloak?serverTimezone=Europe/Vienna
+          KC_DB: mariadb
+          KC_DB_URL: jdbc:mariadb://mariadb:3306/keycloak?serverTimezone=Europe/Vienna
           JGROUPS_DISCOVERY_EXTERNAL_IP: host1
           JGROUPS_DISCOVERY_PROTOCOL: TCPPING
           JGROUPS_DISCOVERY_INITIAL_HOSTS: "host2[7600],host1[7600]"
-          HTTP_PORT: 8880
-          HTTPS_PORT: 8843
-          MANAGEMENT_HTTP_PORT: 8990
-          MANAGEMENT_HTTPS_PORT: 8993
+          KC_HTTPS_PORT: 8843
+          KC_HOSTNAME: host1-IP-addr
+          KEYCLOAK_ADMIN: admin
+          KEYCLOAK_ADMIN_PASSWORD: changeit
+          KC_LOG: file
+          KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN: "true"
           KEYCLOAK_WAIT_FOR: host1-ldap:389 mariadb:3306
-          JAVA_OPTS: -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -agentlib:jdwp=transport=dt_socket,address=*:8887,server=y,suspend=n
         depends_on:
           - host1-ldap
           - mariadb
@@ -91,9 +100,9 @@ shall be used by archive containers for its configurations and by the Keycloak c
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
-          - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
+          - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       db:
-        image: dcm4che/postgres-dcm4chee:12.2-22
+        image: dcm4che/postgres-dcm4chee:14.5-29
         logging:
           driver: json-file
           options:
@@ -106,7 +115,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.22.2-secure
+        image: dcm4che/dcm4chee-arc-psql:5.29.1-secure
         logging:
           driver: json-file
           options:
@@ -123,9 +132,9 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - "ldap:host1-IP-addr"
           - "host1:host1-IP-addr"
         environment:
+          LDAP_URL: "ldap://host1-ldap/"
           WILDFLY_CHOWN: /opt/wildfly/standalone /storage
           WILDFLY_WAIT_FOR: host1-ldap:389 db:5432
-          JAVA_OPTS: -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -agentlib:jdwp=transport=dt_socket,address=*:8787,server=y,suspend=n
         depends_on:
           - host1-ldap
           - keycloak
@@ -144,7 +153,11 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host2-ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.48-22.2
+        image: dcm4che/slapd-dcm4chee:2.6.3-29.1
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - "389:389"
         env_file: docker-compose.env
@@ -180,26 +193,26 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:10.0.1
+        image: dcm4che/keycloak:20.0.2
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"   
         ports:
-          - "8880:8880"
           - "8843:8843"
-          - "8990:8990"
-          - "8993:8993"
+          - "7600:7600"
         env_file: docker-compose.env
         environment:
-          DB_VENDOR: mysql
-          KEYCLOAK_DB_CONNECTION_URL: jdbc:mysql://mariadb:3306/keycloak?serverTimezone=Europe/Vienna
+          KC_DB: mariadb
+          KC_DB_URL: jdbc:mariadb://mariadb:3306/keycloak?serverTimezone=Europe/Vienna
           JGROUPS_DISCOVERY_EXTERNAL_IP: host2
           JGROUPS_DISCOVERY_PROTOCOL: TCPPING
           JGROUPS_DISCOVERY_INITIAL_HOSTS: "host1[7600],host2[7600]"
-          HTTP_PORT: 8880
-          HTTPS_PORT: 8843
-          MANAGEMENT_HTTP_PORT: 8990
-          MANAGEMENT_HTTPS_PORT: 8993
-          VALIDATE_PASSWORD_POLICY: "true"
+          KC_HTTPS_PORT: 8843
+          KC_HOSTNAME: host2-IP-addr
+          KC_LOG: file
+          KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN: "true"
           KEYCLOAK_WAIT_FOR: host2-ldap:389 mariadb:3306
-          JAVA_OPTS: -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -agentlib:jdwp=transport=dt_socket,address=*:8887,server=y,suspend=n
         depends_on:
           - host2-ldap
           - mariadb      
@@ -210,9 +223,9 @@ shall be used by archive containers for its configurations and by the Keycloak c
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
-          - /var/local/dcm4chee-arc2/keycloak:/opt/keycloak/standalone
+          - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       db:
-        image: dcm4che/postgres-dcm4chee:12.2-22
+        image: dcm4che/postgres-dcm4chee:14.5-29
         ports:
           - "5432:5432"
         env_file: docker-compose.env
@@ -221,7 +234,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.22.2-secure
+        image: dcm4che/dcm4chee-arc-psql:5.29.1-secure
         ports:
           - "8080:8080"
           - "8443:8443"
@@ -235,9 +248,9 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - "host2:host2-IP-addr"
         env_file: docker-compose.env
         environment:
+          LDAP_URL: "ldap://host2-ldap/"
           WILDFLY_CHOWN: /opt/wildfly/standalone /storage
           WILDFLY_WAIT_FOR: host2-ldap:389 db:5432
-          JAVA_OPTS: -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -agentlib:jdwp=transport=dt_socket,address=*:8787,server=y,suspend=n
         depends_on:
           - host2-ldap
           - keycloak
@@ -248,11 +261,14 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /var/local/dcm4chee-arc2/wildfly:/opt/wildfly/standalone
           - /var/local/dcm4chee-arc2/storage:/storage
     ```
-    replace _host1-IP-addr_ and _host2-IP-addr_ by the IP Addresses of the docker hosts where each of the two clusters 
-    are running, which must be resolvable by your DNS server. 
-    Note: In LDAP container configuration, we have used `SKIP_INIT_CONFIG: "true"`. This is to start LDAP without any 
-    configuration on second host; on enabling replication as explained in following steps, it shall pull the configuration 
-    from first LDAP.
+    Note:  
+    - Replace _host1-IP-addr_ and _host2-IP-addr_ by the IP Addresses of the docker hosts where each of the two clusters
+      are running, which must be resolvable by your DNS server. 
+    - In LDAP container configuration, we have used `SKIP_INIT_CONFIG: "true"`. This is to start LDAP without any configuration  
+      on second host; on enabling replication as explained in following steps, it shall pull the configuration from first LDAP.
+    - [KEYCLOAK_ADMIN](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#keycloak_admin) / [KEYCLOAK_ADMIN_PASSWORD](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#keycloak_admin_password) 
+      are not required in the keycloak container settings on second node, as the user credentials to authenticate Keycloak's 
+      master realm are already setup and initialized by keycloak container settings on first node. 
 
 4. Start `host1-ldap` and `mariadb` containers on first cluster 
    ```
@@ -308,11 +324,16 @@ shall be used by archive containers for its configurations and by the Keycloak c
 
 14. Verify that Keycloak on first cluster is completely started and is up and running by verifying in the server logs as : 
    ```
-   2019-11-25 16:49:29,459 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 60) WFLYSRV0010: Deployed "keycloak-server.war" (runtime-name : "keycloak-server.war")
-   2019-11-25 16:49:29,553 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0212: Resuming server
-   2019-11-25 16:49:29,558 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0062: Http management interface listening on http://172.22.0.4:8990/management and https://172.22.0.4:8993/management
-   2019-11-25 16:49:29,558 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0053: Admin console listening on http://172.22.0.4:8990 and https://172.22.0.4:8993
-   2019-11-25 16:49:29,559 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: Keycloak 10.0.1 (WildFly Core 11.1.1.Final) started in 49640ms - Started 686 of 974 services (682 services are lazy, passive or on-demand)
+   2023-01-20 08:35:01,084 INFO  [org.infinispan.CLUSTER] (keycloak-cache-init) ISPN000094: Received new cluster view for channel ISPN: [608a234f883d-50184|0] (1) [608a234f883d-50184]
+   2023-01-20 08:35:01,101 INFO  [org.infinispan.CLUSTER] (keycloak-cache-init) ISPN000079: Channel `ISPN` local address is `608a234f883d-50184`, physical addresses are `[172.31.0.4:40072]`
+   2023-01-20 08:35:45,439 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (main) Node name: 608a234f883d-50184, Site name: null
+   2023-01-20 08:35:45,543 INFO  [org.keycloak.broker.provider.AbstractIdentityProviderMapper] (main) Registering class org.keycloak.broker.provider.mappersync.ConfigSyncEventListener
+   2023-01-20 08:35:45,551 INFO  [org.keycloak.services] (main) KC-SERVICES0050: Initializing master realm
+   2023-01-20 08:35:49,777 INFO  [org.keycloak.services] (main) KC-SERVICES0004: Imported realm dcm4che from file /opt/keycloak/bin/../data/import/dcm4che-realm.json.
+   2023-01-20 08:35:50,194 INFO  [io.quarkus] (main) Keycloak 20.0.2 on JVM (powered by Quarkus 2.13.3.Final) started in 59.278s. Listening on: https://0.0.0.0:8843
+   2023-01-20 08:35:50,194 INFO  [io.quarkus] (main) Profile prod activated. 
+   2023-01-20 08:35:50,194 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-h2, jdbc-mariadb, jdbc-mssql, jdbc-mysql, jdbc-oracle, jdbc-postgresql, keycloak, logging-gelf, narayana-jta, reactive-routes, resteasy, resteasy-jackson, smallrye-context-propagation, smallrye-health, smallrye-metrics, vault, vertx]
+   2023-01-20 08:35:50,378 INFO  [org.keycloak.services] (main) KC-SERVICES0009: Added user 'admin' to realm 'master'
    ```
    This is done so that, when Keycloak is started on second cluster, it shall find the `dcm4che` realm in the clustered 
    MariaDB database and shall not override the settings of the same.   
@@ -322,38 +343,20 @@ shall be used by archive containers for its configurations and by the Keycloak c
    docker-compose up -d keycloak db arc
    ```
    Verify the logs of Keycloak on second cluster as explained in previous point.
-
-16. In the server logs of Keycloak on both sides, one shall also eventually see that the Keycloaks of the two clusters 
-   have discovered each other, as follows : 
    ````
-   2019-11-25 16:51:09,920 INFO  [org.infinispan.CLUSTER] (thread-11,ejb,3ff29e403864) ISPN000093: Received new, MERGED cluster view for channel ejb: MergeView::[cd93fdec978e|1] (2) [cd93fdec978e, 3ff29e403864], 2 subgroups: [3ff29e403864|0] (1) [3ff29e403864], [cd93fdec978e|0] (1) [cd93fdec978e]
-   2019-11-25 16:51:09,923 INFO  [org.infinispan.CLUSTER] (thread-11,ejb,3ff29e403864) ISPN100000: Node cd93fdec978e joined the cluster
-   2019-11-25 16:51:09,924 INFO  [org.infinispan.CLUSTER] (thread-11,ejb,3ff29e403864) ISPN000093: Received new, MERGED cluster view for channel ejb: MergeView::[cd93fdec978e|1] (2) [cd93fdec978e, 3ff29e403864], 2 subgroups: [3ff29e403864|0] (1) [3ff29e403864], [cd93fdec978e|0] (1) [cd93fdec978e]
-   2019-11-25 16:51:09,925 INFO  [org.infinispan.CLUSTER] (thread-11,ejb,3ff29e403864) ISPN100000: Node cd93fdec978e joined the cluster
-   2019-11-25 16:51:09,925 INFO  [org.infinispan.CLUSTER] (thread-11,ejb,3ff29e403864) ISPN000093: Received new, MERGED cluster view for channel ejb: MergeView::[cd93fdec978e|1] (2) [cd93fdec978e, 3ff29e403864], 2 subgroups: [3ff29e403864|0] (1) [3ff29e403864], [cd93fdec978e|0] (1) [cd93fdec978e]
-   2019-11-25 16:51:09,926 INFO  [org.infinispan.CLUSTER] (thread-11,ejb,3ff29e403864) ISPN100000: Node cd93fdec978e joined the cluster
-   2019-11-25 16:51:09,926 INFO  [org.infinispan.CLUSTER] (thread-11,ejb,3ff29e403864) ISPN000093: Received new, MERGED cluster view for channel ejb: MergeView::[cd93fdec978e|1] (2) [cd93fdec978e, 3ff29e403864], 2 subgroups: [3ff29e403864|0] (1) [3ff29e403864], [cd93fdec978e|0] (1) [cd93fdec978e]
-   2019-11-25 16:51:09,926 INFO  [org.infinispan.CLUSTER] (thread-11,ejb,3ff29e403864) ISPN100000: Node cd93fdec978e joined the cluster
-   2019-11-25 16:51:09,931 INFO  [org.infinispan.CLUSTER] (thread-11,ejb,3ff29e403864) ISPN000093: Received new, MERGED cluster view for channel ejb: MergeView::[cd93fdec978e|1] (2) [cd93fdec978e, 3ff29e403864], 2 subgroups: [3ff29e403864|0] (1) [3ff29e403864], [cd93fdec978e|0] (1) [cd93fdec978e]
-   2019-11-25 16:51:09,932 INFO  [org.infinispan.CLUSTER] (thread-11,ejb,3ff29e403864) ISPN100000: Node cd93fdec978e joined the cluster 
+   2023-01-20 07:37:34,906 INFO  [org.infinispan.CLUSTER] (keycloak-cache-init) ISPN000094: Received new cluster view for channel ISPN: [1d1ff27e148f-58712|0] (1) [1d1ff27e148f-58712]
+   2023-01-20 07:37:34,909 INFO  [org.infinispan.CLUSTER] (keycloak-cache-init) ISPN000079: Channel `ISPN` local address is `1d1ff27e148f-58712`, physical addresses are `[172.25.0.5:60822]`
+   2023-01-20 07:37:35,259 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (main) Node name: 1d1ff27e148f-58712, Site name: null
+   2023-01-20 07:37:35,865 INFO  [org.keycloak.services] (main) KC-SERVICES0003: Not importing realm dcm4che from file /opt/keycloak/bin/../data/import/dcm4che-realm.json.  It already exists.
+   2023-01-20 07:37:35,878 INFO  [org.keycloak.services] (main) KC-SERVICES0003: Not importing realm dcm4che from file /opt/keycloak/bin/../data/import/dcm4che-realm.json.  It already exists.
+   2023-01-20 07:37:36,176 INFO  [io.quarkus] (main) Keycloak 20.0.2 on JVM (powered by Quarkus 2.13.3.Final) started in 9.549s. Listening on: https://0.0.0.0:8843
+   2023-01-20 07:37:36,176 INFO  [io.quarkus] (main) Profile prod activated. 
+   2023-01-20 07:37:36,176 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-h2, jdbc-mariadb, jdbc-mssql, jdbc-mysql, jdbc-oracle, jdbc-postgresql, keycloak, logging-gelf, narayana-jta, reactive-routes, resteasy, resteasy-jackson, smallrye-context-propagation, smallrye-health, smallrye-metrics, vault, vertx]
    ````
-   and 
-   ```` 
-   2019-11-25 16:51:09,963 INFO  [org.infinispan.CLUSTER] (thread-13,ejb,cd93fdec978e) ISPN000093: Received new, MERGED cluster view for channel ejb: MergeView::[cd93fdec978e|1] (2) [cd93fdec978e, 3ff29e403864], 2 subgroups: [3ff29e403864|0] (1) [3ff29e403864], [cd93fdec978e|0] (1) [cd93fdec978e]
-   2019-11-25 16:51:09,964 INFO  [org.infinispan.CLUSTER] (thread-13,ejb,cd93fdec978e) ISPN100000: Node 3ff29e403864 joined the cluster
-   2019-11-25 16:51:09,965 INFO  [org.infinispan.CLUSTER] (thread-13,ejb,cd93fdec978e) ISPN000093: Received new, MERGED cluster view for channel ejb: MergeView::[cd93fdec978e|1] (2) [cd93fdec978e, 3ff29e403864], 2 subgroups: [3ff29e403864|0] (1) [3ff29e403864], [cd93fdec978e|0] (1) [cd93fdec978e]
-   2019-11-25 16:51:09,965 INFO  [org.infinispan.CLUSTER] (thread-13,ejb,cd93fdec978e) ISPN100000: Node 3ff29e403864 joined the cluster
-   2019-11-25 16:51:09,966 INFO  [org.infinispan.CLUSTER] (thread-13,ejb,cd93fdec978e) ISPN000093: Received new, MERGED cluster view for channel ejb: MergeView::[cd93fdec978e|1] (2) [cd93fdec978e, 3ff29e403864], 2 subgroups: [3ff29e403864|0] (1) [3ff29e403864], [cd93fdec978e|0] (1) [cd93fdec978e]
-   2019-11-25 16:51:09,966 INFO  [org.infinispan.CLUSTER] (thread-13,ejb,cd93fdec978e) ISPN100000: Node 3ff29e403864 joined the cluster
-   2019-11-25 16:51:09,966 INFO  [org.infinispan.CLUSTER] (thread-13,ejb,cd93fdec978e) ISPN000093: Received new, MERGED cluster view for channel ejb: MergeView::[cd93fdec978e|1] (2) [cd93fdec978e, 3ff29e403864], 2 subgroups: [3ff29e403864|0] (1) [3ff29e403864], [cd93fdec978e|0] (1) [cd93fdec978e]
-   2019-11-25 16:51:09,966 INFO  [org.infinispan.CLUSTER] (thread-13,ejb,cd93fdec978e) ISPN100000: Node 3ff29e403864 joined the cluster
-   2019-11-25 16:51:09,967 INFO  [org.infinispan.CLUSTER] (thread-13,ejb,cd93fdec978e) ISPN000093: Received new, MERGED cluster view for channel ejb: MergeView::[cd93fdec978e|1] (2) [cd93fdec978e, 3ff29e403864], 2 subgroups: [3ff29e403864|0] (1) [3ff29e403864], [cd93fdec978e|0] (1) [cd93fdec978e]
-   2019-11-25 16:51:09,967 INFO  [org.infinispan.CLUSTER] (thread-13,ejb,cd93fdec978e) ISPN100000: Node 3ff29e403864 joined the cluster
-   ```` 
 
-17. Once clustering of Keycloaks has been verified, proceed to [Register Archive UI as OIDC Client in Keycloak](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak) 
+16. Once Keycloak and archive containers have started, proceed to [Verify OIDC Client for Archive UI in Keycloak](Run-secured-archive-services-on-a-single-host#verify-oidc-client-for-archive-ui-in-keycloak) 
    on Keycloak of first cluster. 
-   Note that the `Valid Redirect URIs` and `Web Origins` it shall contain URLs of both sides, (e.g.) :
+   `Valid Redirect URIs` and `Web Origins` shall contain archive specific URLs of both clusters, (e.g.) :
    ````
    Root URL             : https://host1:8443/dcm4chee-arc/ui2
    Admin URL            : https://host1:8443/dcm4chee-arc/ui2
@@ -367,5 +370,11 @@ shall be used by archive containers for its configurations and by the Keycloak c
                           https://host2:8443
    ````
 
-18. Login to Archive UI of first cluster and verify that one is able to login. Logout and verify one is able to login on 
+   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-dcm4chee-arc-ui-clustered-setup.png)
+
+17. Login to Archive UI of first cluster and verify that one is able to login. Logout and verify one is able to login on 
    Archive UI of second cluster as well. 
+
+   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-mariadb-ldap-db-clustered-node1-arc-ui-login.png)
+
+   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-mariadb-ldap-db-clustered-node2-arc-ui-login.png)
