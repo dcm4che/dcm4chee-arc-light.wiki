@@ -4,7 +4,7 @@
 
 s.o.:
 - [[Cluster Keycloak with MariaDB and LDAP using Docker Swarm]]
-- [Keycloak - Blog - Keycloak Cluster Setup](https://www.keycloak.org/2019/04/keycloak-cluster-setup.html)
+- [Keycloak - Blog - Keycloak Cluster Setup](https://www.keycloak.org/2019/05/keycloak-cluster-setup.html)
 - [[Master to Master Replication between two MariaDB Servers]]
 
 Note : The whole setup entitles starting two types of Databases. MariaDB shall be the database used for Keycloak backend, 
