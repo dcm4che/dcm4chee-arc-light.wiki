@@ -11,8 +11,8 @@
     <tr>
         <td>dcm4che.org</td>
         <td>dcm4chee-arc-light</td>
-        <td>V5.29.1</td>
-        <td>Dec 2022</td>
+        <td>V5.29.2</td>
+        <td>To-be-released</td>
     </tr>
     <tr>
         <th>Integration Profiles Implemented</th>
@@ -238,6 +238,11 @@
     </tr>
     <tr>
         <th colspan="4">Radiology</th>
+    </tr>
+    <tr>
+        <td>AI Results (AIR)</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">Responder (R)</td>
     </tr>
     <tr>
         <td rowspan="2">Access to Radiology Information (ARI)</td>
