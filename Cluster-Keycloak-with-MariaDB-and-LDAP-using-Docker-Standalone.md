@@ -372,9 +372,10 @@ shall be used by archive containers for its configurations and by the Keycloak c
 
    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-dcm4chee-arc-ui-clustered-setup.png)
 
-17. Login to Archive UI of first cluster and verify that one is able to login. Logout and verify one is able to login on 
-   Archive UI of second cluster as well. 
+17. Open two browsers (eg. one Firefox normal and one Firefox in Private mode) simultaneously and login to archive UIs of two nodes.
 
-   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-mariadb-ldap-db-clustered-node1-arc-ui-login.png)
+   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-mariadb-ldap-db-clustered-arc-uis-login.png)
 
-   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-mariadb-ldap-db-clustered-node2-arc-ui-login.png)
+18. On Keycloak admin console, verify that the logged-in user has two sessions.
+
+   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-mariadb-ldap-db-arc-clustered-user-sessions.png)
