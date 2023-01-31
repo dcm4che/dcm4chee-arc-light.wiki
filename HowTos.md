@@ -106,7 +106,7 @@ Content
 
 ### RESTful Services Specific Features 
 
-Note : Any external clients which want to access secured RESTful services of archive, shall always pass an access token
+Note : Any external clients which want to access secured [[RESTful Services]] of archive, shall always pass an access token
 retrieved from Keycloak in HTTP _Authorization_ header as _Bearer {Token}_. See [[Getting OIDC Access Token using curl]]
 
 - [[Accessing External Archive]]
