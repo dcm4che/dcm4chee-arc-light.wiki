@@ -7,7 +7,7 @@ An `export` of objects can be done in two ways :
 
 ## Configuration
 
-- Configure a remote [[Web Application(s)]] for each of the system(s) acting as STOW-RS server(s). Archive is pre-configured
+- Configure a remote [[Web Application]] for each of the system(s) acting as STOW-RS server(s). Archive is pre-configured
   by default with a `stowrsd` device which can act as a remote STOW-RS server emulating the [stowrsd](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-stowrsd/README.md)
   tool where DICOM objects can be stored.
 - Optionally, configure one or more properties to this web application
