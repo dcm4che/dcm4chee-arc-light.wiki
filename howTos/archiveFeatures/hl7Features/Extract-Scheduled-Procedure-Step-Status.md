@@ -52,10 +52,10 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
         hl7OrderControlStatus: NW_IP
         hl7OrderControlStatus: XO_SC
         
-        dn: dcmSPSStatus=CANCELLED,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dn: dcmSPSStatus=CANCELED,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: top
         objectClass: hl7OrderSPSStatus
-        dcmSPSStatus: CANCELLED
+        dcmSPSStatus: CANCELED
         hl7OrderControlStatus: CA_CA
         
         dn: dcmSPSStatus=DISCONTINUED,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -82,9 +82,9 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
         hl7OrderControlStatus: NW_IP
         hl7OrderControlStatus: XO_SC
         
-        dn: dcmSPSStatus=CANCELLED,hl7ApplicationName=*,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dn: dcmSPSStatus=CANCELED,hl7ApplicationName=*,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: hl7OrderSPSStatus
-        dcmSPSStatus: CANCELLED
+        dcmSPSStatus: CANCELED
         hl7OrderControlStatus: CA_CA
         
         dn: dcmSPSStatus=DISCONTINUED,hl7ApplicationName=*,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
