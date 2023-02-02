@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 Choose to trigger storage commitment of objects once they have been exported to the destination to ensure that the 
 destination explicitly takes the responsibility for the safekeeping of the data into account.

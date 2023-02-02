@@ -1,4 +1,4 @@
-## Brief Description
+## Brief Description 
 
 This feature can be enabled for the case wherein DCM4CHEE archive acts as a long term archive and there also 
 exists a *Leading* archive which receives the regular DICOM/HL7 updates but doesn't forward the same to the long term archive.

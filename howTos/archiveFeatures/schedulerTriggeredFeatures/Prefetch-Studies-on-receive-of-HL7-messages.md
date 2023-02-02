@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 One can choose to prefetch some or all studies of a patient from an external archive on receive of HL7 messages for the 
 patient specified in PID-3 of received HL7 message.

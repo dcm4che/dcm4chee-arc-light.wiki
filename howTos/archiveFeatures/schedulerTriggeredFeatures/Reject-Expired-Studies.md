@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 - Configure a [[Study Retention Policy]] for rule based application of a retention period for study/series. 
 - Expired studies/series may be rejected or moved/exported automatically using a scheduler as explained below. 

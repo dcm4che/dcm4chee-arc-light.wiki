@@ -29,6 +29,7 @@ Content
 
 ## Audit Records
 - [[Emission of Audit Messages]]
+  - [[Supported Audit Messages and Events]]
   - [Supported Audit Trail Profiles](https://dcm4chee-arc-cs.readthedocs.io/en/latest/security/profiles.html#audit-trail-profiles)
   - [[View Audit Messages in Kibana]]
     - [[Secure Kibana using OAuth2 Proxy]]

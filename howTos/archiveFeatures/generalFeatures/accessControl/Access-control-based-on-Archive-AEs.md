@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 This feature can be used when the use case is such that there are multiple Application Entities which
 need to store objects to a central archive, but one Application Entity should not be able to see the studies 
 sent by the other Application Entities. 

@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 This feature helps user decide whether the Patient Information (i.e Patient ID and Patient Name) sent out in System and/or Audit logs should be hashed or not. 
 

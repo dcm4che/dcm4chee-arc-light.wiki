@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 As per IHE, in the [Instance Availability Notification transaction (RAD-49)](http://ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol3.pdf#page=102),
 an archive sends message to relevant actors informing them of availability status of newly stored DICOM objects.

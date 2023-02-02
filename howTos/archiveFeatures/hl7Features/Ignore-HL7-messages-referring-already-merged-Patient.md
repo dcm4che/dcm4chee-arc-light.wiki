@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 There may be scenarios where multiple HL7 systems send **same** HL7 message concurrently to an archive. If these messages 
 are Patient Merge messages, then the first occurrence of such message merges the two patients and as per IHE rejects any 

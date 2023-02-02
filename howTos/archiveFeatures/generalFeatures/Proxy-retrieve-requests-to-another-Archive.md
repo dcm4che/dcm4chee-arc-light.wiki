@@ -1,7 +1,7 @@
 - [Proxy Retrieve](#proxy-retrieve)
 - [Cache Retrieve](#cache-retrieve)
  
-### Proxy Retrieve
+### Proxy Retrieve 
 
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/retrieve-proxy.svg)
 

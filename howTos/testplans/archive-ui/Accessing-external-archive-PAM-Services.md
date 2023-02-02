@@ -1,4 +1,4 @@
-## Configuration
+## Configuration 
 
 If the external archive supports [Patient Administration Management](https://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol1.pdf#page=134), 
 profile, below configurations can be done to work on patients of external archive from your own archive.

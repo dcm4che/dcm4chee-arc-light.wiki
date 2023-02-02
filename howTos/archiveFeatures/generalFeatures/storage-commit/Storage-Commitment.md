@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 As per IHE, the objective of the [Storage Commitment transaction (RAD-10](http://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol2.pdf#page=158),
 is to provide a formal release of storage responsibility to the system storing the objects.

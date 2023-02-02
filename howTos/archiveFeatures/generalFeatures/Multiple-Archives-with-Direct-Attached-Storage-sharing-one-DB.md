@@ -1,6 +1,6 @@
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/shared-db-direct-attached-storage.svg)
 
-## Configuration
+## Configuration 
 
 **On Application Entity level of 1st Archive** - dcmAltCMoveSCP attribute needs to be created and set to DCM4CHEE2 which is the AE Title of 2nd Archive. When images or studies are stored on the 1st archive, it is also available on 2nd archive because both archives are sharing the same database.
 

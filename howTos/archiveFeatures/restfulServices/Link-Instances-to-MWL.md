@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 One may choose to link instances of a study to an existing Modality Worklist Item in the following cases : 
 

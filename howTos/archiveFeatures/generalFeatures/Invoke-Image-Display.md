@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 This feature helps the user of a non image-aware system like an EHR, PHR or RIS, to request the display of studies for a patient, 
 and have the display performed by an image-aware system like an Image Display (PACS). More details related to 

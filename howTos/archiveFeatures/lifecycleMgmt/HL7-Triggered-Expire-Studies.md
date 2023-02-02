@@ -1,4 +1,4 @@
-## Overview 
+## Overview
   
 _**Only**_ one of the following 3 code flows (see left to right) is executed for Studies of a Patient 
 (which is referenced in incoming HL7 messages to archive)  

@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 Certain retrieve destinations have issues to process particular SOP Classes received in a particular Transfer Syntax, 
 although they accept the corresponding Presentation Context on Association Negotiation. To cater to this, one may restrict 

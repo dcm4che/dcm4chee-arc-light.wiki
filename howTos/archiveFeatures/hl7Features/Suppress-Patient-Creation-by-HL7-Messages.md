@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 This feature can be used if one wants to suppress the creation of patients in the archive for the configured HL7 messages.
 If this feature is enabled, the processing of messages will be done only for the already existing patients in the archive.
 This can be explained as mentioned below : 

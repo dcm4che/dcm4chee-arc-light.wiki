@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 Attributes of received DICOM object can be overwritten using XSLT stylesheets before they are stored to the archive. One 
 may configure one or more XSL stylesheets depending on the requirements. To do this, one needs to create Attribute Coercions. 

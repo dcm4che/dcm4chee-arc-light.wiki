@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 For use cases or scenarios where the DICOM objects may contain non unique patient ID, one may choose to ensure 
 uniqueness of such Patient IDs in archive by supplementing Issuer of Patient ID derived from other attributes of the 

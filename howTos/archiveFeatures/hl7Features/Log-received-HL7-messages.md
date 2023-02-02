@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 One can enable this feature if logging of the HL7 messages is required by the application. Enabling this feature will 
 log the unparsed HL7 messages to a location configured by user. 
 It also provides the user to log the unparsed HL7 messages which were not successfully accepted by the archive.

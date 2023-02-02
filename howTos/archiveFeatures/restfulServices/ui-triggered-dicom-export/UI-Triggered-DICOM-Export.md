@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 DICOM objects can be exported to remote destinations either over web or using DICOM upper layer services. Archive's UI 
 and RESTful services provides user with three ways to export objects to a destination : 

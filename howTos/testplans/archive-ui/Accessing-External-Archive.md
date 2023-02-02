@@ -1,4 +1,4 @@
-## Overview 
+## Overview
 
 In addition to [[Accessing own archive]] configure [[Remote Application Entity]] for an external archive in order to 
 start using the Web services on an external archive. One can also access other DICOM Upper Layer services and HL7 services 

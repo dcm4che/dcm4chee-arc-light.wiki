@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 One may choose to reject objects with `Data Retention Expired` reason automatically once the objects have been exported 
 to the desired destination. This is useful together with [[Move Expired Studies before Rejection]] wherein it may be 

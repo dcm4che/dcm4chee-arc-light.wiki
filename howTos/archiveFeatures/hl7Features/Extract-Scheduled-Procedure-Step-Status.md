@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 This feature helps the user to configure scheduled procedure step status for incoming Modality Worklist HL7 Order feed messages. 
 Following Scheduled Procedure Step Statuses are currently supported by the archive :

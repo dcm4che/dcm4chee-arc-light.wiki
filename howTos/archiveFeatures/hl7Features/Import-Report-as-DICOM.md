@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 The Report Manager transmits verified Structured Reports or Encapsulated PDFs as unsolicited HL7 observations to the 
 archive. This feature can be enabled to store the text reports or encapsulated documents in incoming HL7 ORU^R01 messages 

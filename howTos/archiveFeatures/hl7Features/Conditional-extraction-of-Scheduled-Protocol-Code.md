@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 This feature can be enabled when one wants to extract the Scheduled Protocol code in OBR segment field 4 either from  
 component 1 or component 4 in the incoming HL7 Order message.
