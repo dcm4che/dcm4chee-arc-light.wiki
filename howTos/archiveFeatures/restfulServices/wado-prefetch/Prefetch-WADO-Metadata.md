@@ -1,4 +1,4 @@
-## Prefetch WADO Metadata
+## Prefetch WADO Metadata 
 This use case specifies how one can enable only pre-fetch of metadata of objects.  
 
 ## Configuration

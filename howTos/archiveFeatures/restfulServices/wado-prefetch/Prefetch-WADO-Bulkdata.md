@@ -1,4 +1,4 @@
-## Prefetch WADO Bulkdata
+## Prefetch WADO Bulkdata 
 This use case specifies how one can enable pre-fetch of objects' JPEG image data only.
 
 ### Exporter

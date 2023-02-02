@@ -1,4 +1,4 @@
-## Prefetch WADO Bulkdata and Metadata
+## Prefetch WADO Bulkdata and Metadata 
 This use case specifies how one can enable pre-fetch of WADO objects' JPEG image data as well as metadata. 
 
 ### Exporter

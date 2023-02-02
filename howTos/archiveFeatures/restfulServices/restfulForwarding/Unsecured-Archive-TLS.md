@@ -5,7 +5,7 @@ To enable TLS with Unsecured Archive, one would need to add `dcmTLSAllowAnyHostn
 Also, `https` connection shall be configured on `Archive 2`, and the same shall be referenced in the `Web Application` 
 configured on `Archive 2`.  
 
-## Configuration
+## Configuration 
 
 One may either
 - create a LDIF file (e.g.):

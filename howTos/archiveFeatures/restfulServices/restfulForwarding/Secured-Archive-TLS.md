@@ -6,7 +6,7 @@ To enable TLS with Secured Archive, one would need to add `dcmTLSAllowAnyHostnam
 Also, `https` connection shall be configured on `Archive 2`, and the same shall be referenced in the `Web Application` 
 configured on `Archive 2`.  
 
-## Configuration
+## Configuration 
 
 - Ensure [Keycloak Configuration](Secured-Archive-Non-TLS#keycloak-configuration) and [Wildfly Configuration](Secured-Archive-Non-TLS#wildfly-configuration) are done.
 

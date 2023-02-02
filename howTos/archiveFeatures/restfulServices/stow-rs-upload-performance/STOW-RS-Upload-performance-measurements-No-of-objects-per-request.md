@@ -1,4 +1,4 @@
-### Overview
+### Overview 
 
 Enable to send several hundreds or thousands of DICOM files to STOW-RS server by splitting them into several http requests 
 sent over one TCP connection. 

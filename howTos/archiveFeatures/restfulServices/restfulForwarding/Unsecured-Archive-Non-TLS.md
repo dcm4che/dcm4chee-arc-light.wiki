@@ -2,7 +2,7 @@ Starting with version 5.16.2, [Target URL and Keycloak Server ID are no longer s
 These 2 attributes are now replaced with a Web Application Name](https://github.com/dcm4che/dcm4chee-arc-light/issues/1924). 
 This `Web Application` shall be configured on a different archive (which may be present in a different cluster).
 
-## Configuration
+## Configuration 
 
 One may either
 - create a LDIF file (e.g.):

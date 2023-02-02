@@ -8,7 +8,7 @@ A `Keycloak Client` child object shall be configured on `Archive 2`. This shall 
 configured on `Archive 2`. The `Keycloak Client ID` that is used shall correspond to the client configured/created in 
 `dcm4che` realm of `Keycloak 2`. 
 
-## Configuration
+## Configuration 
 
 ### Keycloak Configuration : Keycloak 2 (used for authentication of Archive 2)
 
