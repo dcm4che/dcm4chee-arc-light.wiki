@@ -14,7 +14,7 @@ instead of forwarding based on rules.
 
 With Queued Export one can also send out :
 - Instance Availability Notification : After study/series/objects are exported to a destination, send an
-  Instance Availability Notification to one or more system(s). Refer [Export Triggered IAN](Export-Triggered#ui-based-export-triggered-ian)
+  Instance Availability Notification to one or more system(s). Refer [Export Triggered IAN](Export-Triggered-IAN#ui-based-export-triggered-ian)
 - Storage Commitment request : After study/series/objects are exported to a destination, send a [[Storage Commitment]]
   request to system. See [[Export Triggered Storage Commitment]]
 
