@@ -6,10 +6,10 @@ By enabling this feature, user can configure the pre fetch of WADO objects by a 
 ## Use Cases with Configuration
 
 Note : Wado Exporter code and configuration has been redesigned as part of [issue](https://github.com/dcm4che/dcm4chee-arc-light/issues/3069) 
-wherein WADO service specific [[Web Application(s)]] are required. Normally the use cases for WADO export may be to 
+wherein WADO service specific [[Web Application]] are required. Normally the use cases for WADO export may be to 
 1. Pre-fetch the image and/or metadata on some cache server for faster access. In such use cases it is required that the 
 user configure a separate device and configure HTTP Protocol specific connections on it which are then used for referencing 
-in [[Web Application(s)]] to be configured on this new created device used as a cache device.
+in [[Web Application]] to be configured on this new created device used as a cache device.
 2. Use this exporter to create copies of images and/or metadata files on same device to be used for some processing by a 
 third party application. The configurations explained below are for this use case. 
    - As the default configuration of archive device `dcm4chee-arc` does not contain any HTTP Protocol specific connections, 
