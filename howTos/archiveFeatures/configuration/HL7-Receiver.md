@@ -1,7 +1,7 @@
 ## Overview 
 
 This page explains how one can add one or more HL7 receivers to their configuration. HL7 receivers are needed if one wants 
-to make use of features [[Forward received HL7 messages]] and [[Synchronize external HL7 Receivers]]
+to make use of features [[Forward received HL7 messages]] and / or [[Synchronize external HL7 receivers on Patient Information Updates]]
 
 ## Configuration
 
