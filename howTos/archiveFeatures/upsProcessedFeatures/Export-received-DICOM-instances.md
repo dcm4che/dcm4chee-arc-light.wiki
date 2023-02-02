@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 This is an alternative to [[Forwarding of received instances]] which makes use of an [[UPS on Store]] and 
 [[UPS Processing Rule]] instead of an [[Export Rule]] and a [[DICOM Exporter]]. This feature makes use of 

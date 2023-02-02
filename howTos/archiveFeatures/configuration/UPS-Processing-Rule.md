@@ -5,7 +5,7 @@ using [[UPS on Store]] may be processed using a UPS Processing rule. Default LDA
 pre-configured with UPS processing rules for : 
 - DICOM_EXPORT : export of received DICOM objects  
 
-## Configuration
+## Configuration 
 
 A rule for processing UPS may be configured either on : 
 - Archive Device level : Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Archive Device 

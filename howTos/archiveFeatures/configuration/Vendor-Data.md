@@ -1,7 +1,7 @@
 This page explains how one can add Vendor data to an archive device. Vendor data pertains to the stylesheets used by 
 the archive for various purposes like processing of HL7 messages, coercion of object attributes to ensure DICOM VR compliance etc. The `vendor-data.zip` file is present in the distribution package or if one manually builds the dcm4chee-arc-light, it is present in `ldap` folder inside `/dcm4chee-arc-light/dcm4chee-arc-assembly/target/dcm4chee-arc-5.x.x-psql.zip`
 
-## Configuration
+## Configuration 
 
 ### Using Archive UI
 

@@ -8,7 +8,7 @@ capable of receiving HL7 Patient Demographics Query messages.
   `Menu -> Configuration -> Devices -> dcm4chee-arc -> Extensions -> Edit extension -> Device Extension -> Child Objects 
   -> HL7 Applications`)
 
-### Using Archive UI
+### Using Archive UI 
 
 - Go to `Menu -> Configuration -> Devices -> dcm4chee-arc -> Extensions -> Edit extension -> Device Extension ->
   Archive Device Extension -> Child Objects -> PDQ Service`.

@@ -3,7 +3,7 @@
 Create a [Unified Procedure Step (UPS)](http://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_7.11.1) 
 on receive of DICOM objects using UPS on Store rule.
 
-## Configuration 
+## Configuration
 
 A rule for UPS on store may be configured either on : 
 - Archive Device level : Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Archive Device 

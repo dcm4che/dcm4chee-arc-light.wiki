@@ -1,7 +1,7 @@
 This page briefly describes the tests how one can use C-FIND, C-MOVE and C-STORE SCP provided by **same single AE** on 
 external archive.
 
-## Configuration
+## Configuration 
 
 Configure [[Remote Application Entity]] for an external archive.
 

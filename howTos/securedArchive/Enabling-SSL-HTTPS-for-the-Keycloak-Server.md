@@ -1,6 +1,6 @@
 [[Secure Archive UI and RESTful Services using Keycloak]] first.
 
-### Allow validation for any host name
+### Allow validation for any host name 
 
 This use case applies for validation of _**any**_ host trying to connect to secured version of dcm4chee archive over https.
 

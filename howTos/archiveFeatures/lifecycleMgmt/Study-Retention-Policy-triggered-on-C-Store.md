@@ -1,4 +1,4 @@
-## Overview 
+## Overview
 
 On receive of first object of a Series, _**only**_ one of the following 4 code flows (see left to right) is executed :  
 

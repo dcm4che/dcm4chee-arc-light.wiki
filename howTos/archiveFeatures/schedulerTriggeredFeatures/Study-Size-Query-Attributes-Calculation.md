@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 Eager calculation of study size and study series query attributes can now be triggered using a scheduler. 
 

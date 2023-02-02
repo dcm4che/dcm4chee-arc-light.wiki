@@ -4,7 +4,7 @@ A DICOM PDQ Service searches for patient demographics for patient(s) available o
 
 Ensure to create a [[Remote Application Entity]] for external archive or external C-FIND SCP.
 
-### Using Archive UI
+### Using Archive UI 
 
 - Go to `Menu -> Configuration -> Devices -> dcm4chee-arc -> Extensions -> Edit extension -> Device Extension -> 
   Archive Device Extension -> Child Objects -> PDQ Service`. 

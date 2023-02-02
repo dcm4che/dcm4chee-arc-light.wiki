@@ -1,6 +1,6 @@
 Upgrade Secure DCM4CHEE Archive light
 =====================================
-
+ 
 Upgrade [Database](Upgrade#update-database-schema) and [LDAP](Upgrade#update-ldap-schema).
 In addition to upgrading [Wildfly](Upgrade#update-wildfly-deployment) below upgrade also needs to be done for secured archive.
 

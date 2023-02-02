@@ -2,7 +2,7 @@ Forward the C-MOVE requests to external archive (for no Study found with Study I
 
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/retrieve-cache.svg)
 
-## Configuration
+## Configuration 
 
 ### Using Archive UI
 

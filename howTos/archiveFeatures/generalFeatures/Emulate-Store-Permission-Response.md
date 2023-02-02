@@ -1,4 +1,4 @@
-### Overview
+### Overview 
 
 If no external service has been configured to authorize objects, archive checks if it has to emulate any store permission 
 service response. Objects are only stored if the configured store permission service response matches with regular expression 

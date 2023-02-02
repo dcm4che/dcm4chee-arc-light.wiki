@@ -2,7 +2,7 @@ Register a new application entity on an existing remote device or on a new creat
 
 ## Configuration 
 
-### Using Archive UI
+### Using Archive UI 
 
 1. Go to `Menu -> Configuration`, then on `Devices` page, select `AE list` tab which displays the complete list of configured AE titles.
 Use `+` to register a new application entity.

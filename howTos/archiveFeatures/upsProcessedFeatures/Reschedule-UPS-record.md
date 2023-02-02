@@ -5,7 +5,7 @@ with an item in it referring the to SOP Class UID and SOP Instance UID of the ol
 As the feature is [yet to be implemented in the archive UI](https://github.com/dcm4che/dcm4chee-arc-light/issues/2748), 
 the following test can be done directly using curl.
 
-### Test and Verification
+### Test and Verification 
 
 - Go to `Navigation -> UWL` and search UPS records by specifying one or more filters, as required.
 - Use `Show Attributes` against the UPS record which you want to reschedule. Select the value of `SOP Instance UID` and 

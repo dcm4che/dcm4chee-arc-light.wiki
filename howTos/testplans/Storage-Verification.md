@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 This feature enables user to do storage verifications of all new incoming studies using a scheduler thereby enabling 
 regular integrity checks automatically of the objects of the studies. User does not need to trigger storage commitment 

@@ -3,7 +3,7 @@
 This page briefly describes how one can move objects / studies from local cache archives to long term nearline storage. 
 A nearline storage may be required to back up the studies, eventually freeing up space from local archives acting as cache.
 
-## Basic Configuration
+## Basic Configuration 
 
 - Upto archive version 5.23.3, exporting objects of studies from local cache archives to long term nearline storage made 
   use of Wildfly's Java Messaging Service. Requires corresponding queue to be added in Wildfly configuration (if not 

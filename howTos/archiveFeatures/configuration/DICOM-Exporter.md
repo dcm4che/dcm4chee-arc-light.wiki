@@ -11,7 +11,7 @@ An `export` of objects can be done in two ways :
   by default with a `storescp` device which can act as a remote destination emulating the [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md)
   tool where DICOM objects can be stored.
 
-### Using Archive UI
+### Using Archive UI 
 
 There are two ways to Create an `Exporter` using the `Configuration` page of Archive UI.
 

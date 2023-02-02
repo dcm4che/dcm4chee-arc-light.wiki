@@ -3,7 +3,7 @@
 [[S3 Storage]] may be used as an alternative to filesystems as storage systems for DICOM objects stored to archive. This 
 page explains how an Amazon S3 can be configured as an ONLINE or NEARLINE storage backend. 
 
-## Amazon S3 
+## Amazon S3
 
 - Login to [Amazon S3 console for your region](https://s3.console.aws.amazon.com/s3/home?region=eu-central-1)
 - Create a bucket

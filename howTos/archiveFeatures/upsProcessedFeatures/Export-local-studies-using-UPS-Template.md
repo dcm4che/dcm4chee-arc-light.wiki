@@ -1,4 +1,4 @@
-## Overview 
+## Overview
 
 This page briefly describes an alternative to current existing implementation of : 
 - [Export Studies specified in CSV](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/EXPORT-RS/ExportStudiesCSV) 

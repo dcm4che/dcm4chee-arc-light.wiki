@@ -15,7 +15,7 @@ To do the tests wherein Dcm4chee archive acts as the Imaging Document Source in 
 
 ## Configuration
 
-### Using Archive UI
+### Using Archive UI 
 
 There are two ways to Create a `XDS-Exporter` using the `Configuration` page of Archive UI.
 

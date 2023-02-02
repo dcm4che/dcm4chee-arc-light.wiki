@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 Compression of images triggered by a scheduler may be used in the following cases : 
 - images previously stored to archive were not compressed because no compression rule was configured. 

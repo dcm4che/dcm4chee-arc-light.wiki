@@ -4,7 +4,7 @@
 - [[Google as Identity Provider]]
 - [[Github as Identity Provider]]
 
-## Mapper Configuration
+## Mapper Configuration 
 
 1. Create `Mapper(s)` to assign roles to the users, authenticating themselves via Social Identity Provider, to access and/or 
 have modification rights on the archive. Go to the `Mappers` tab of the created Identity Providers in Keycloak and `Create`. 

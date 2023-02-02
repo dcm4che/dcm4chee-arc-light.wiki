@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 Configuring one or more AccessControlID to a particular Application Entity defines which studies it can see
 

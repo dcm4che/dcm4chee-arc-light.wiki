@@ -1,4 +1,4 @@
-## Configurations in Keycloak and Github 
+## Configurations in Keycloak and Github  
 
 - Verify [Github's certificate CA in JDK Truststore](#githubs-certificate-ca-in-jdk-truststore). 
 - Create [Github as Identity Provider](https://www.keycloak.org/docs/latest/server_admin/#github) 

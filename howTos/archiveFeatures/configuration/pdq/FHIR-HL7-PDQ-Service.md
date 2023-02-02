@@ -4,7 +4,7 @@ supplier capable of responding to [(GET) FHIR HTTP requests](http://hl7.org/fhir
 
 Example of FHIR Patient Demographics Supplier - [HAPI FHIR Server](https://github.com/smart-on-fhir/hapi)
 
-## Configuration
+## Configuration 
 
 ### Device & Network Connection for external patient demographics supplier
 

@@ -1,4 +1,4 @@
-Below is the list of emitted audit messages supported by the archive and their trigger events / transactions respectively .
+Below is the list of emitted audit messages supported by the archive and their trigger events / transactions respectively.
 
 | Audit Messages | Events / transactions | Archive Secured |
 | --- | --- | --- |

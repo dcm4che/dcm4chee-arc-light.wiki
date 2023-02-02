@@ -4,7 +4,7 @@ A UPS On UPS Completed rule is typically used for use cases explained as part of
 a [Unified Procedure Step (UPS)](http://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_7.11.1) is created 
 only when previous UPS records are COMPLETED.
 
-## Configuration
+## Configuration 
 
 A rule for UPS on store may be configured either on : 
 - Archive Device level : Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Archive Device 

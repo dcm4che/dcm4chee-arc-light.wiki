@@ -3,7 +3,7 @@ to understand the description of attributes.
 
 Refer [[Generic Storage]] for general information on storage configuration.
 
-To configure S3 backend, use:
+To configure S3 backend, use: 
 
     dcmURI: jclouds:s3:<endpoint>
     dcmProperty: identity=<access-key>

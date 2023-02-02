@@ -12,7 +12,7 @@ The storage shall be referenced on :
 User has the option to reference the same storage for all three purposes or may choose to create different storage descriptors and 
 reference one for each type of storage purpose. This can be seen in sample configuration file provided by the archive.
 
-Using Archive UI
+Using Archive UI 
 ----------------
 
 1. Go to `Menu -> Configuration`, then on `Devices` page, use `Edit Device` of `dcm4chee-arc` device.

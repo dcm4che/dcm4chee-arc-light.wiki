@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 Configuring Store Access Control ID defines which `access_control_id` will be assigned to a study (in database). It can 
 be done in following two ways : 
 - Configuring directly on Application Entity

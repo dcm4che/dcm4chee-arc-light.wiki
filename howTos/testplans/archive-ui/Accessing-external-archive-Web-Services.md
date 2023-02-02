@@ -1,4 +1,4 @@
-## Configuration
+## Configuration 
 
 If the external archive supports [DICOM Web Services](http://dicom.nema.org/medical/dicom/current/output/html/part18.html), 
 configuration of a http network connection is required.

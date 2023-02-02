@@ -191,7 +191,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 ### UI Configuration (child of `Device Extension`)
 - [[UI Permission Configuration]]
 - [[User Role Access to Viewer]]
-- [[UI appearence custommisation]]
+- [[UI Appearance Customization]]
 
 ## Secured Archive
 - [[Enabling SSL HTTPS for the Keycloak Server]]

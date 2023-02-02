@@ -1,7 +1,7 @@
 This page explains how one can add an Attribute Coercion rule to an Archive Device or to an Application Entity of an 
 Archive Device.
 
-## Configuration
+## Configuration 
 
 Note : 
 - Attribute Coercion can be configured on Archive Device level or on Archive Application Entity Extension level. 

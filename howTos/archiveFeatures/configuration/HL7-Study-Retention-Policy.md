@@ -9,7 +9,7 @@ _**minimum or maximum**_ retention periods on [[HL7 Study Retention Policy]] for
 
 ## Configuration
 
-### Using Archive UI
+### Using Archive UI 
 
 - HL7 Study Retention Policy can be configured on : 
     - Archive device level : Set expiration date to studies on receive of HL7 messages by **any** HL7 Application of Archive

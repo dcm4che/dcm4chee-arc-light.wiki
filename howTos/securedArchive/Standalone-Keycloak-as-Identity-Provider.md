@@ -1,7 +1,7 @@
 - Once archive is secured with Keycloak as [explained](Secure-Archive-UI-and-RESTful-Services-using-Keycloak)
 create Standalone Keycloak as Identity Provider in `dcm4che` realm. 
 
-## Standalone Keycloak Installation and Configuration
+## Standalone Keycloak Installation and Configuration 
 
 1. Start the Standalone Keycloak System using docker
 

@@ -2,7 +2,7 @@ Storage commitment of objects can be triggered based on [[Forwarding of received
 
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/rule-based-export-triggered-stgcmt.svg)
 
-### Configuration
+### Configuration 
 
 Configure one or more [[Export Rule]]
 

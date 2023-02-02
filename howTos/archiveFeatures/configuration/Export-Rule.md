@@ -4,7 +4,7 @@ An Export Rule is needed when one wants to export the objects to a destination, 
 having the need to manually export the objects using UI and RESTful services. One may refer 
 [Rule based export](Forwarding-of-received-instances).
 
-## Configuration
+## Configuration 
 
 ### Using Archive UI
 

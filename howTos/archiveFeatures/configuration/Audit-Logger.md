@@ -2,7 +2,7 @@ This page explains how one can add an Audit logger to archive device. An Audit l
 
 ## Configuration
 
-### Using Archive UI
+### Using Archive UI 
 1. Go to `Menu -> Configuration`, then on `Devices` page, select the archive device to which Audit logger needs to be added.
 2. In the `Child Objects` of `Network Connections` ensure you have a `syslog` type of connection, else you need to add one.
     

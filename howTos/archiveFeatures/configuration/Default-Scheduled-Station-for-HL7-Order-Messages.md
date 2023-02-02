@@ -1,5 +1,5 @@
 ## Overview
-
+ 
 This page explains how one can create a default scheduled station `scheduledstation` device required for HL7 order messages processing.
 While processing the HL7 order messages, archive requires this default scheduled station device when : 
 

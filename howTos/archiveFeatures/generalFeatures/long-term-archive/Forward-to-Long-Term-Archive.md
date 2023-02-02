@@ -3,7 +3,7 @@ which are retrievable from external archive, if usable space fell below configur
 
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/forward-stgcmt.svg)
 
-## Configuration
+## Configuration 
 
 - Configure auto-deletion of objects as explained in [[Deletion of least recently accessed studies]].
 Just add an extra attribute/field-value on `Storage system` using archive UI (`External Retrieve AET`) or using LDAP (`dcmExternalRetrieveAET`)

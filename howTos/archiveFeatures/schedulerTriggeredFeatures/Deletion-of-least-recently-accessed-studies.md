@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 This feature can be used when user wants to free up space from storage systems which are being used for cache archiving purpose and
 space on these systems is limited. Enabling this feature activates the auto deletion of those studies whose access time are the oldest

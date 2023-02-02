@@ -2,7 +2,7 @@ Export objects to the destination and send Storage Commitment request.
 
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/ui-export-triggered-stgcmt.svg)
 
-### Verification Logs
+### Verification Logs 
 
 Go through the [Export triggered Storage Commitment Testing](Export-Triggered-Storage-Commitment#testing) 
 section and then verify logs similar to those indicated below.

@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 One can choose to auto delete `COMPLETED`, `FAILED`, `WARNING` and `CANCELED` queue messages from database based on 
 configurable delays for one or more Queue(s).

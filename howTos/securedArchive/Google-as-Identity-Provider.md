@@ -1,4 +1,4 @@
-## Configurations in Keycloak and Google
+## Configurations in Keycloak and Google 
 
 - Verify [Google's certificate CA in JDK Truststore](#googles-certificate-ca-in-jdk-truststore). 
 - Create [Google as Identity Provider](https://www.keycloak.org/docs/latest/server_admin/#google) 
