@@ -1,6 +1,6 @@
 ## Overview
 
-A UPS On UPS Completed rule is typically used for use cases explained as part of [[Multiple Reading UPS]] wherein a new 
+A UPS On UPS Completed rule is typically used for use cases explained as part of [[Double Reading UPS]] wherein a new 
 a [Unified Procedure Step (UPS)](http://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_7.11.1) is created 
 only when previous UPS records are COMPLETED.
 
