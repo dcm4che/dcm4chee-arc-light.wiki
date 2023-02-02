@@ -1,4 +1,4 @@
-## Testplan for Archive UI Navigation
+## Testplan for Archive UI Navigation 
 
 This page gives a brief overview of tests to be done with the new Archive UI Navigation page (introduced in version 5.20.0). 
 Major change are : 

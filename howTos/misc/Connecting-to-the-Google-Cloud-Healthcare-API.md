@@ -2,7 +2,7 @@ This guide walks through a minimal example of connecting dcm4chee-arc-light to t
 
 This guide is a combination of the instructions in [Run-minimum-set-of-archive-services-on-a-single-host](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Run-minimum-set-of-archive-services-on-a-single-host#use-docker-compose) and the [DICOM -> DICOMweb Adapter README](https://github.com/GoogleCloudPlatform/healthcare-dicom-dicomweb-adapter), so instructions in those files should take precedent.
 
-1. #### Copy the follow configuration into a local file called `docker-compose.yml`:
+1. #### Copy the follow configuration into a local file called `docker-compose.yml`: 
 
     ```yaml
     version: "3"

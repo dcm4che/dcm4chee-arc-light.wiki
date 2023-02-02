@@ -5,7 +5,7 @@ s.o.:
 - [Setting Up Replication in MariaDB Knowledge Base](https://mariadb.com/kb/en/library/setting-up-replication/)
 - [HA for MySQL and MariaDB - Comparing Master-Master Replication to Galera Cluster](https://severalnines.com/blog/ha-mysql-and-mariadb-comparing-master-master-replication-galera-cluster)
 
-1. #### Start first MariaDB instance
+1. #### Start first MariaDB instance 
 
     Start the first Maria DB server container on one node with activated binary log via [Docker Compose](https://docs.docker.com/compose)
     

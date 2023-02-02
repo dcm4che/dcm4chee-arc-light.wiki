@@ -1,6 +1,6 @@
 Compare studies present in an archive with entries of a CSV file using dcm4che utilities.
 
-### Steps
+### Steps 
 
 1. If one has a CSV file with study entries and its attributes alongwith the headers, then skip steps 2 and 3.
 2. To get studies from an archive in a csv file, use the findscu tool as shown below

@@ -6,7 +6,7 @@ and deleter threshold has been set only for one of the filesystems.
 - Objects (of least recently accessed studies) present on different filesystems shall be deleted even when deleter 
 threshold is not present on all filesystems but only on one filesystem. 
 
-## Basic Configuration
+## Basic Configuration 
 
 - Configure multiple [Object Storage](Generic-Storage).
 - For one of the Object Storage configured above, set a `Deleter Threshold`.

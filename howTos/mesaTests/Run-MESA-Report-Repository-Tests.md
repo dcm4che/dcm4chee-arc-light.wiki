@@ -8,7 +8,7 @@ Adjust entries for Application Entity Title, host and port of DCM4CHEE in the ME
          TEST_REPOSITORY_PORT = 11112
          TEST_REPOSITORY_AE = DCM4CHEE
 
-### DCM4CHEE Configuration
+### DCM4CHEE Configuration 
 
 Refer [configure archive AE titles](AE-Title%28s%29-of-the-Archive) and create the ldif files for MESA actors
 REPORT_ARCHIVE and WORKSTATION1. 

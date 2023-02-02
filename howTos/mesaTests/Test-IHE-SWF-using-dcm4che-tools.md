@@ -13,7 +13,7 @@ Test [IHE Scheduled Workflow Integration Profile](http://ihe.net/uploadedFiles/D
 - [Query Images](#query-images)
 - [Retrieve Images](#retrieve-images)
 
-### Configure the Archive
+### Configure the Archive 
 
 - [Add AE Titles](AE-Title%28s%29-of-the-Archive) for external IHE actors simulated by dcm4che-tools:
 

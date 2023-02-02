@@ -9,7 +9,7 @@ Also the reduction of the size of the database by purging database records for i
 metadata objects for individual series stored on a storage system externally from the database, is greater for
 studies containing many DICOM objects.
 
-## Solution
+## Solution 
 
 Send a representative set of studies to a test installation of the archive and gauge the database size before and
 after purging of database records for individual DICOM objects.

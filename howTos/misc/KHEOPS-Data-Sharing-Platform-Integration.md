@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 [KHEOPS](https://docs.kheops.online) is a data sharing platform which [internally uses DCM4CHEE Archive 5.x as its DICOMweb capable PACS](https://docs.kheops.online/docs/installation). To send data / studies to KHEOPS, one may make use of [[STOW RS Exporter]] which requires [DCM4CHEE Archive 5.x to be started separately](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Run-minimum-set-of-archive-services-on-a-single-host) 
 and which is independent of the archive/PACS internally used by KHEOPS. 

@@ -1,4 +1,4 @@
-## Testplan for Instance Availability Notifications for Rejected Instances
+## Testplan for Instance Availability Notifications for Rejected Instances 
 
 This page gives a brief overview of tests to be done to send out notifications of availability of rejected instances.
 

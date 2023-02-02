@@ -1,4 +1,4 @@
-### MESA Configuration
+### MESA Configuration 
 
 Adjust entries for Application Entity Title, host and port of DCM4CHEE in the MESA test configuration $MESA_TARGET/mesa_tests/rad/actors/imgmgr/imgmgr_test.cfg  
 

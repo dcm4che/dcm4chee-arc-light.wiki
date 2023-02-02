@@ -3,7 +3,7 @@
 This page briefly describes how one may use their own key+certificate in dockerized archive (using docker-compose) 
 instead of the default keystore provided by the archive.
 
-## Configuration
+## Configuration 
 
 - Configure archive as specified in [[Running on Docker]]
 - Before you start the containers: 

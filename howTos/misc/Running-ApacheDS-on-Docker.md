@@ -11,4 +11,4 @@ for `dc=dcm4che,dc=org`.
 3. Import the `dicom.ldif`, `dcm4che.ldif`, `dcm4chee-archive.ldif` and `dcm4chee-archive-ui.ldif` into the newly 
 created partition.
 4. Import the `init-config.ldif` and `default-config.ldif` (or alternatively `sample-config.ldif`) to be able to start 
-using ApacheDS with archive.
+using ApacheDS with archive. 

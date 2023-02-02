@@ -9,7 +9,7 @@ Weasis can be integrated with DCM4CHEE Archive in one of the following modes :
   | Secure (UI & RESTful) | 5.15.1 onwards  | Latest         | 7.0.1 onwards                 |
   
 
-## Configuration
+## Configuration 
 
 - Follow the instructions described [here](https://nroduit.github.io/en/getting-started/dcm4chee/#for-dcm4chee-arc-light).
 - Once the archive configuration is reloaded, you can view the patient/study in Viewer.
