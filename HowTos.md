@@ -34,11 +34,11 @@ Content
     - [[Secure Kibana using OAuth2 Proxy]]
 - [[Unknown Patient IDs and Study Instance UIDs in Audit messages]]
 - [[Suppress Audit Messages]]
-- [[Test page]]
 
 ## Archive Features
 ### Attribute Coercions
 - [[Anonymize objects on Retrieve]]
+- [[Anonymize objects on Retrieves]]
 - [[Coerce attributes as per Leading Archive]]
 - [[Coerce Issuer of Patient ID]]
 - [[Coerce received DICOM objects attributes by XSLT]]
