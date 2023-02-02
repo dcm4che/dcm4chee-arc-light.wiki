@@ -1,6 +1,6 @@
 ## Overview
 
-This page explains how one can add an Audit Record Repository, to make use of [Audit logging](HowTos#audit-logging) features.
+This page explains how one can add an Audit Record Repository, to make use of [Audit logging](HowTos#audit-records) features.
 
 ## Configuration 
 
