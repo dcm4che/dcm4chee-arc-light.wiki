@@ -8,7 +8,7 @@ Following Scheduled Procedure Step Statuses are currently supported by the archi
 - READY
 - STARTED
 - DEPARTED
-- CANCELLED
+- CANCELED
 - DISCONTINUED
 - COMPLETED
 
