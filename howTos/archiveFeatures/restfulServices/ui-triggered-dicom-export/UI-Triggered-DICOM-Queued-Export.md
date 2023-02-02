@@ -1,4 +1,4 @@
-## Queued DICOM Objects Export :
+## Queued DICOM Objects Export : 
 - In this type of export one needs more LDAP configuration, but it enables user to Monitor the export from `Monitoring`
   page of Archive UI, which allows the user to view/reschedule/cancel/delete the export tasks.
 

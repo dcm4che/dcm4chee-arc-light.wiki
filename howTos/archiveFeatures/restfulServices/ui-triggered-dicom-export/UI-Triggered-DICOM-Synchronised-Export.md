@@ -1,4 +1,4 @@
-## Synchronised DICOM Objects Export :
+## Synchronised DICOM Objects Export : 
 - In this type of export, one needs less LDAP configuration, but the export can not be monitored from the
   `Monitoring` page of Archive UI.
 - A simple use case where this type of export can be used is, when one wants to export objects to multiple destinations,

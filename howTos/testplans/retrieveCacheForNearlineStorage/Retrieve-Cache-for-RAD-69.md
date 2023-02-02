@@ -1,4 +1,4 @@
-## Description
+## Description 
 
 The test is to verify that Retrieve Cache is used for the IHE RAD-69 transaction. This means that object(s) are first 
 copied to the retrieve cache from nearline storage and then will be used for RAD-69 transaction.

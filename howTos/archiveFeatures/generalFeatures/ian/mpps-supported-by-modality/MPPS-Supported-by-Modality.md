@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 Instance Availability Notification can be sent when Modality Performed Procedure Step is triggered by a modality.
 

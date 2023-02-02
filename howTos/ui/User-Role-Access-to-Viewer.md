@@ -1,4 +1,4 @@
-## Overview 
+## Overview
 
 By default, only the `admin` role can use the Viewer integrated with archive. Users with the `user` role cannot see the 
 `eye` icon.

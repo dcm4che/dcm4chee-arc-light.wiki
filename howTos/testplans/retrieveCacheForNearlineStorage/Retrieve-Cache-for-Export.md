@@ -1,4 +1,4 @@
-## Description
+## Description 
 
 The test is to verify that Retrieve Cache is used when study is exported to a destination. This means that object(s) 
 are first copied to the retrieve cache from nearline storage and then used for exporting the study to destination. 

@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 Unconstrained deletion is applicable when each of the storages acts as independent temporary storage systems. 
 

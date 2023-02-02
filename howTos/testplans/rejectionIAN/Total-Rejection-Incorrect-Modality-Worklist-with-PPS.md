@@ -1,4 +1,4 @@
-## Tests & Verification
+## Tests & Verification 
 
 - Reject a study containing `Referenced Performed Procedure Step Sequence` completely using rejection note code reason 
 `Incorrect Modality Worklist Entry` by one of the following ways : 

@@ -18,7 +18,7 @@ Device Extension -> Attributes -> Rejection Note Storage AE Title`)
 Note : Rejection using C-STORE can't be done using IOCM_REGULAR_USE as AE since Presentation State for 
 `1.2.840.10008.5.1.4.1.1.88.59 - Key Object Selection Document Storage` is not negotiated / configured for this AE.
 
-## Tests & Verification
+## Tests & Verification 
 
 - The number of rejected instances, and their SOP Instance ID values shall match with the values of 
 `Referenced SOP Instance UID` in the `Referenced Series Sequence -> Referenced SOP Sequence` of IAN's dataset.

@@ -1,4 +1,4 @@
-## Configuration 
+## Configuration
 
 The default configuration of archive already provides the below two Web Applications.
 

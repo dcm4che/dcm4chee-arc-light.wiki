@@ -1,4 +1,4 @@
-## Description
+## Description 
 
 The test is to verify that object(s) of least recently accessed studies are deleted from Retrieve Cache if the deleter 
 threshold is reached on the retrieve cache storage system, also after the instance records have been purged from database. 

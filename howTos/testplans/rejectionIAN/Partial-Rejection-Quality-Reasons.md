@@ -1,4 +1,4 @@
-## Tests & Verification
+## Tests & Verification 
 
 - Reject only some objects of a study using rejection note code reason `Rejected for Quality Reasons` by one of the following ways : 
   - UI `Navigation page -> Studies tab` 

@@ -1,4 +1,4 @@
-## Tests & Verification
+## Tests & Verification 
 
 - Reject a study completely using rejection note code reason `Data Retention Policy Expired` by one of the following ways : 
   - UI `Navigation page -> Studies tab` 
