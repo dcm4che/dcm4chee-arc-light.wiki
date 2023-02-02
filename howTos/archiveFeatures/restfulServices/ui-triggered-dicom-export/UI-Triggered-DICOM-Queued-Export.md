@@ -46,7 +46,7 @@
   | `basic-auth` | Use HTTP Basic Authentication with specified _\<user>_`:`_\<password>_ | - | `basic-auth=admin:secret` |
   | `allow-any-hostname` | If HTTPS is used  you may set this property to `true` to accept server certificates which does not match the actual host name of the server. | `false` | `allow-any-hostname=true` |
   | `disable-trust-manager` | If HTTPS is used you may set this property to `true`  to do not need to configure a truststore for verifying the server certificate | `false` | `disable-trust-manager=true` |
-- Configure one or more [[STOW-RS Exporter]] depending upon the number of configured remote [[Web Application(s)]] acting
+- Configure one or more [[STOW-RS Exporter]] depending upon the number of configured remote [[Web Application]] acting
   as STOW-RS servers.
   
 #### Testing
