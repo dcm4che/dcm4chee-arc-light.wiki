@@ -32,7 +32,7 @@ as `DCM4CHEE_ARC` and `Save`.
 One may either
 - create a LDIF file (e.g.):
 
-
+````
     version: 1
     
     dn: cn=http,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -60,6 +60,7 @@ One may either
     dcmWebServicePath: /dcm4chee-arc
     dicomNetworkConnectionReference: cn=http,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
     dicomNetworkConnectionReference: cn=https,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+````
 
   and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
