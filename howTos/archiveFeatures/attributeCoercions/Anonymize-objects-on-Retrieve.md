@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 
 One may choose to apply an attribute coercion to anonymize objects which are retrieved to a destination. The 
 de-identification of objects is done according to the [Basic Application Level Confidentiality profile](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#chapter_E).
