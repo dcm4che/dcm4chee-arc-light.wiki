@@ -26,7 +26,6 @@ Content
 - [Troubleshooting](#troubleshooting)
 - [Miscellaneous](#miscellaneous)
 - [Integration with 3rd Party Products](#integration-with-3rd-party-products)
-- [[Test page]]
 
 ## Audit Records
 - [[Emission of Audit Messages]]
@@ -35,6 +34,7 @@ Content
     - [[Secure Kibana using OAuth2 Proxy]]
 - [[Unknown Patient IDs and Study Instance UIDs in Audit messages]]
 - [[Suppress Audit Messages]]
+- [[Test page]]
 
 ## Archive Features
 ### Attribute Coercions
