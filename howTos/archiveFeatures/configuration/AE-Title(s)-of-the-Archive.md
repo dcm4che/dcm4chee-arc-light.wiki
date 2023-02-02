@@ -6,6 +6,7 @@ Archive consists of following AE Titles by default :
 |---|---|
 | version 5.13.2 and lower | DCM4CHEE <br>DCM4CHEE_ADMIN <br>DCM4CHEE_TRASH | 
 | version 5.13.3 and higher | AS_RECEIVED <br>DCM4CHEE <br>IOCM_REGULAR_USE <br>IOCM_EXPIRED <br>IOCM_QUALITY <br>IOCM_PAT_SAFETY <br>IOCM_WRONG_MWL |
+| version 5.29.1 and higher | AS_RECEIVED <br>DCM4CHEE <br>IOCM_REGULAR_USE <br>IOCM_EXPIRED <br>IOCM_QUALITY <br>IOCM_PAT_SAFETY <br>IOCM_WRONG_MWL <br>WORKLIST |
 
 Above AEs may be 
 - cloned : easy to create new AEs with required default settings, porting over configurations of an existing AE 
