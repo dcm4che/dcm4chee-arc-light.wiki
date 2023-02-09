@@ -142,25 +142,30 @@ Update LDAP Data
     Apache Directory Studio LDAP Browser or using LDAP CLI utility `ldapmodify` of OpenLDAP.
   - If upgrading upto version 5.22.6 : To update from an older version than the most-recent previous version, e.g. from 
     5.22.1 to 5.22.6, one has to apply the update scripts for the previous versions, e.g.:
-        ```
+
+
         > $ cd $DCM4CHEE_ARC/ldap
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.22.2.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.22.3.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.22.4.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.22.5.ldif
-        ```
-        before one can update the LDAP configuration for the current version by:
-        ```
+
+
+    before one can update the LDAP configuration for the current version by:
+
+
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.22.6.ldif
         Enter LDAP Password:
         modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
         :
-        ```
+
+
   - If upgrading to version 5.23.0 and above : Version 5.23.0 onwards, [individual ldif files are provided for an update of 
 device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-light/issues/2865). To update from an older 
     version than the most-recent previous version, e.g. from 5.26.0 to 5.29.1, one has to apply the update scripts for 
     the previous versions, e.g.:
-        ```
+
+
         > $ cd $DCM4CHEE_ARC/ldap
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.26.1/update-dev-5.26.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.28.0/update-AS_RECEIVED-5.28.0.ldif
@@ -170,9 +175,11 @@ device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-li
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.28.0/update-IOCM_QUALITY-5.28.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.28.0/update-IOCM_REGULAR_USE-5.28.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.28.0/update-IOCM_WRONG_MWL-5.28.0.ldif
-        ```
-        before one can update the LDAP configuration for the current version by:
-        ```
+
+
+    before one can update the LDAP configuration for the current version by:
+
+
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.1/update-AS_RECEIVED-5.29.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.1/update-DCM4CHEE-5.29.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.1/update-IOCM_REGULAR_USE-5.29.1.ldif
@@ -182,7 +189,7 @@ device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-li
         Enter LDAP Password:
         modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
         :
-        ```
+
 - Note : 
   - There are no update ldif scripts for archive versions 5.25.1 / 5.25.2 / 5.27.0 / 5.29.0
   - There are no update ldif scripts for 5.24.2. However, if UI configuration has been previously imported in archive's 
