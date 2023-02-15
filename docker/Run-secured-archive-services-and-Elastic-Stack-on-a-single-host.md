@@ -108,7 +108,9 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     present in the specified host directory. That ensures that the data does not get lost on deletion and re-creation
     of the Elasticsearch container.
 
-4. ##### Start Kibana
+   See further [environment variables of Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#_prepare_the_environment)
+
+3. ##### Start Kibana
 
     Launch a container providing Kibana into the created network, e.g:
     ```
@@ -129,7 +131,9 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     `/etc/timezone` on your host, you have to create one (e.g.: `$ echo "Europe/Vienna" > /etc/timezone`) before
     launching the container, otherwise the container will not start.
 
-5. ##### Start Logstash
+   See further [environment variables of Kibana](https://www.elastic.co/guide/en/kibana/current/docker.html#environment-variable-config)
+
+4. ##### Start Logstash
 
     Launch a container providing Logstash into the created network, e.g:
     ```
@@ -165,7 +169,9 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     on every re-creation of the container. **Attention:**  The file must already exist and must be writable by the
     logstash user of the container (uid=1000).
 
-6. ##### Start OpenLDAP Server
+    See further [environment variables of Logstash](https://github.com/dcm4che-dockerfiles/logstash-dcm4chee#environment-variables)
+
+5. ##### Start OpenLDAP Server
 
     Launch a container providing the LDAP server into the created network, e.g:
     ```
@@ -190,7 +196,9 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
       LDAP server container and audit logs from the Keycloak and Archive application to the Logstash container,
       using TLS (default: UDP).
 
-7. ##### Start Keycloak Authentication Server
+   See further [environment variables of Slapd](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/blob/master/README.md#environment-variables)
+
+6. ##### Start Keycloak Authentication Server
 
     Launch a container providing preconfigured Keycloak Authentication Server into the created network, e.g:
     ```
@@ -231,7 +239,9 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     - `-e KIBANA_CLIENT_SECRET=<kibana-client-secret>` - specifies client secret for _Confidential_ type _kibana_ client. 
       The same value shall be used in _oauth2-proxy_ container startup explained below.
 
-8. ##### Start PostgreSQL Server
+   See further [environment variables of Keycloak](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
+
+7. ##### Start PostgreSQL Server
 
     Launch a container providing the database server into the created network, e.g:
     ```
@@ -254,7 +264,9 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201` -
       configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
 
-9. ##### Start Wildfly with deployed dcm4che Archive 5 application
+   See further [environment variables of PostgreSQL](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables)
+
+8. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
@@ -290,11 +302,13 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
       PostgreSQL **and Logstash** are listening on the specified ports.
 
-10. ##### Verify OIDC client for Archive UI in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#verify-oidc-client-for-archive-ui-in-keycloak)
+   See further [environment variables of Archive](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
 
-11. ##### Verify OIDC client for Wildfly Administration Console in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#verify-oidc-client-for-wildfly-administration-console-in-keycloak)
+9. ##### Verify OIDC client for Archive UI in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#verify-oidc-client-for-archive-ui-in-keycloak)
 
-12. ##### Verify OIDC client for OAuth2-Proxy securing Kibana in Keycloak
+10. ##### Verify OIDC client for Wildfly Administration Console in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#verify-oidc-client-for-wildfly-administration-console-in-keycloak)
+
+11. ##### Verify OIDC client for OAuth2-Proxy securing Kibana in Keycloak
 
     Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
     `https://<docker-host>:8843/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
@@ -319,9 +333,9 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-secret.png)
 
     which you can/should `Regenerate Secret` and copy the new value for passing it as environment variable
-    `OAUTH2_PROXY_CLIENT_SECRET` to OAuth2 Proxy container in the next step.
+    `OAUTH2_PROXY_CLIENT_SECRET` to OAuth2 Proxy container in the next step.    
 
-13. ##### Start OAuth2 Proxy securing Kibana
+12. ##### Start OAuth2 Proxy securing Kibana
     
     [Oauth2-proxy can be configured via command line options, environment variables or config file (in decreasing order of precedence,
     i.e. command line options will overwrite environment variables and environment variables will overwrite configuration file settings).](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/overview/)
@@ -399,6 +413,8 @@ Note :
     will show all available environment variables and command options. See also [OAuth2 Proxy](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/overview/)
     as well as [Keycloak OIDC Auth Provider](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/oauth_provider#keycloak-oidc-auth-provider) of
     [Keycloak](https://www.keycloak.org) for more information about configuration options of OAuth2 Proxy.
+
+    See further [environment variables of OAuth2-Proxy](https://github.com/dcm4che-dockerfiles/oauth2-proxy#readme)
 
 13. ##### You may stop all 8 containers by:
 
@@ -613,6 +629,16 @@ Note :
     AUTH_SERVER_URL=https://<docker-host>:8843
     ```
     you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
+
+   See available environment variables for containers :
+    - [Slapd](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/blob/master/README.md#environment-variables)
+    - [PostgreSQL](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables)
+    - [Archive](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
+    - [Keycloak](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
+    - [Logstash](https://github.com/dcm4che-dockerfiles/logstash-dcm4chee#environment-variables)
+    - [OAuth2-Proxy](https://github.com/dcm4che-dockerfiles/oauth2-proxy#readme)
+    - [Kibana](https://www.elastic.co/guide/en/kibana/current/docker.html#environment-variable-config)
+    - [Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#_prepare_the_environment)
 
 3. ##### Create and start all 8 containers
     ```console

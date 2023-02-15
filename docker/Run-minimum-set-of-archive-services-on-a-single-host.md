@@ -106,8 +106,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     set the name of the database, a user and its password.
     
-    For further available environment variables of the PostgreSQL container see
-    https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables.
+    See further available [environment variables of the PostgreSQL container](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables).
     
     Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
     host timezone inside the container. Otherwise the container timezone is UTC. **Attention:** If there is no
@@ -215,8 +214,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     format, bind mount the file or its containing directory into the container, and refer it by environment variable
     [KEYSTORE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#keystore).
 
-    For further available environment variables of the Archive container see
-    https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables.
+    See further available [environment variables of the Archive container](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables).
 
     Check the Wildfly server log if the Archive started successfully:
     ```console
@@ -350,6 +348,11 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     POSTGRES_USER=pacs
     POSTGRES_PASSWORD=pacs
     ```
+   
+    See available environment variables for 
+    - [Slapd container](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/blob/master/README.md#environment-variables)
+    - [PostgreSQL container](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables)
+    - [Archive container](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
 
 4. ##### Create and start the 3 containers by invoking
     ```console

@@ -140,6 +140,8 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     2022-06-09 16:06:22,719 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-h2, jdbc-mariadb, jdbc-mssql, jdbc-mysql, jdbc-oracle, jdbc-postgresql, keycloak, logging-gelf, narayana-jta, reactive-routes, resteasy, resteasy-jackson, smallrye-context-propagation, smallrye-health, smallrye-metrics, vault, vertx]
     ```  
 
+   See further [environment variables of Keycloak](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
+
 4. ##### Start PostgreSQL Server as described in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
 
 5. ##### Start Wildfly with deployed dcm4che Archive 5 application
@@ -179,6 +181,8 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     If you want to run more than one Archive container, you have to specify different values for environment variable
     `UI_CLIENT_ID` (default: `dcm4chee-arc-ui`), and register each of the Archive UIs in Keycloak.
+
+   See further [environment variables of Archive](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
 
 6. ##### Verify OIDC client for Archive UI in Keycloak
 
@@ -430,6 +434,12 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     AUTH_SERVER_URL=https://<docker-host>:8843
     ```
     you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
+
+   See available environment variables for containers :
+    - [Slapd](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/blob/master/README.md#environment-variables)
+    - [PostgreSQL](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables)
+    - [Archive](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
+    - [Keycloak](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
 
 3. ##### Create and start the 4 containers by invoking
     ```console
