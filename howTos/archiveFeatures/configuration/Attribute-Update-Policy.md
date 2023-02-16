@@ -6,14 +6,12 @@ Below values and their descriptions indicate the behavior of update policy for a
 
 #### Enumerated values : 
 
-- SUPPLEMENT : The attributes will be overwritten. _**Any extra attributes with not null values will be added**_.
+- SUPPLEMENT : The attributes will be overwritten. Attributes not present in original dataset will be supplemented. _**Any extra attributes with not null values will be added**_.
 
-- MERGE : The attributes will be overwritten. _**Any attributes with not null values, shall not be overwritten by 
-attributes with null values**_.
+- MERGE : The attributes will be overwritten. Attribute values will be written from new dataset. _**Any attributes with not null values, shall not be overwritten by attributes with null values**_.
 
-- OVERWRITE : The attributes will be overwritten. _**Any attributes with not null values, shall be overwritten by 
-attributes with null values**_.
+- OVERWRITE : The attributes will be overwritten. Attribute values if null in new dataset, will be nullified in original dataset. _**Any attributes with not null values, shall be overwritten by attributes with null values**_.
 
 - REPLACE : The attributes will be _**completely**_ overwritten.
 
-- PRESERVE : The attributes will be preserved. _**Any extra attributes will be nullified**_.
+- PRESERVE : The attributes will be preserved. Nullify attributes in the new dataset which are not present in the original dataset. _**Any extra attributes will be nullified**_.
