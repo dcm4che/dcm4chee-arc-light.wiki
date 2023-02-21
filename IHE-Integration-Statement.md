@@ -237,7 +237,7 @@
         <td colspan="2"></td>
     </tr>
     <tr>
-        <th colspan="4"><a href="https://www.ihe.net/resources/technical_frameworks/#radiology">Radiology</a><</th>
+        <th colspan="4"><a href="https://www.ihe.net/resources/technical_frameworks/#radiology">Radiology</a></th>
     </tr>
     <tr>
         <td><a href="https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_Suppl_AIR.pdf">Artificial Intelligence Results (AIR)</a></td>
