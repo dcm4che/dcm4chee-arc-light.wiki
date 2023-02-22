@@ -38,11 +38,15 @@ Content
 
 ## Archive Features
 ### Attribute Coercions
-- [[Anonymize objects on Retrieve]]
-- [[Coerce attributes as per Leading Archive]]
-- [[Coerce Issuer of Patient ID]]
-- [[Coerce received DICOM objects attributes by XSLT]]
-- [[Supplement received MPPS and DICOM Objects with Attributes]]
+- [[Archive Coercions Basic Overview]]
+  - [[Legacy Archive Attribute Coercion - Application of multiple coercions using one coercion rule]]
+  - [[New Archive Attribute Coercion - Application of multiple coercions for one use case using multiple rules]]
+- Use Cases
+  - [[Anonymize objects on Retrieve]]
+  - [[Coerce attributes as per Leading Archive]]
+  - [[Coerce Issuer of Patient ID]]
+  - [[Coerce received DICOM objects attributes by XSLT]]
+  - [[Supplement received MPPS and DICOM Objects with Attributes]]
 
 ### General Features
 - [[Access control based on Archive AEs]]
