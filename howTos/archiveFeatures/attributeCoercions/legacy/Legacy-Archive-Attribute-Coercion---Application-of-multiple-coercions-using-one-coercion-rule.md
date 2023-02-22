@@ -8,5 +8,5 @@ Applicable coercions for each DIMSE transaction / Role is explained in detail in
 - [[Coerce outgoing C-STORE requests on sending studies from archive]]
 - [[Coerce incoming (MWL) C-FIND requests to archive]]
 - [[Coerce outgoing (MWL) C-FIND responses sent from archive]]
-- [[Coerce incoming (MWL) C-FIND responses to archive - outgoing (MWL) C-FIND requests from archive]]
+- [[Coerce incoming (MWL) C-FIND responses to archive and outgoing (MWL) C-FIND requests from archive]]
 - [[Coerce incoming MPPS N-CREATE requests to archive]]
