@@ -31,7 +31,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 - Configurable values
 
   | Value | Meaning |
-      | --- | --- |
+  | --- | --- |
   | `RETHROW` | Propagates failure to operation which applied this (current) Attribute Coercion |
   | `CONTINUE` | Continues applying other matching attribute coercions of lesser priority |
   | `SUFFICIENT` | Does not apply other matching attribute coercions of lesser priority |
@@ -42,7 +42,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 - Configurable values
 
   | Value | Meaning |
-      | --- | --- | 
+  | --- | --- | 
   | `C_STORE_RQ` | Applicable to objects stored / retrieved using C_STORE / STOW / WADO |
   | `C_FIND_RQ` | Applicable to C-FIND / QIDO request datasets |
   | `C_FIND_RSP` | Applicable to C-FIND / QIDO response datasets |
@@ -78,7 +78,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 - Configurable values
 
   | Value | Meaning |
-      | --- | --- | 
+  | --- | --- | 
   | `PRESERVE` | Nullifies attributes in the new dataset which are not present in the original dataset |
   | `SUPPLEMENT` | Attributes not present in original dataset will be supplemented |
   | `MERGE` | Attribute values will be written from new dataset |
@@ -106,8 +106,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 - Applicable only for _Supplement attributes from Device_ Coercion Type explained in [Attribute Coercion URI](#attribute-coercion-uri)
 - [Device level attributes](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html) applied on each entity level are as follows :
 
-| Supplement entity -> | Instance | MWL | MPPS | Query |
-| Applicable Device level fields <br>(below)| | | | |
+| Supplement entity -> <br>-----------------<br>Applicable Device level fields <br>(below) | Instance | MWL | MPPS | Query |
 | --- | --- | --- | --- | --- |
 | [Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofpatientid) | Y | Y | Y | Y |
 | [Issuer of Accession Number](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofaccessionnumber) | Y <br>also inside RequestAttributesSequence | Y | Y <br>inside ScheduledStepAttributesSequence | Y <br>also inside RequestAttributesSequence |
@@ -138,7 +137,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 - Available attributes formatting options on coercion :
 
   | Attributes format | Meaning | Example |
-      | --- | --- | --- |
+  | --- | --- | --- |
   | `slice` | Slice attribute value from a certain index / position <br>(optionally upto an end index / position) | `PatientID={PatientID,slice,3}` <br>`PatientID={PatientID,slice,3[,7]}` |
   | `hash` | Hash the value of specified attribute | `IssuerOfPatientID={00100010,hash}-{00100030}` |
   | `upper` | Convert specified attribute's value to upper case | `AccessionNumber={AccessionNumber,upper}` |
@@ -150,7 +149,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 ## [Other Coercion Parameter(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmcoercionparam)
 
 | Applicability to Coercion Types <br>explained in [Attribute Coercion URI](#attribute-coercion-uri)| Other Coercion Parameters |
-  | --- | --- |
+| --- | --- |
 | Coerce attributes from XSL | `xsl-no-keyword=true` |
 | Merge attributes from **_local_** MWL SCP | `match-by=AccessionNumber` <br>`local-mwl-scp=WORKLIST` <br>`local-mwl-status=SCHEDULED` | 
 | Merge attributes from **_external_** MWL SCP | `match-by=AccessionNumber` <br>`mwl-scp=EXT_MWLSCP_AE` <br>`filter-by-scu=true` |
@@ -163,7 +162,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 - Configurable values for _match-by_ key :
 
   | Value | Meaning |
-      | --- | --- |
+  | --- | --- |
   | `AccessionNumber` | Only Accession Number considered for querying MWLs. |
   | `StudyInstanceUID` | Only Study Instance UID considered for querying MWLs. | 
   | `PatientID` | Patient ID and Accession Number considered for querying MWLs. If Accession Number not available in object attributes, only Patient ID considered for querying MWLs. |
