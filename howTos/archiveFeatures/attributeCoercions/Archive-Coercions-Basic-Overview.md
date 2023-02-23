@@ -2,7 +2,7 @@
 
 - Incoming datasets of
 
-| **Transaction** | **External Client Role** | **Archive Function** |
+| **Transaction** <br>[DIMSE](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmDIMSE) | **External Client Role** <br>[DICOM Transfer Role](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dicomtransferrole) | **Archive Function** |
 | --- | --- | --- |
 | DICOM MPPS _N_CREATE_RQ_ | _SCU_ | Archive is receiver of MPPS requests |
 | DICOM (STOW) _C_STORE_RQ_ | _SCU_ | Archive is receiver of C_STORE requests (studies / series / instances) |
@@ -11,7 +11,7 @@
 
 - Outgoing datasets of
 
-| **Transaction** | **External Client Role** | **Archive Function** |
+| **Transaction** <br>[DIMSE](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmDIMSE) | **External Client Role** <br>[DICOM Transfer Role](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dicomtransferrole) | **Archive Function** |
 | --- | --- | --- |
 | DICOM (WADO) _C_STORE_RQ_ | _SCP_ | Archive is sender of C_STORE requests (studies / series / instances) |
 | DICOM (QIDO) _C_FIND_RQ_ | _SCP_ | Archive is sender of C_FIND requests |
