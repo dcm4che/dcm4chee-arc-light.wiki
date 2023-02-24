@@ -69,6 +69,10 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
   | `C_FIND_RSP` | Applicable to C-FIND / QIDO response datasets |
   | `N_CREATE_RQ` | Applicable to N-CREATE request datasets |
 
+[DICOM Transfer Role](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dicomtransferrole)
+
+[SOP Class UID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmsopclass)
+
 [Conditions](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmproperty)
 
 - Coercions are applied when datasets match specified [[Conditions]].
@@ -96,12 +100,12 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 | Merge attributes from MWL | `merge-mwl:<path-to-merge-mwl.xsl>` | Ensures queried MWL's attributes are coerced in objects stored to archive. <br>Additionally requires [Other Coercion Parameter(s)](#other-coercion-parameter-s) configuration |
 | Merge attributes <br>or <br>Nullify Attributes | `merge-attrs:` | Attributes to be merged or nullified shall be specified by [DICOM Attribute Coercion Parameter(s)](#dicom-attribute-coercion-parameter-s) field |
 | Supplement attributes from configured device | `sup-from-dev:` | Device's attributes which are to be supplemented shall be referenced in [Device Name Coercion Parameter](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmsupplementfromdevicereference) |
-| Anonymize or de-identify attributes | `deidentify:RetainDeviceIdentityOption,RetainUIDsOption` | Supported  De-identification profiles : <br>[BasicApplicationConfidentialityProfile](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.2) <br>[RetainLongitudinalTemporalInformationFullDatesOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.6) <br>[RetainDeviceIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.8) <br>[RetainInstitutionIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.11) <br>[RetainUIDsOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.9) <br>`RetainPatientIDHashOption` <br><br>Specify multiple values using comma separator |
+| Anonymize or de-identify attributes | `deidentify:RetainDeviceIdentityOption,RetainUIDsOption` | Supported  De-identification profiles : <br>[BasicApplicationConfidentialityProfile](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.2) <br>[RetainLongitudinalTemporalInformationFullDatesOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.6) <br>[RetainDeviceIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.8) <br>[RetainInstitutionIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.11) <br>[RetainUIDsOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.9) <br>([proprietary](https://github.com/dcm4che/dcm4chee-arc-light/issues/3696)) `RetainPatientIDHashOption` <br><br>Specify multiple values using comma separator |
 | Coerce from leading archive | `leading-arc:<LEADING_ARC_AET>` | |
 | Coerce Calling AE Title | `use-calling-aet-as:ScheduledStationAETitle` | Applicable value in URI Scheme Specific Part <br>`ScheduledStationAETitle` <br>`SendingApplicationEntityTitleOfSeries` <br><br>Only applicable for coercing <br>-incoming C-STORE requests to archive<br>-incoming (MWL) C-FIND requests to archive<br>-incoming (MWL) C-FIND responses to archive<br>-outgoing (MWL) C-FIND requests from archive |
-| Retrieve study as received | `retrieve-as-received:` | Retrieves study from local archive to be sent to destination, as it was received from the source. |
+| Retrieve object attributes as received | `retrieve-as-received:` | Retrieves object's attributes from local archive to be sent to destination, as it was received from the source. |
 | Nullify Pixel Data | `nullify-pixel-data:` | Nullifies Pixel Data from dataset. <br>Most applicable to retrieving study from archive, i.e. outgoing C-STORE requests from archive |
-| Trim ISO 2022 Character Set | `trim-ISO2022:` | Replaces single code for Single-Byte Character Sets with Code Extensions by code for Single-Byte Character Sets without Code Extensions in received composite objects <br><br>Most applicable to coerce <br>-incoming C-STORE requests to archive<br>-incoming (MWL) C-FIND requests to archive<br>-incoming (MWL) C-FIND responses to archive<br>-outgoing (MWL) C-FIND requests from archive |
+| Trim ISO 2022 Character Set | `trim-ISO2022:` | Replaces single code for Single-Byte Character Sets with Code Extensions by code for Single-Byte Character Sets without Code Extensions in received composite objects <br>Refer [character sets to which this coercion applies](#trim-iso-2022-character-set). <br><br>Most applicable to coerce <br>-incoming C-STORE requests to archive<br>-incoming (MWL) C-FIND requests to archive<br>-incoming (MWL) C-FIND responses to archive<br>-outgoing (MWL) C-FIND requests from archive |
 
 ## Configuration specific to _Supplementing from Device_ coercion type
 
