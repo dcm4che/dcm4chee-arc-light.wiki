@@ -292,7 +292,7 @@ Supported De-identification Profiles :
 - [RetainDeviceIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.8)
 - [RetainInstitutionIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.11)
 - [RetainUIDsOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.9)
-- `RetainPatientIDHashOption`
+- ([proprietary](https://github.com/dcm4che/dcm4chee-arc-light/issues/3696)) `RetainPatientIDHashOption`
 
 | [Legacy archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html) | [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html) |
 | --- | --- |

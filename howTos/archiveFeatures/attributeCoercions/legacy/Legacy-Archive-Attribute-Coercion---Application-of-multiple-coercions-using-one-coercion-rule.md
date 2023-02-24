@@ -69,43 +69,67 @@ Using a [Legacy Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.
 
 Can be applicable in all [Use Cases](#use-cases)
 
-### [XSL Stylesheet URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmuri)
+[XSL Stylesheet URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmuri)
 
 - Ensures customized stylesheet transformation is applied to the coerced dataset
 - Specify `<path-to-custom.xsl>`
 
-### [No Attribute Keyword](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnokeywords)
+[No Attribute Keyword](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnokeywords)
 
 ## Configurations specific to _Merging from MWL_ coercion type
 
 Applicable only in [[Coerce incoming C-STORE requests on receive of studies to archive]] - [Use case](#use-cases)
 
+Following configurations are common to merging attributes from _local_ as well as _external_ MWL SCP. 
+- [Merge MWL Template URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergemwltemplateuri)
+- [Merge MWL Matching Key](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergemwlmatchingkey)
+
+  | Value | Meaning |
+  | --- | --- |
+  | `AccessionNumber` | Only Accession Number from DICOM images' dataset considered for querying MWLs. |
+  | `StudyInstanceUID` | Only Study Instance UID from DICOM images' dataset considered for querying MWLs. | 
+  | `PatientID` | Patient ID and Accession Number from DICOM images' dataset considered for querying MWLs. If Accession Number not available in object attributes, only Patient ID considered for querying MWLs. |
+  | `PatientIDOnly` | Only Patient ID from DICOM images' dataset considered for querying MWLs. |
+  | `PatientIDAccessionNumber` | Patient ID and Accession Number from DICOM images' dataset considered for querying MWLs. If Accession Number not available in object attributes, fall back to Study Instance UID. |
+  | `ScheduledProcedureStepID` | Scheduled Procedure Step ID and Study Instance UID from DICOM images' dataset considered for querying MWLs. <br>Note : Scheduled Procedure Step ID is taken from Request Attributes Sequence from DICOM images' dataset |
+
+### Merge attributes from _local_ MWL SCP
+
+- [Merge Local MWL SCP(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergelocalmwlscp)
+- [Merge Local MWL With Status(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergelocalmwlwithstatus)
+
+### Merge attributes from _external_ MWL SCP
+
+- [Merge MWL SCP](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergemwlscp)
+- [Merge MWL Filter by SCU](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmwlimportfilterbyscu)
+
 ## Configurations specific to _Merge attributes_ coercion type
 
 Can be applicable in all [Use Cases](#use-cases)
 
-- DICOM Attribute Coercion Parameters in format _{attributeID}={value}_ wherein specified _{attributeID}_ can be a _Keyword_ or _Tag_ number, some examples :
+[Merge Attribute(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergeattribute) in format _{attributeID}={value}_ wherein specified _{attributeID}_ can be a _Keyword_ or _Tag_ number, some examples :
   - `PatientID=JMS{PatientID}`
   - `PatientID={PatientID,slice,3}`
   - `IssuerOfPatientID={00100010,hash}-{00100030}`
-- _{attributeID}_ inside of _{value}_ will be replaced by the value of that attribute in the original dataset.
-- Available attributes formatting options on coercion :
+  
+_{attributeID}_ inside _{value}_ will be replaced by the value of that attribute in the original dataset.
+Available attributes formatting options on coercion :
 
   | Attributes format | Meaning | Example |
-  | --- | --- | --- |
+    | --- | --- | --- |
   | `slice` | Slice attribute value from a certain index / position <br>(optionally upto an end index / position) | `PatientID={PatientID,slice,3}` <br>`PatientID={PatientID,slice,3[,7]}` |
   | `hash` | Hash the value of specified attribute | `IssuerOfPatientID={00100010,hash}-{00100030}` |
   | `upper` | Convert specified attribute's value to upper case | `AccessionNumber={AccessionNumber,upper}` |
+
 
 ## Configurations specific to _Nullify attributes_ coercion type
 
 Can be applicable in all [Use Cases](#use-cases)
 
-- To nullify an attribute, just specify the DICOM attribute as a hex string, f.e.
-  - `00080050` : nullifies Accession Number in the dataset 
-  - `7FE00010` : nullifies Pixel Data in the dataset
-
-### [Nullify Attribute Tag(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifytag)
+[Nullify Attribute Tag(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifytag) : 
+To nullify an attribute, just specify the DICOM attribute as a hex string, f.e.
+  - `00080050` : nullifies `Accession Number` in the dataset 
+  - `7FE00010` : nullifies `Pixel Data` in the dataset
 
 ## Configurations specific to _Nullify Issuer of Patient ID_ coercion type
 
@@ -114,12 +138,12 @@ Can be applicable in following [Use Cases](#use-cases) :
 - [[Coerce incoming (MWL) C-FIND requests to archive]]
 - [[Coerce incoming (MWL) C-FIND responses to archive and outgoing (MWL) C-FIND requests from archive]]
 
-- To nullify an attribute, just specify the DICOM attribute as a hex string, f.e.
-  - `00080050` : nullifies Accession Number in the dataset
-  - `7FE00010` : nullifies Pixel Data in the dataset
+[Nullify Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifyissuerofpatientid)
 
-### [Nullify Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifyissuerofpatientid)
-### [Issuer of Patient ID(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientid)
+[Issuer of Patient IDs](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientid) : 
+Applicable only if [Nullify Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifyissuerofpatientid) is set to
+  - _MATCHING_
+  - _NON_MATCHING_
 
 ## Configurations specific to _Supplement Issuer of Patient ID Format_ coercion type
 
@@ -128,9 +152,25 @@ Can be applicable in following [Use Cases](#use-cases) :
 - [[Coerce incoming (MWL) C-FIND requests to archive]]
 - [[Coerce incoming (MWL) C-FIND responses to archive and outgoing (MWL) C-FIND requests from archive]]
 
-### [Issuer of Patient ID Format](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientidformat)
+[Issuer of Patient ID Format](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientidformat) :
+- Format of Issuer of Patient ID (0010,0021) derived from other attributes, 
+f.e. `{00100010,hash}-{00100030}` : implies use hash value of `Patient Name (0010,0010)` and `Patient Birth Date (0010,0030)` separated by a `-`.
+- To nullify existing values of `Issuer of Patient ID (0010,0021)` in received objects before supplementing with [Issuer of Patient ID Format](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientidformat), 
+configure [Nullify Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifyissuerofpatientid) with(-out) [Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientid) accordingly.
+- Else if [Nullify Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifyissuerofpatientid) with(-out) [Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientid) are not configured, coercion by [Issuer of Patient ID Format](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientidformat) is appended to existing value of `Issuer of Patient ID (0010,0021)` DICOM attribute value.
 
-## Configurations specific to _Issuer of Patient ID Fprmat_ coercion type
+Some examples : Assume [Issuer of Patient ID Format](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientidformat) is configured as `{00100010,hash}-{00100030}` and your setup has :
+
+| [Nullify Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifyissuerofpatientid) | [Issuer of Patient IDs](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientid) | Issuer of Patient ID (0010,0021) in dataset | Resulting coerced value |
+| --- | --- | --- | --- |
+| - | - | `Issuer1` | `Issuer1-730FB623-19650412` |
+| - | - | - | `730FB623-19650412` |
+| `ALWAYS` | - | `Issuer1` | `730FB623-19650412` |
+| `ALWAYS` | - | - | `730FB623-19650412` |
+| `MATCHING` | `Issuer1` | `Issuer1` | `730FB623-19650412` |
+| `MATCHING` | `Issuer2` | `Issuer1` | `Issuer1-730FB623-19650412` |
+| `NOT_MATCHING` | `Issuer1` | `Issuer1` | `Issuer1-730FB623-19650412` |
+| `NOT_MATCHING` | `Issuer1` | `Issuer2` | `730FB623-19650412` |
 
 ## Configurations specific to _Supplementing from device_ coercion type
 
@@ -140,7 +180,7 @@ Can be applicable in following [Use Cases](#use-cases) :
 - [[Coerce incoming (MWL) C-FIND responses to archive and outgoing (MWL) C-FIND requests from archive]]
 - [[Coerce incoming MPPS N-CREATE requests to archive]]
 
-### [Supplement from Device](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmsupplementfromdevicereference)
+[Supplement from Device](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmsupplementfromdevicereference)
 
 - [Device level attributes](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html) applied on each entity level are as follows :
 
@@ -168,15 +208,21 @@ Can be applicable in following [Use Cases](#use-cases) :
 
 Applicable only in [[Coerce outgoing C-STORE requests on sending studies from archive]] - [Use Case](#use-cases)
 
-### [Leading C-FIND SCP](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmleadingcfindscp)
+[De-identifications(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmdeidentification)
+
+Supported De-identification Profiles :
+- [BasicApplicationConfidentialityProfile](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.2)
+- [RetainLongitudinalTemporalInformationFullDatesOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.6)
+- [RetainDeviceIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.8)
+- [RetainInstitutionIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.11)
+- [RetainUIDsOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.9)
+- ([proprietary](https://github.com/dcm4che/dcm4chee-arc-light/issues/3696)) `RetainPatientIDHashOption`
 
 ## Configurations specific to _Retrieving object attributes as received_ coercion type
 
 Applicable only in [[Coerce outgoing C-STORE requests on sending studies from archive]] - [Use Case](#use-cases)
 
-### [Retrieve as Received](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmretrieveasreceived)
-
-Applicable only in [[Coerce outgoing C-STORE requests on sending studies from archive]] - [Use Case](#use-cases)
+[Retrieve as Received](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmretrieveasreceived)
 
 ## Configurations specific to _Coerce attributes from leading archive_ coercion type
 
@@ -184,7 +230,7 @@ Can be applicable in following [Use Cases](#use-cases) :
 - [[Coerce incoming C-STORE requests on receive of studies to archive]]
 - [[Coerce outgoing (MWL) C-FIND responses sent from archive]]
 
-### [Leading C-FIND SCP](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmleadingcfindscp)
+[Leading C-FIND SCP](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmleadingcfindscp)
 
 ## Configurations specific to _Use Calling AE Title as_ coercion type
 
@@ -193,7 +239,7 @@ Can be applicable in following [Use Cases](#use-cases) :
 - [[Coerce incoming (MWL) C-FIND requests to archive]]
 - [[Coerce incoming (MWL) C-FIND responses to archive and outgoing (MWL) C-FIND requests from archive]]
 
-### [Use Calling AE Title as](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmusecallingaetitleas)
+[Use Calling AE Title as](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmusecallingaetitleas)
 
 ## Configurations specific to _Trim ISO 2022 Character Set_ coercion type
 
@@ -202,7 +248,7 @@ Can be applicable in following [Use Cases](#use-cases) :
 - [[Coerce incoming (MWL) C-FIND requests to archive]]
 - [[Coerce incoming (MWL) C-FIND responses to archive and outgoing (MWL) C-FIND requests from archive]]
 
-### [Trim ISO 2022 Character Set](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmtrimiso2022characterset)
+[Trim ISO 2022 Character Set](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmtrimiso2022characterset)
 
 Replaces _single code for Single-Byte Character Sets with Code Extensions_ by _code for Single-Byte Character Sets without Code Extensions_ in (received) composite objects.
 
