@@ -1,3 +1,40 @@
+Content
+- [Overview](#overview)
+  - [Pros](#pros)
+  - [Cons](#cons) 
+- [Configuration Specifics](#configuration-specifics)
+  - [Attribute Coercion Priority](#attribute-coercion-priority)
+  - [Attribute Coercion Sufficient](#attribute-coercion-sufficient)
+  - [Attribute Coercion on Failure](#attribute-coercion-on-failure)
+  - [DIMSE](#dimse)
+  - [DICOM Transfer Role](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dicomtransferrole)
+  - [SOP Class UID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmsopclass)
+  - [Conditions](#conditions)
+  - [Attribute Update Policy](#attribute-update-policy)
+  - [Attribute Coercion URI](#attribute-coercion-uri)
+  - [Device Name Coercion Parameter](#device-name-coercion-parameter)
+  - [DICOM Attribute Coercion Parameters](#dicom-attribute-coercion-parameters)
+  - [Other Coercion Parameters](#other-coercion-parameters)
+    - [Other Coercion Parameters - Merge attributes from **_local_** MWL SCP - Notes](#other-coercion-parameters---merge-attributes-from-_local_-mwl-scp---notes)
+    - [Other Coercion Parameters - Merge attributes from **_external_** MWL SCP - Notes](#other-coercion-parameters---merge-attributes-from-_external_-mwl-scp---notes)
+- [Legacy vs New Coercions Comparison](#legacy-vs-new-coercions-comparison)
+  - [Functional Comparison](#functional-comparison)
+  - [Configuration Comparison based on Coercion Types](#configuration-comparison-based-on-coercion-types)
+    - [Supplement from device](#supplement-from-device)
+    - [Merge from local MWL](#merge-from-local-mwl)
+    - [Merge from external MWL](#merge-from-external-mwl)
+    - [Coerce attributes from custom XSL](#coerce-attributes-from-custom-xsl)
+    - [Coerce attributes from Leading Archive](#coerce-attributes-from-leading-archive)
+    - [Merge Attributes](#merge-attributes)
+    - [Nullify Attributes](#nullify-attributes)
+    - [Nullify Issuer of Patient ID](#nullify-issuer-of-patient-id)
+    - [Nullify Pixel Data](#nullify-pixl-data)
+    - [De-identify attributes](#de-identify-attributes)
+    - [Retrieve object attributes as Received](#retrieve-object-attributes-as-received)
+    - [Coercion to Use Calling AE Title as](#coercion-to-use-calling-ae-title-as)
+    - [Trim ISO 2022 Character Set](#trim-iso-2022-character-set)
+- [Client Setup Coercion Use-Case Example - Legacy vs New](#client-setup-coercion-use-case-example---legacy-vs-new)
+
 # Overview
 
 Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html), multiple coercions can be applied on an incoming / outgoing datasets for a use case, without the dependency on hardcoding of coercions' application as was present in legacy archive attribute coercions.
@@ -48,28 +85,9 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
   | `C_FIND_RSP` | Applicable to C-FIND / QIDO response datasets |
   | `N_CREATE_RQ` | Applicable to N-CREATE request datasets |
 
-## [DICOM Transfer Role](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dicomtransferrole)
-
-- DICOM Transfer Role of peer DICOM AE.
-- Configurable values
-    - `SCU`
-    - `SCP`
-
-## [SOP Class UID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmsopclass)
-
-- UID of SOP Class for which the Attribute Coercion should be applied.
-
 ## [Conditions](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmproperty)
-- Coercions are applied when datasets match specified conditions.
-- Several conditions can be specified in various formats, some examples :
-    - `SendingApplicationEntityTitle=FORWARD`
-    - `Modality=MR|CT`
-    - `ProcedureCodeSequence.CodeValue=MRProcedure`
-    - `00180015=KNEE`
-    - `00321034.00080100=RequestingServiceCode`
-    - `ImageType[3]=LOCALIZER`
-- Multiple values can be specified using the pipe (`|`) separator
-- Keyword names or Tag numbers can be specified in keys.
+
+- Coercions are applied when datasets match specified [[Conditions]].
 
 ## [Attribute Update Policy](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmattributeupdatepolicy)
 
@@ -90,7 +108,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 
 | Coercion Type | Values / Examples | Notes |
 | --- | --- | --- | 
-| Coerce attributes from XSL | `xslt:<path-to-custom.xsl>` | Ensure Patient ID present in objects stored to archive |
+| Coerce attributes from XSL | `xslt:<path-to-custom.xsl>` | Ensures customized stylesheet transformation is applied to the coerced dataset |
 | Merge attributes from MWL | `merge-mwl:<path-to-merge-mwl.xsl>` | Ensures queried MWL's attributes are coerced in objects stored to archive |
 | Merge attributes | `merge-attrs:` | Attributes to be merged shall be specified by [DICOM Attribute Coercion Parameter(s)](#dicom-attribute-coercion-parameter-s) field |
 | Supplement attributes from configured device | `sup-from-dev:` | Device's attributes which are to be supplemented shall be referenced in [Device Name Coercion Parameter](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmsupplementfromdevicereference) |
@@ -126,7 +144,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 | [Institution Department Name(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutiondepartmentname) | Y | N | N | N |
 | [Institution Address(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutionaddress) | Y | N | N | N |
 
-## [DICOM Attribute Coercion Parameter(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmmergeattribute)
+## [DICOM Attribute Coercion Parameters](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmmergeattribute)
 
 - Applicable only for _Merge Attributes_ Coercion Type explained in [Attribute Coercion URI](#attribute-coercion-uri)
 - DICOM Attribute Coercion Parameters in format _{attributeID}={value}_ wherein specified _{attributeID}_ can be a _Keyword_ or _Tag_ number, some examples :
@@ -142,11 +160,11 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
   | `hash` | Hash the value of specified attribute | `IssuerOfPatientID={00100010,hash}-{00100030}` |
   | `upper` | Convert specified attribute's value to upper case | `AccessionNumber={AccessionNumber,upper}` |
 
-- To nullify a attribute, just specify attribute without any value _{attributeID}=_, for example :
+- To nullify an attribute, just specify attribute without any value _{attributeID}=_, for example :
     - `AccessionNumber=`
     - similar to [Legacy archive attribute coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html)'s - [Nullify Attribute Tag(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifytag)
 
-## [Other Coercion Parameter(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmcoercionparam)
+## [Other Coercion Parameters](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmcoercionparam)
 
 | Applicability to Coercion Types <br>explained in [Attribute Coercion URI](#attribute-coercion-uri)| Other Coercion Parameters |
 | --- | --- |
@@ -154,7 +172,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 | Merge attributes from **_local_** MWL SCP | `match-by=AccessionNumber` <br>`local-mwl-scp=WORKLIST` <br>`local-mwl-status=SCHEDULED` | 
 | Merge attributes from **_external_** MWL SCP | `match-by=AccessionNumber` <br>`mwl-scp=EXT_MWLSCP_AE` <br>`filter-by-scu=true` |
 
-### Other Coercion Parameter(s) - Merge attributes from **_local_** MWL SCP - Notes
+### Other Coercion Parameters - Merge attributes from **_local_** MWL SCP - Notes
 
 1. _match-by_
 - Equivalent to legacy coercion's [Merge MWL Matching Key](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergemwlmatchingkey)
@@ -187,7 +205,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
     - COMPLETED
 - Multiple values for local MWL status can be specified using (`|`) separator, f.e. `local-mwl-status=READY|ARRIVED`
 
-### Other Coercion Parameter(s) - Merge attributes from **_external_** MWL SCP - Notes
+### Other Coercion Parameters - Merge attributes from **_external_** MWL SCP - Notes
 
 1. _match-by_ : Same as above
 2. _mwl-scp_
@@ -199,6 +217,8 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 - Indicates to apply specified filter on matches returned by external MWL SCP.
 
 # Legacy vs New Coercions comparison
+
+There are considerable differences in the way legacy and new archive attribute coercions' functioning and configuration.
 
 ## Functional Comparison
 
@@ -264,7 +284,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 | --- | --- |
 | Configure _PixelData_ to be nullified using [Nullify Attribute Tag(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifytag) <br>eg. `Nullify Attribute Tag(s)` : `7FE00010` | Set [Attribute Coercion URI](#attribute-coercion-uri) to `nullify-pixel-data:` |
 
-### Deidentify attributes
+### De-identify attributes
 
 Supported De-identification Profiles :
 - [BasicApplicationConfidentialityProfile](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.2)
@@ -278,7 +298,7 @@ Supported De-identification Profiles :
 | --- | --- |
 | Configure one or more de-identification profiles for [De-identification(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmdeidentification) | Set [Attribute Coercion URI](#attribute-coercion-uri) to f.e. `deidentify:RetainDeviceIdentityOption,RetainUIDsOption` <br><br>Specify multiple values using comma separator |
 
-### Retrieve (object attributes) as Received
+### Retrieve object attributes as Received
 
 | [Legacy archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html) | [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html) |
 | --- | --- |
@@ -292,7 +312,7 @@ The AE Title of Calling system / client is primarily used to coerce incoming (MW
 | --- | --- |
 | Configure [Use Calling AE Title as](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmusecallingaetitleas) to either <br>`ScheduledStationAETitle` <br>`SendingApplicationEntityTitleOfSeries` | Set [Attribute Coercion URI](#attribute-coercion-uri) to `use-calling-aet-as:ScheduledStationAETitle` <br>or to <br> `use-calling-aet-as:SendingApplicationEntityTitleOfSeries` |
 
-### Trim ISO 2022
+### Trim ISO 2022 Character Set
 
 Replaces _single code for Single-Byte Character Sets with Code Extensions_ by _code for Single-Byte Character Sets without Code Extensions_ in (received) composite objects.
 
