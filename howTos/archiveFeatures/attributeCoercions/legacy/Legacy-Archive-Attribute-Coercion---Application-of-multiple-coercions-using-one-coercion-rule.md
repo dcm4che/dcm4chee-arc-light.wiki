@@ -22,12 +22,9 @@ Using a [Legacy Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.
 
 ## Configurations common to **all** coercion types
 
-### [Rule Priority](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmrulepriority)
+[Rule Priority](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmrulepriority)
 
-- Higher priority rule takes precedence.
-- Default value _0_
-
-### [DIMSE](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmdimse)
+[DIMSE](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmdimse)
 
 - DICOM Message Element on which the Attribute Coercion shall be applied
 - Configurable values
@@ -39,20 +36,15 @@ Using a [Legacy Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.
   | `C_FIND_RSP` | Applicable to C-FIND / QIDO response datasets |
   | `N_CREATE_RQ` | Applicable to N-CREATE request datasets |
 
-### [DICOM Transfer Role](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dicomtransferrole)
+[DICOM Transfer Role](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dicomtransferrole)
 
-- DICOM Transfer Role of peer DICOM AE.
-- Configurable values
-    - `SCU`
-    - `SCP`
+[SOP Class UID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmsopclass)
 
-### [SOP Class UID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmsopclass)
-
-### [Conditions](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmproperty)
+[Conditions](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmproperty)
 
 - Coercions are applied when datasets match specified [[Conditions]].
 
-### [Attribute Update Policy](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmattributeupdatepolicy)
+[Attribute Update Policy](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmattributeupdatepolicy)
 
 - Identifies applicable Attribute Update Policy
 - Default value _MERGE_
@@ -116,11 +108,10 @@ _{attributeID}_ inside _{value}_ will be replaced by the value of that attribute
 Available attributes formatting options on coercion :
 
   | Attributes format | Meaning | Example |
-    | --- | --- | --- |
+  | --- | --- | --- |
   | `slice` | Slice attribute value from a certain index / position <br>(optionally upto an end index / position) | `PatientID={PatientID,slice,3}` <br>`PatientID={PatientID,slice,3[,7]}` |
   | `hash` | Hash the value of specified attribute | `IssuerOfPatientID={00100010,hash}-{00100030}` |
   | `upper` | Convert specified attribute's value to upper case | `AccessionNumber={AccessionNumber,upper}` |
-
 
 ## Configurations specific to _Nullify attributes_ coercion type
 
