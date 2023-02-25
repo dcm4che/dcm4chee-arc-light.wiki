@@ -45,7 +45,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 
 [Attribute Coercion Sufficient](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmcoercionsufficient)
 
-[Attribute Coercion on Failure](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmcoerciononfailure)
+### [Attribute Coercion on Failure](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmcoerciononfailure)
 
 - Indicates behavior on failure applying this (current) Attribute Coercion.
 - Default value _RETHROW_
