@@ -24,7 +24,7 @@ Using a [Legacy Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.
 
 [Rule Priority](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmrulepriority)
 
-[DIMSE](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmdimse)
+### [DIMSE](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmdimse)
 
 - DICOM Message Element on which the Attribute Coercion shall be applied
 - Configurable values

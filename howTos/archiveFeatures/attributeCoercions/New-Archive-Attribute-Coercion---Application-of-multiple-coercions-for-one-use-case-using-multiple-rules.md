@@ -57,7 +57,7 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
   | `CONTINUE` | Continues applying other matching attribute coercions of lesser priority |
   | `SUFFICIENT` | Does not apply other matching attribute coercions of lesser priority |
 
-[DIMSE](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmdimse)
+### [DIMSE](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmdimse)
 
 - DICOM Message Element on which the Attribute Coercion shall be applied
 - Configurable values
