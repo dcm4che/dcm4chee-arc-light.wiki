@@ -16,6 +16,7 @@ Content
 - [Configuration](#configuration)
   - [Device](#device)
   - [Device Extension](#device-extension)
+  - [Archive Common Configurations](#archive-common-configurations)
   - [Archive Device (extension to `Device Extension`)](#archive-device-extension-to-device-extension)
     - [Exporter](#exporter)
     - [Study Retention Policies](#study-retention-policies)
@@ -157,6 +158,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 ### Device
 - [[Remote Application Entity]]
 - [[Vendor Data]]
+- [[AE Title(s) of the Archive]] (`Child Objects` of `Device`)
 
 ### Device Extension
 - [[Audit Logger]]
@@ -165,10 +167,12 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[HL7 Receiver]]
 - [[Web Application]]
 
-### Archive Device (extension to `Device Extension`)
-- [[AE Title(s) of the Archive]]
-- [[Attribute Coercion]]
+### Archive Common Configurations 
 - [[Attribute Update Policy]]
+- [[Conditions]]
+
+### Archive Device (extension to `Device Extension`)
+- [[Attribute Coercion]]
 - [[Export Rule]]
 - [[PDQ Service]]
 - [[Query Retrieve View]]
