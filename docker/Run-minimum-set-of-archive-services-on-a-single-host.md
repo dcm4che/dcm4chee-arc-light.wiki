@@ -341,6 +341,16 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/storage:/storage
     ```
 
+    Note : If there are difficulties starting the archive service due to 
+    ````
+    There is insufficient memory for the Java Runtime Environment to continue. Cannot create GC thread. Out of system resources.
+    ````
+    adding the following option to the `arc` service 
+    ````
+    security_opt:
+     - seccomp:unconfined
+    ````
+
 3. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
     STORAGE_DIR=/storage/fs1

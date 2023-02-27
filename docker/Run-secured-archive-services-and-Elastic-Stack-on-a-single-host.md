@@ -614,6 +614,15 @@ Note :
   is used.
 - If lower versions of Keycloak are used **or** if [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
   is set to `/auth` for Keycloak v18.0+, then `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/auth/realms/dcm4che"`
+- If there are difficulties starting the archive service due to 
+    ````
+    There is insufficient memory for the Java Runtime Environment to continue. Cannot create GC thread. Out of system resources.
+    ````
+    adding the following option to the `arc` service 
+    ````
+    security_opt:
+     - seccomp:unconfined
+    ````
 
 2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI

@@ -424,6 +424,16 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     ```
    you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
+   Note : If there are difficulties starting the archive service due to
+    ````
+    There is insufficient memory for the Java Runtime Environment to continue. Cannot create GC thread. Out of system resources.
+    ````
+   adding the following option to the `arc` service
+    ````
+    security_opt:
+     - seccomp:unconfined
+    ````
+
 2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
     ARCHIVE_HOST=<docker-host>
