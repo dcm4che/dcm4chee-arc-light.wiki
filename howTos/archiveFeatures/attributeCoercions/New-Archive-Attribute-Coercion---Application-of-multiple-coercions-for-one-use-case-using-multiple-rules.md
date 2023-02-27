@@ -77,19 +77,6 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 
 - Coercions are applied when datasets match specified [[Conditions]].
 
-[Attribute Update Policy](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmattributeupdatepolicy)
-
-- Identifies applicable Attribute Update Policy
-- Default value _MERGE_
-- Configurable values
-
-  | Value | Meaning |
-  | --- | --- | 
-  | `PRESERVE` | Nullifies attributes in the new dataset which are not present in the original dataset |
-  | `SUPPLEMENT` | Attributes not present in original dataset will be supplemented |
-  | `MERGE` | Attribute values will be written from new dataset |
-  | `OVERWRITE` | Attribute values will be nullified in original dataset if these were null in new dataset |
-
 ### [Attribute Coercion URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmuri)
 
 - Identifies the URI scheme of coercion type to be applied on the dataset.
@@ -105,34 +92,43 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 | Coerce Calling AE Title | `use-calling-aet-as:ScheduledStationAETitle` | Applicable value in URI Scheme Specific Part <br>`ScheduledStationAETitle` <br>`SendingApplicationEntityTitleOfSeries` <br><br>Only applicable for coercing <br>-incoming C-STORE requests to archive<br>-incoming (MWL) C-FIND requests to archive<br>-incoming (MWL) C-FIND responses to archive<br>-outgoing (MWL) C-FIND requests from archive |
 | Retrieve object attributes as received | `retrieve-as-received:` | Retrieves object's attributes from local archive to be sent to destination, as it was received from the source. |
 | Nullify Pixel Data | `nullify-pixel-data:` | Nullifies Pixel Data from dataset. <br>Most applicable to retrieving study from archive, i.e. outgoing C-STORE requests from archive |
-| Trim ISO 2022 Character Set | `trim-ISO2022:` | Replaces single code for Single-Byte Character Sets with Code Extensions by code for Single-Byte Character Sets without Code Extensions in received composite objects <br>Refer [character sets to which this coercion applies](#trim-iso-2022-character-set). <br><br>Most applicable to coerce <br>-incoming C-STORE requests to archive<br>-incoming (MWL) C-FIND requests to archive<br>-incoming (MWL) C-FIND responses to archive<br>-outgoing (MWL) C-FIND requests from archive |
+| Trim ISO 2022 Character Set | `trim-ISO2022:` | Replaces single code for Single-Byte Character Sets with Code Extensions by code for Single-Byte Character Sets without Code Extensions in received composite objects. <br>Refer [character sets to which this coercion applies](#trim-iso-2022-character-set). <br><br>Most applicable to coerce <br>-incoming C-STORE requests to archive<br>-incoming (MWL) C-FIND requests to archive<br>-incoming (MWL) C-FIND responses to archive<br>-outgoing (MWL) C-FIND requests from archive |
 
 ## Configuration specific to _Supplementing from Device_ coercion type
 
 ### [Device Name Coercion Parameter](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmsupplementfromdevicereference)
 
-- Applicable only for _Supplement attributes from Device_ Coercion Type explained in [Attribute Coercion URI](#attribute-coercion-uri)
-- [Device level attributes](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html) applied on each entity level are as follows :
+Applicable only for _Supplement attributes from Device_ Coercion Type explained in [Attribute Coercion URI](#attribute-coercion-uri)
+
+Supplements attributes to
+- incoming C-STORE requests on receive of studies to archive
+- incoming (MWL) C-FIND requests to archive
+- incoming (MWL) C-FIND responses to archive
+- outgoing (MWL) C-FIND requests from archive
+- incoming MPPS N-CREATE requests to archive
+
+if DICOM attributes are present on device and missing in above incoming / outgoing requests / responses to / from the archive.
+[Device level attributes](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html) applied on each entity level are as follows :
 
 | Supplement entity -> <br>-----------------<br>Applicable Device level fields <br>(below) | Instance | MWL | MPPS | Query |
 | --- | --- | --- | --- | --- |
-| [Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofpatientid) | Y | Y | Y | Y |
-| [Issuer of Accession Number](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofaccessionnumber) | Y <br>also inside RequestAttributesSequence | Y | Y <br>inside ScheduledStepAttributesSequence | Y <br>also inside RequestAttributesSequence |
-| [Issuer of Admission ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofadmissionid) | Y | Y | Y | Y |
-| [Issuer of Service Episode ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofserviceepisodeid) | Y | Y | Y | Y |
-| [Issuer of Container Identifier](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofcontaineridentifier) | N | N | N | Y |
-| [Issuer of Specimen Identifier](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofspecimenidentifier) | N | N | N | Y |
-| [Order Placer Identifier](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomorderplaceridentifier) | Y <br>inside RequestAttributesSequence | Y | Y <br>inside ScheduledStepAttributesSequence | Y <br>inside RequestAttributesSequence |
-| [Order Filler Identifier](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomorderfilleridentifier) | Y <br>inside RequestAttributesSequence | Y | Y <br>inside ScheduledStepAttributesSequence | Y <br>inside RequestAttributesSequence |
-| [Manufacturer](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicommanufacturer) | Y | N | N | N |
-| [Manufacturer Model Name](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicommanufacturermodelname) | Y | N | N | N |
-| [Software Version(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomsoftwareversion) | Y | N | N | N |
-| [Station Name](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomstationname) | Y | N | N | N |
-| [Device Serial Number](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomdeviceserialnumber) | Y | N | N | N |
-| [Institution Name(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutionname) | Y | N | N | N |
-| [Institution Code(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutioncode) | Y | N | N | N |
-| [Institution Department Name(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutiondepartmentname) | Y | N | N | N |
-| [Institution Address(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutionaddress) | Y | N | N | N |
+| [Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofpatientid) (0010,0021) <br>(0010,0024) | Y | Y | Y | Y |
+| [Issuer of Accession Number](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofaccessionnumber) (0008,0051) | Y <br>also inside RequestAttributesSequence | Y | Y <br>inside ScheduledStepAttributesSequence | Y <br>also inside RequestAttributesSequence |
+| [Issuer of Admission ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofadmissionid) (0038,0014) | Y | Y | Y | Y |
+| [Issuer of Service Episode ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofserviceepisodeid) (0038,0064) | Y | Y | Y | Y |
+| [Issuer of Container Identifier](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofcontaineridentifier) (0040,0513) | N | N | N | Y |
+| [Issuer of Specimen Identifier](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofspecimenidentifier) (0040,0562) | N | N | N | Y |
+| [Order Placer Identifier](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomorderplaceridentifier) (0040,0026) | Y <br>inside RequestAttributesSequence | Y | Y <br>inside ScheduledStepAttributesSequence | Y <br>inside RequestAttributesSequence |
+| [Order Filler Identifier](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomorderfilleridentifier) (0040,0027) | Y <br>inside RequestAttributesSequence | Y | Y <br>inside ScheduledStepAttributesSequence | Y <br>inside RequestAttributesSequence |
+| [Manufacturer](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicommanufacturer) (0008,0070) | Y | N | N | N |
+| [Manufacturer Model Name](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicommanufacturermodelname) (0008,1090) | Y | N | N | N |
+| [Software Version(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomsoftwareversion) (0018,1020) | Y | N | N | N |
+| [Station Name](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomstationname) (0008,1010) | Y | N | N | N |
+| [Device Serial Number](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomdeviceserialnumber) (0018,1000) | Y | N | N | N |
+| [Institution Name(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutionname) (0008,0080) | Y | N | N | N |
+| [Institution Code(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutioncode) (0008,0082) | Y | N | N | N |
+| [Institution Department Name(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutiondepartmentname) (0008,1040) | Y | N | N | N |
+| [Institution Address(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutionaddress) (0008,0081) | Y | N | N | N |
 
 ## Configuration specific to _Merge or Nullify Attributes_ coercion type
 
@@ -156,6 +152,15 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
     - `AccessionNumber=`
     - similar to [Legacy archive attribute coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html)'s - [Nullify Attribute Tag(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifytag)
 
+## Configuration specific to _Coerce from Leading Archive_ coercion type
+
+[Attribute Update Policy](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmattributeupdatepolicy)
+
+- Identifies applicable Attribute Update Policy and is applicable only for _Coerce from leading archive_ Coercion Type explained in [Attribute Coercion URI](#attribute-coercion-uri)
+- Default value _MERGE_
+- Refer meanings of applied [[Attribute Update Policy]]
+- Note : `REPLACE` attribute update policy is not made use of in coercions.
+
 ## Configurations specific to _Merge from MWL_ or _Coerce from XSL_ coercion types
 
 ### [Other Coercion Parameters](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmcoercionparam)
@@ -175,12 +180,12 @@ Using a [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/
 
   | Value | Meaning |
   | --- | --- |
-  | `AccessionNumber` | Only Accession Number considered for querying MWLs. |
-  | `StudyInstanceUID` | Only Study Instance UID considered for querying MWLs. | 
-  | `PatientID` | Patient ID and Accession Number considered for querying MWLs. If Accession Number not available in object attributes, only Patient ID considered for querying MWLs. |
-  | `PatientIDOnly` | Only Patient ID considered for querying MWLs. |
-  | `PatientIDAccessionNumber` | Patient ID and Accession Number considered for querying MWLs. If Accession Number not available in object attributes, fall back to Study Instance UID. |
-  | `ScheduledProcedureStepID` | Scheduled Procedure Step ID and Study Instance UID considered for querying MWLs. |
+  | `AccessionNumber` | Only Accession Number from DICOM images' dataset considered for querying MWLs. |
+  | `StudyInstanceUID` | Only Study Instance UID from DICOM images' dataset considered for querying MWLs. | 
+  | `PatientID` | Patient ID and Accession Number from DICOM images' dataset considered for querying MWLs. If Accession Number not available in object attributes, only Patient ID considered for querying MWLs. |
+  | `PatientIDOnly` | Only Patient ID from DICOM images' dataset considered for querying MWLs. |
+  | `PatientIDAccessionNumber` | Patient ID and Accession Number from DICOM images' dataset considered for querying MWLs. If Accession Number not available in object attributes, fall back to Study Instance UID. |
+  | `ScheduledProcedureStepID` | Scheduled Procedure Step ID and Study Instance UID from DICOM images' dataset considered for querying MWLs. <br>Note : Scheduled Procedure Step ID is taken from Request Attributes Sequence from DICOM images' dataset. |
 
 2. _local-mwl-scp_
 - Equivalent to legacy coercion's [Merge Local MWL SCP(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergelocalmwlscp)
@@ -270,7 +275,19 @@ There are considerable differences in the way legacy and new archive attribute c
 
 | [Legacy archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html) | [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html) |
 | --- | --- |
-| Configure attributes to be nullified using [Nullify Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifyissuerofpatientid) <br>eg. `Nullify Issuer of Patient ID` : `ALWAYS` | Set [Attribute Coercion URI](#attribute-coercion-uri) to `merge-attrs:` <br>Configure attributes to be nullified using [DICOM Attribute Coercion Parameter(s)](#dicom-attribute-coercion-parameter-s) <br>eg. `IssuerOfPatientID=` |
+| Configure [Nullify Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifyissuerofpatientid) to `ALWAYS` nullify `Issuer of Patient ID (0010,0021)` and `Issuer of Patient ID Qualifiers Sequence (0010,0024)` in DICOM dataset | Set [Attribute Coercion URI](#attribute-coercion-uri) to `merge-attrs:` <br>Configure attributes to be nullified using [DICOM Attribute Coercion Parameter(s)](#dicom-attribute-coercion-parameter-s) eg. <br>`IssuerOfPatientID=` <br>`IssuerOfPatientIDQualifiersSequence=` |
+
+### Nullify Issuer of Patient ID based on MATCHING or NOT_MATCHING issuers
+
+| [Legacy archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html) | [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html) |
+| --- | --- |
+| Configure [Nullify Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifyissuerofpatientid) to <br>-`MATCHING` <br>or <br>-`NOT_MATCHING` <br>to nullify <br>-`Issuer of Patient ID (0010,0021)` <br>and <br>-`Issuer of Patient ID Qualifiers Sequence (0010,0024)` <br>in DICOM dataset, if their values match / don't match with <br>values specified in [Issuer of Patient IDs](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientid) config <br><br>Set [Issuer of Patient IDs](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientid) with a values of `Issuer of Patient ID (0010,0021)` with(-out) `Issuer of Patient ID Qualifiers Sequence(0010,0024)` to be matched within dataset | Set [Attribute Coercion URI](#attribute-coercion-uri) to `merge-attrs:` <br><br>Configure attributes to be nullified using [DICOM Attribute Coercion Parameter(s)](#dicom-attribute-coercion-parameter-s) <br>-`IssuerOfPatientID=` <br>-`IssuerOfPatientIDQualifiersSequence=` <br><br>Set [Conditions](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmProperty) to values of `Issuer of Patient ID (0010,0021)` with(-out) `Issuer of Patient ID Qualifiers Sequence(0010,0024)` to be matched within dataset. |
+
+### Supplementing Issuer of Patient ID
+
+| [Legacy archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html) | [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html) |
+| --- | --- |
+| Configure [Issuer of Patient ID Format](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientidformat) to f.e.<br>-`{00100010,hash}-{00100030}` <br>implying to use hash value of `Patient Name (0010,0010)` and `Patient's Birth Date (0010,0030)` (from DICOM dataset) separated by `-`. <br><br>Optionally, set [Nullify Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifyissuerofpatientid) / [Issuer of Patient IDs](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientid) to `ALWAYS` nullify `Issuer of Patient ID (0010,0021)` with(-out) `Issuer of Patient ID Qualifiers Sequence(0010,0024)` or to nullify these when values to be matched within dataset are `MATCHING` / `NOT_MATCHING` with values specified in [Issuer of Patient IDs](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmissuerofpatientid) | Set [Attribute Coercion URI](#attribute-coercion-uri) to `merge-attrs:` <br><br>Configure `Issuer of Patient ID (0010,0021)` to be merged using [DICOM Attribute Coercion Parameter(s)](#dicom-attribute-coercion-parameter-s) <br>-`IssuerOfPatientID={00100010,hash}-{00100030}` <br><br>//TODO example for `ALWAYS / MATCHING / NOT_MATCHING` |
 
 ### Nullify Pixel Data
 
