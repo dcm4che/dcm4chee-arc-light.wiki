@@ -162,7 +162,7 @@ Update LDAP Data
 
   - If upgrading to version 5.23.0 and above : Version 5.23.0 onwards, [individual ldif files are provided for an update of 
 device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-light/issues/2865). To update from an older 
-    version than the most-recent previous version, e.g. from 5.26.0 to 5.29.1, one has to apply the update scripts for 
+    version than the most-recent previous version, e.g. from 5.26.0 to 5.29.2, one has to apply the update scripts for 
     the previous versions, e.g.:
 
 
@@ -175,17 +175,22 @@ device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-li
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.28.0/update-IOCM_QUALITY-5.28.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.28.0/update-IOCM_REGULAR_USE-5.28.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.28.0/update-IOCM_WRONG_MWL-5.28.0.ldif
-
-
-    before one can update the LDAP configuration for the current version by:
-
-
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.1/update-AS_RECEIVED-5.29.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.1/update-DCM4CHEE-5.29.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.1/update-IOCM_REGULAR_USE-5.29.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.1/update-WORKLIST-5.29.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.1/update-dev-5.29.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.1/update-storescp-5.29.1.ldif
+
+
+    before one can update the LDAP configuration for the current version by:
+
+
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.2/update-AS_RECEIVED-5.29.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.2/update-DCM4CHEE-5.29.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.2/update-IOCM_REGULAR_USE-5.29.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.2/update-dev-5.29.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.29.2/update-storescp-5.29.1.ldif
         Enter LDAP Password:
         modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
         :
@@ -274,7 +279,7 @@ the hostname of these connections from `localhost` to actual hostname or IP addr
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.29.1
+Latest version of DCM4CHEE Archive available is 5.29.2
 
 - Version 5.22.0 onwards, the private key `key.jks` and the trusted CA certificate `cacerts.jks` files shall be moved 
 from `$WILDFLY_HOME/standalone/configuration/dcm4chee-arc` to `$WILDFLY_HOME/standalone/configuration/keystores` to 
