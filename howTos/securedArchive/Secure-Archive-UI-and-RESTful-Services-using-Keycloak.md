@@ -10,7 +10,8 @@ Content
 - [Configurations](#configurations)
   - [Keycloak Standalone Server Configuration](#keycloak-standalone-server-configuration)
     - [LDAP Configuration and Keycloak User Federation](#ldap-configuration-and-keycloak-user-federation)
-    - [(Optional) Register WildFly Administration Console as OIDC client in Keycloak](#(optional)-register-wildfly-administration-console-as-oidc-client-in-keycloak)
+    - [Manually fix account client role mappings to users](#manually-fix-account-client-role-mappings-to-users)
+    - [(Optional) Register WildFly Administration Console as OIDC client in Keycloak](#optional-register-wildfly-administration-console-as-oidc-client-in-keycloak)
   - [Wildfly Configuration](#wildfly-configuration)
     - [Secured UI and Unsecured RESTful services](#secured-ui-and-unsecured-restful-services)
     - [Secured UI and Secured RESTful services](#secured-ui-and-secured-restful-services)
@@ -22,13 +23,14 @@ is no longer supported.**_
 Configurations
 --------------
 
-- Get the latest Java 8, [Wildfly-24.0.1.Final](http://wildfly.org/downloads) and version 15.0.0 of [Keycloak 
-Standalone Server](https://github.com/keycloak/keycloak/releases/download/15.0.0/keycloak-15.0.0.zip) and [Client Adapter for Wildfly](https://github.com/keycloak/keycloak/releases/download/15.0.0/keycloak-oidc-wildfly-adapter-15.0.0.zip)
+- Get the latest Java 11, [Wildfly-26.0.1.Final](https://github.com/wildfly/wildfly/releases/download/26.1.1.Final/wildfly-26.1.1.Final.zip), 
+version 16.1.1 of [Keycloak Standalone Server](https://github.com/keycloak/keycloak/releases/download/16.1.1/keycloak-16.1.1.zip) 
+and [Client Adapter for Wildfly](https://github.com/keycloak/keycloak/releases/download/16.1.1/keycloak-oidc-wildfly-adapter-16.1.1.zip)
 - Note the following have been used in the below Configuration steps : 
   - `$KEYCLOAK_HOME`            : replace by your unzipped Keycloak Standalone Server location
   - `$KEYCLOAK_WILDFLY_ADAPTER` : replace by your unzipped Keycloak Client Adapter for Wildfly location 
   - `$DCM4CHEE_ARC`             : replace by your unzipped [DCM4CHEE Archive release](https://github.com/dcm4che/dcm4chee-arc-light/releases) location.
-  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 24.0.1.Final location  
+  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 26.1.1.Final location  
   - `$KEYCLOAK`                 : replace by [keycloak and keystores folders](https://github.com/dcm4che-dockerfiles/keycloak/tree/master/configuration)  
   - `<ldap-host>`               : replace with hostname where LDAP shall be started
   - `389`                       : replace with port where LDAP shall be started (if default port of LDAP `389` is not used)
@@ -99,24 +101,23 @@ installation in location `$KEYCLOAK_HOME/standalone/configuration`
   - [User Authentication Audit](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.12) : For 
     user logins / logouts  
   - [Security Alert Audit](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) : For user's 
-    password updates or for super user logins / logouts or if a user with `keycloak-admin` role makes any changes in Keycloak's admin console.
+    password updates or for super user logins / logouts role makes any changes in Keycloak's admin console.
 
     ````
     [standalone@localhost:9980 /] /subsystem=keycloak-server/:list-add(name=providers,index=1,value=module:org.dcm4che.audit-keycloak)
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener:add()
-    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:add(enabled=true)
-    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:map-put(name=properties,key=include-events,value=[LOGIN,LOGIN_ERROR,LOGOUT,LOGOUT_ERROR,UPDATE_PASSWORD,UPDATE_PASSWORD_ERROR])    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:add(enabled=true)    
     ````
 - Add CA certificate present in Keycloak configuration at `$KEYCLOAK_HOME/standalone/configuration/keystores/cacerts.p12` 
 to JDK truststore
     ````
     sudo -i
-    keytool -importkeystore -srckeystore /work/secure/keycloak-10.0.0/standalone/configuration/keystores/cacerts.p12 -srcstorepass secret -destkeystore /usr/lib/jvm/java-13-oracle/lib/security/cacerts -deststorepass changeit
+    keytool -importkeystore -srckeystore /home/vrinda/work/secure/latest/keycloak-16.1.1/standalone/configuration/keystores/cacerts.p12 -srcstorepass secret -destkeystore /usr/lib/jvm/java-13-oracle/lib/security/cacerts -deststorepass changeit
     exit
     ````
 - For logins to work with https as well, add the following
     ````
-    [standalone@localhost:9980 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=PKCS12,path=/home/vrinda/work/Dcm4chee-Archive/secure/keycloak-15.0.0/standalone/configuration/keystores/key.p12)
+    [standalone@localhost:9980 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=PKCS12,path=/home/vrinda/work/secure/latest/keycloak-16.1.1/standalone/configuration/keystores/key.p12)
     [standalone@localhost:9980 /] /subsystem=elytron/key-manager=httpsKM:add(algorithm=SunX509,key-store=httpsKS,credential-reference={clear-text=secret})
     [standalone@localhost:9980 /] /subsystem=elytron/server-ssl-context=httpsSSC:add(protocols=[TLSv1.2],key-manager=httpsKM)
     [standalone@localhost:9980 /] /subsystem=undertow/server=default-server/https-listener=https:remove()
@@ -126,13 +127,10 @@ to JDK truststore
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=file,value=/usr/lib/jvm/java-13-oracle/lib/security/cacerts)    
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=password,value=changeit)
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=hostname-verification-policy,value=ANY)    
-    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=disabled,value=false)    
-    [standalone@localhost:9980 /] /core-service=management/security-realm=ManagementRealm/authentication=properties:remove()    
-    [standalone@localhost:9980 /] /core-service=management/security-realm=ManagementRealm/authentication=ldap:add(connection=ldap,base-dn="ou=users,dc=dcm4che,dc=org",advanced-filter="(&(uid={0})(uid=admin))")    
-    [standalone@localhost:9980 /] /core-service=management/security-realm=ApplicationRealm/server-identity=ssl:remove()    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=disabled,value=false)        
+    [standalone@localhost:9980 /] /core-service=management/security-realm=ManagementRealm/authentication=ldap:add(connection=ldap,base-dn="ou=users,dc=dcm4che,dc=org",advanced-filter="(&(uid={0})(uid=admin))")        
     [standalone@localhost:9980 /] /core-service=management/management-interface=http-interface:write-attribute(name=ssl-context,value=httpsSSC)    
-    [standalone@localhost:9980 /] /core-service=management/management-interface=http-interface:write-attribute(name=secure-socket-binding,value=management-https)    
-    [standalone@localhost:9980 /] /core-service=management/management-interface=http-interface:undefine-attribute(name=security-realm)    
+    [standalone@localhost:9980 /] /core-service=management/management-interface=http-interface:write-attribute(name=secure-socket-binding,value=management-https)        
     [standalone@localhost:9980 /] /core-service=management/ldap-connection=ldap:add(url=ldap://<ldap-host>:389,search-dn="cn=admin,dc=dcm4che,dc=org",search-credential=secret)    
     ````
   - Replace the paths for `keystore` and `truststore` with your keystore (in Keycloak configuration) and truststore (of JDK) locations respectively. 
@@ -168,17 +166,22 @@ points or use [LDAP Configuration add Keycloak User Federation](#LDAP-Configurat
 to maintain your users/roles etc and sync the LDAP user changes to Keycloak. The advantage of the latter is that you have 
 the freedom with respect to your users, their passwords and role mappings independent of Keycloak upgrade changes. 
 - Below points shall be followed _**only**_ if you want to manually add roles, users and their respective role mappings.
-  - Go to `Roles` from the left hand menu and add 4 new roles as `admin`, `auditlog`, `ADMINISTRATOR` and `user`.
-  - Next go to `Users` from the left hand menu and create 2 new users as `admin` and `user`. You may choose to set 
+  - Go to `Roles` from the left-hand menu and add new roles as `admin`, `auditlog`, `ADMINISTRATOR`, `root` and `user`.
+  - Next go to `Users` from the left-hand menu and create new users as `admin`, `root` and `user`. You may choose to set 
     Password for these new users by going to `Credentials` tab. You also have an option to keep this as temporary password 
     or not by selecting the required setting for the field `Temporary`.
   - Next to assign roles to the users, their `Role Mappings` tab. By default `offline_access` and `uma_authorization` are 
-    shown as `Assigned Roles`. Select both and `Remove Selected`. This should be done for both users `admin` and `user`.
-  - For the `admin` user, select `admin`, `auditlog` and `user` in `Available Roles` and `Add Selected`. If you want that 
+    shown as `Assigned Roles`. Select both and `Remove Selected`. This should be done for all users i.e. `admin`, `root` 
+    and `user`.
+  - For the `admin` user, select `admin` and `user` in `Realm Roles` and `Add Selected`. If you want that 
     this `admin` user shall also be considered as a Keycloak Admin User which can perform various actions in the Keycloak 
     Admin console, then select `realm-management` in `Client Roles` dropdown. Select all roles mentioned in `Available Roles` 
     and `Add Selected`.
-  - For the `user` user, select `user` in `Available Roles` and `Add Selected`.
+  - For the `root` user, select `root`, `auditlog`, `ADMINISTRATOR` and `user` in `Realm Roles` and `Add Selected`.
+    Additionally `root` user shall also have possibility to perform Keycloak administration functions, therefore
+    select `realm-management` in `Client Roles` dropdown and select all roles mentioned in `Available Roles`
+    and `Add Selected`.
+  - For the `user` user, select `user` in `Realm Roles` and `Add Selected`.
 
 ### LDAP Configuration and Keycloak User Federation
 
@@ -189,7 +192,7 @@ the freedom with respect to your users, their passwords and role mappings indepe
 _**passwords**_. It also consists of various _**realm-management**_ roles assigned to one of the default users _**admin**_.
 - Start your Keycloak Standalone Server.
 - Login to Keycloak Administration Console and `Add Provider` as `ldap` in `User Federation`. Following fields shall 
-have values as shown below, rest shall be kept unchanged. By default the `Console Display Name` is shown as `ldap`, 
+have values as shown below, rest shall be kept unchanged. By default, the `Console Display Name` is shown as `ldap`, 
 which can be changed if required.
     ````
     Edit Mode                : WRITABLE
@@ -203,34 +206,44 @@ which can be changed if required.
     ````
   - Use `Test Connection` and `Test Authentication` to test if the connections to LDAP and its authentication are working 
     correctly. 
-- `Save` this user federation settings and then `Synchronize all users`.
-- Now if you go to `Users` from the left hand menu and verify, you see that 4 users `admin`, `user`, `keycloak-admin` and 
-  `wildfly-admin` which are present in your LDAP have been imported to Keycloak. 
-- Next to also see the `Roles` and the `Role Mappings` of the respective users, select the `ldap` provider you created 
-from the `User Federation`. Go to `Mappers` tab and select `Create`. Enter an appropriate `Name` eg. `role`. Select 
-`Mapper Type` as `role-ldap-mapper` and enter values for following fields as shown below, rest shall be kept unchanged.
+  - `Save` the settings and use `Sync LDAP Roles to Keycloak`.
+  - To enable assignment of roles, create a `role-ldap-mapper` using the `Mappers` tab
     ````
-    LDAP Roles DN : ou=users,dc=dcm4che,dc=org
+    Name                     : role
+    Mapper Type              : role-ldap-mapper
+    LDAP Roles DN            : ou=users,dc=dcm4che,dc=org
     ````
-  - If you configured different value `Users DN` during LDAP installation, change the above value accordingly
-  
-  and `Save`. Next `Sync LDAP Roles to Keycloak`.
-- Go to `Roles` in the left hand menu and verify that 4 new roles `admin`, `auditlog`, `ADMINISTRATOR` and `user` have been 
-imported. 
-- Go to `Users` in the left hand menu and verify `Assigned Roles` to the users in the `Role Mappings` tab of a particular 
-  user. Eg. `admin` user has all 4 roles mapped to it, whereas `user` user has only one role mapped to it i.e `user`.
-- If this `admin` user shall also be considered as a Keycloak Admin User which can perform various actions in the 
-Keycloak Admin console, Select the `ldap` provider you created from the `User Federation`. Go to `Mappers` tab and select 
-`Create`. Enter an appropriate `Name` eg. `realm-management`. Select `Mapper Type` as `role-ldap-mapper` and enter values 
-for following fields as shown below, rest shall be kept unchanged.
+    and `Save`. Use `Sync LDAP Roles to Keycloak`.
+    Note : If you configured different value `Users DN` during LDAP installation, change the above value accordingly.
+  - To enable assignment of `realm-management` roles, create a `role-ldap-mapper` using the `Mappers` tab
     ````
-    LDAP Roles DN           : ou=realm-management,dc=dcm4che,dc=org
-    Use Realm Roles Mapping : OFF
-    Client ID               : realm-management
+    Name                     : realm-management
+    Mapper Type              : role-ldap-mapper
+    Client ID                : realm-management
+    LDAP Roles DN            : ou=realm-management,dc=dcm4che,dc=org
+    Use Realm Roles Mapping  : OFF
     ````
-     and `Save`. Next `Sync LDAP Roles to Keycloak`. You may go to `Users` from the left hand menu and select `admin` user. 
-    In its `Role Mappings` tab, select `realm-management` in `Client Roles` dropdown, you will see that all the 19 
-    realm-management roles have been assigned to this user.
+    and `Save`. Use `Sync LDAP Roles to Keycloak`.
+- Verify import of users `admin`, `user`, and `root` in left-hand menu `Users` page.
+- Verify import of roles `admin`, `auditlog`, `ADMINISTRATOR`, `root` and `user` in left-hand menu `Roles` page.
+- To verify roles assigned to a particular user, for each of the users in `Users` page go to its `Role Mappings` tab and  
+  view the list of roles assigned in `Realm Roles` user. Additionally, select `realm-management` in `Client Roles` to view
+  if any keycloak administration realm management roles are assigned to a particular user. 
+
+### Manually fix _account_ client role mappings to users
+
+**Note : Due to a [known issue in Keycloak starting with version 14.0.0 onwards](https://github.com/keycloak/keycloak/issues/10021) 
+Keycloak does not automatically assign _manage-account_ and _view-profile_ roles which are part of the _account_ client. 
+You have to manually assign these to the created users. For super user _root_ you may choose to assign additional roles of this client**
+
+Note that _default-roles-dcm4che_ **Realm role** is not required!
+
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/account-client-roles-root-user.png)
+
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/account-client-roles-admin-user.png)
+
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/account-client-roles-user-user.png)
+
 
 For logins with an Identity Provider refer [[Forward Authorization Requests]]
 
@@ -343,32 +356,31 @@ bit and Mac OS X caused by missing native components for these platforms):
     Verify, that JBoss started successfully, e.g.:
 
         =========================================================================
-        
-          JBoss Bootstrap Environment
-        
-          JBOSS_HOME: /home/vrinda/work/Dcm4chee-Archive/unsecure/wildfly-24.0.1.Final
-        
-          JAVA: /usr/lib/jvm/java-13-oracle/bin/java
-        
-          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n  --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED 
-        
+
+        JBoss Bootstrap Environment
+
+        JBOSS_HOME: /home/vrinda/work/secure/latest/wildfly-26.1.1.Final
+
+        JAVA: /usr/lib/jvm/java-13-oracle/bin/java
+
+        JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true  --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED -Djava.security.manager=allow
+
         =========================================================================
-        
-        Listening for transport dt_socket at address: 8787
-        17:48:40,092 INFO  [org.jboss.modules] (main) JBoss Modules version 1.11.0.Final
-        17:48:40,693 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.12.Final
-        17:48:40,702 INFO  [org.jboss.threads] (main) JBoss Threads version 2.4.0.Final
-        17:48:40,803 INFO  [org.jboss.as] (MSC service thread 1-2) WFLYSRV0049: WildFly Full 24.0.1.Final (WildFly Core 16.0.1.Final) starting
-        17:48:41,665 INFO  [org.wildfly.security] (ServerService Thread Pool -- 20) ELY00001: WildFly Elytron version 1.16.1.Final
+
+        11:06:04,437 INFO  [org.jboss.modules] (main) JBoss Modules version 2.0.2.Final
+        11:06:04,815 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.13.Final
+        11:06:04,820 INFO  [org.jboss.threads] (main) JBoss Threads version 2.4.0.Final
+        11:06:04,905 INFO  [org.jboss.as] (MSC service thread 1-2) WFLYSRV0049: WildFly Full 26.1.1.Final (WildFly Core 18.1.1.Final) starting
+        11:06:05,475 INFO  [org.wildfly.security] (ServerService Thread Pool -- 21) ELY00001: WildFly Elytron version 1.19.0.Final
         :
-        17:48:47,423 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 24.0.1.Final (WildFly Core 16.0.1.Final) started in 7746ms - Started 452 of 652 services (350 services are lazy, passive or on-demand)
+        11:06:07,269 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 26.1.1.Final (WildFly Core 18.1.1.Final) started in 3094ms - Started 382 of 622 services (348 services are lazy, passive or on-demand) - Server configuration file in use: dcm4chee-arc.xml
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
 - Install the Keycloak Wildfly Adapter
     ````
-    > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=adapter-install.cli [UNIX]
-    > %WILDFLY_HOME%\bin\jboss-cli.bat -c --file=adapter-install.cli [Windows]
+    > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=adapter-elytron-install.cli [UNIX]
+    > %WILDFLY_HOME%\bin\jboss-cli.bat -c --file=adapter-elytron-install.cli [Windows]
     ````
 
 - Add JDBC Driver into the server configuration using JBoss CLI in a new console window:
@@ -489,26 +501,17 @@ bit and Mac OS X caused by missing native components for these platforms):
     [standalone@localhost:9990 /] /system-property=realm-name:add(value=dcm4che)
     [standalone@localhost:9990 /] /system-property=auth-server-url:add(value=https://<keycloak-host>:8843/auth)
     ````
-- To enable archive UI login with `https` as well, configure the following : 
-    ````
-    [standalone@localhost:9990 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=PKCS12,path=/home/vrinda/work/Dcm4chee-Archive/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/key.p12)
-    [standalone@localhost:9990 /] /subsystem=elytron/key-manager=httpsKM:add(algorithm=SunX509,key-store=httpsKS,credential-reference={clear-text=secret})
-    [standalone@localhost:9990 /] /subsystem=elytron/server-ssl-context=httpsSSC:add(protocols=[TLSv1.2],key-manager=httpsKM)
-    [standalone@localhost:9990 /] /core-service=management/management-interface=http-interface:write-attribute(name=ssl-context,value=httpsSSC)
-    [standalone@localhost:9990 /] /core-service=management/management-interface=http-interface:write-attribute(name=secure-socket-binding,value=management-https)
-    [standalone@localhost:9990 /] /core-service=management/security-realm=ApplicationRealm/server-identity=ssl:remove()
-    [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/https-listener=https:remove()
-    [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/https-listener=https:add(socket-binding=https,ssl-context=httpsSSC,enable-http2=true)
-    
-    [standalone@localhost:9990 /] /subsystem=elytron/constant-realm-mapper=keycloak-oidc-realm-mapper:add(realm-name=KeycloakOIDCRealm)
-    [standalone@localhost:9990 /] /subsystem=elytron/custom-realm=KeycloakOIDCRealm:add(module=org.keycloak.keycloak-wildfly-elytron-oidc-adapter,class-name=org.keycloak.adapters.elytron.KeycloakSecurityRealm)
-    [standalone@localhost:9990 /] /subsystem=elytron/security-domain=KeycloakDomain:add(default-realm=KeycloakOIDCRealm,permission-mapper=default-permission-mapper,security-event-listener=local-audit,realms=[{realm=KeycloakOIDCRealm}])
-    [standalone@localhost:9990 /] /subsystem=elytron/service-loader-http-server-mechanism-factory=keycloak-oidc-http-server-mechanism-factory:add(module=org.keycloak.keycloak-wildfly-elytron-oidc-adapter)
-    [standalone@localhost:9990 /] /subsystem=elytron/aggregate-http-server-mechanism-factory=keycloak-http-server-mechanism-factory:add(http-server-mechanism-factories=[global,keycloak-oidc-http-server-mechanism-factory])
-    [standalone@localhost:9990 /] /subsystem=elytron/http-authentication-factory=keycloak-http-authentication:add(security-domain=KeycloakDomain,http-server-mechanism-factory=keycloak-http-server-mechanism-factory,mechanism-configurations=[{mechanism-name=KEYCLOAK,mechanism-realm-configurations=[{realm-name=KeycloakOIDCRealm,realm-mapper=keycloak-oidc-realm-mapper}]}])
-    [standalone@localhost:9990 /] /subsystem=undertow/application-security-domain=other:add(http-authentication-factory=keycloak-http-authentication)
-    ````
-  - Note : Replace `path` pointing to your keystore location.
+  - To enable archive UI login with `https` as well, configure the following : 
+      ````
+      [standalone@localhost:9990 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=PKCS12,path=/home/vrinda/work/secure/latest/wildfly-26.1.1.Final/standalone/configuration/keystores/key.p12)
+      [standalone@localhost:9990 /] /subsystem=elytron/key-manager=httpsKM:add(algorithm=SunX509,key-store=httpsKS,credential-reference={clear-text=secret})
+      [standalone@localhost:9990 /] /subsystem=elytron/server-ssl-context=httpsSSC:add(protocols=[TLSv1.2],key-manager=httpsKM)
+      [standalone@localhost:9990 /] /core-service=management/management-interface=http-interface:write-attribute(name=ssl-context,value=httpsSSC)
+      [standalone@localhost:9990 /] /core-service=management/management-interface=http-interface:write-attribute(name=secure-socket-binding,value=management-https)
+      [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/https-listener=https:remove()
+      [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/https-listener=https:add(socket-binding=https,ssl-context=httpsSSC,enable-http2=true)
+      ````
+    - Note : Replace `path` pointing to your keystore location.
 - At default, the Wildfly supports maximum size of POST requests only as 10MB, one may change this to a higher value 
 as shown below
 
@@ -531,7 +534,7 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
 
 - Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/Dcm4chee-Archive/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/latest/wildfly-26.1.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
     ````
   - Replace `truststore` path pointing to your truststore location in archive's wildfly.
 - Restart your archive and deploy 
@@ -553,8 +556,8 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
 
 - Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/Dcm4chee-Archive/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/Dcm4chee-Archive/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/latest/wildfly-26.1.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/latest/wildfly-26.1.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
     ````
   - Replace `truststore` path pointing to your truststore location in archive's wildfly.
 - Also note in the above step, for `dcm4chee-arc-rs` we have `bearer-only` as `true`. This means that if any application, 
@@ -580,8 +583,8 @@ The Archive UI (as a Client) handles this case already.
 
 - Add `wildfly-console` and `wildfly-management` to Keycloak Standalone Server subsystem in your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=wildfly-console/:add(realm=dcm4che,resource=wildfly-console,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/Dcm4chee-Archive/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
-    /subsystem=keycloak/secure-deployment=wildfly-management/:add(realm=dcm4che,resource=wildfly-management,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/Dcm4chee-Archive/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
+    /subsystem=keycloak/secure-deployment=wildfly-console/:add(realm=dcm4che,resource=wildfly-console,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/latest/wildfly-26.1.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=wildfly-management/:add(realm=dcm4che,resource=wildfly-management,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/latest/wildfly-26.1.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
     ````
   - Replace `truststore` path pointing to your truststore location in archive's wildfly.
 Sign out, before verifying that accessing the WildFly Administration Console at `http://<archive-host>:9990` or
