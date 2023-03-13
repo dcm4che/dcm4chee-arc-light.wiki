@@ -196,6 +196,8 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[S3 Storage]]
   - [[Amazon S3 Storage]]
 
+- [[Storage Properties]]
+
 ### UI Configuration (child of `Device Extension`)
 - [[UI Permission Configuration]]
 - [[User Role Access to Viewer]]

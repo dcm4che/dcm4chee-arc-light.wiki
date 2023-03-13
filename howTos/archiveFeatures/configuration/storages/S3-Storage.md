@@ -24,7 +24,7 @@ For EMC-ECS-S3 an alternative client is available. For more information refer [l
     dcmProperty: credential=<secret-key>
     dcmProperty: container=<bucket-name>
     dcmProperty: containerExists=<true|false> (optional, default: false)
-    dcmProperty: emc-ecs-s3.streaming=<true|false> (optional, default: false)
+    dcmProperty: streamingUpload=<true|false> (optional, default: false)
     dcmProperty: emc-ecs-s3.URLConnectionClientHandler=<true|false> (optional, default: false)
 
 For debugging HTTP requests to the S3 provider, configure additional Logger `com.emc.object` with level `DEBUG`.
