@@ -19,8 +19,10 @@ Content
   - [Archive Common Configurations](#archive-common-configurations)
   - [Archive Device (extension to `Device Extension`)](#archive-device-extension-to-device-extension)
     - [Exporter](#exporter)
+      - [Exporter Properties](#exporter-properties)
     - [Study Retention Policies](#study-retention-policies)
     - [Storages](#storages)
+      - [Storage Properties](#storage-properties)
   - [UI Configuration (child of `Device Extension`)](#archive-device-extension-to-device-extension) 
 - [Secured Archive](#secured-archive) 
 - [Tests](#tests)
@@ -185,6 +187,8 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[STOW-RS Exporter]]
 - [[XDS Exporter]]
 
+  ##### [[Exporter Properties]]
+
 #### Study Retention Policies
 
 - [[HL7 Study Retention Policy]]
@@ -196,7 +200,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[S3 Storage]]
   - [[Amazon S3 Storage]]
 
-- [[Storage Properties]]
+  ##### [[Storage Properties]]
 
 ### UI Configuration (child of `Device Extension`)
 - [[UI Permission Configuration]]
