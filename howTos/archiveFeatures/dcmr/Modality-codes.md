@@ -2,7 +2,7 @@
 | --- | --- |
 | [AR](https://dicom.nema.org/medical/dicom/current/output/html/part16.html#DCM_AR) | `("AR", "DCM", null, "Autorefraction")` |
 | [BMD](https://dicom.nema.org/medical/dicom/current/output/html/part16.html#DCM_BMD) | `("BMD", "DCM", null, "Bone Mineral Densitometry")` |
-| [BDUS]((https://dicom.nema.org/medical/dicom/current/output/html/part16.html#DCM_BMD)) | `("BDUS", "DCM", null, "Ultrasound Bone Densitometry")` |
+| [BDUS](https://dicom.nema.org/medical/dicom/current/output/html/part16.html#DCM_BDUS) | `("BDUS", "DCM", null, "Ultrasound Bone Densitometry")` |
 | [EPS](https://dicom.nema.org/medical/dicom/current/output/html/part16.html#DCM_BMD) | `("EPS", "DCM", null, "Cardiac Electrophysiology")` |
 | [CR](https://dicom.nema.org/medical/dicom/current/output/html/part16.html#DCM_CR) | `("CR", "DCM", null, "Computed Radiography")` |
 | [CT](https://dicom.nema.org/medical/dicom/current/output/html/part16.html#DCM_CT) | `("CT", "DCM", null, "Computed Tomography")` |
