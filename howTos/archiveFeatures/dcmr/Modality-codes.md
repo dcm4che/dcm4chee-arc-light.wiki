@@ -1,3 +1,5 @@
+Following modality codes are used in [XDS Exporter Properties](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Exporter-Properties) configurations.
+
 | Modality (0008,0060) | Codes |
 | --- | --- |
 | [AR](https://dicom.nema.org/medical/dicom/current/output/html/part16.html#DCM_AR) | `("AR", "DCM", null, "Autorefraction")` |
