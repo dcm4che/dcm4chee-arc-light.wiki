@@ -1,4 +1,4 @@
-Following modality codes are used in [XDS Exporter Properties](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Exporter-Properties) configurations.
+Following modality codes are used in [XDS Exporter Properties](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Exporter-Properties#xds-exporter) configurations.
 
 | Modality (0008,0060) | Codes |
 | --- | --- |
