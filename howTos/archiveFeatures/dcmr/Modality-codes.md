@@ -1,5 +1,5 @@
-Following modality codes are used in [XDS Exporter Properties](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Exporter-Properties#xds-exporter) 
-configurations - `DocumentEntry.includeModalityCodes`.
+Following modality codes can get used (based on the value of `Modality (0008,0060)` in series) as a Code in the _eventCodeList_ of _DocumentEntry_ of Manifest KOS Document exported to XDS Repository if [XDS Exporter Properties](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Exporter-Properties#xds-exporter) 
+configurations' - `DocumentEntry.includeModalityCodes` is set to `true`.
 
 | Modality (0008,0060) | Codes |
 | --- | --- |
