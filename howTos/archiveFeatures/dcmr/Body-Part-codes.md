@@ -1,4 +1,4 @@
-Following body part codes can get used (based on the value of `Body Part Examined (0018,0015)` in series, if `Anatomic Region Sequence ()` is absent) as a Code in the _eventCodeList_ of _DocumentEntry_ of Manifest KOS Document exported to XDS Repository if [XDS Exporter Properties](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Exporter-Properties#xds-exporter) 
+Following body part codes can get used (based on the value of `Body Part Examined (0018,0015)` in series, if `Anatomic Region Sequence (0008,2218)` is absent) as a Code in the _eventCodeList_ of _DocumentEntry_ of Manifest KOS Document exported to XDS Repository if [XDS Exporter Properties](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Exporter-Properties#xds-exporter) 
 configurations' - `DocumentEntry.includeAnatomicRegionCodes` is set to `true`.
 
 | Body Part Examined (0018,0015) | Codes |
