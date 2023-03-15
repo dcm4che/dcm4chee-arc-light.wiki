@@ -1,4 +1,4 @@
-Following body part codes are used in [XDS Exporter Properties](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Exporter-Properties#xds-exporter) 
+Following body part codes can be used in [XDS Exporter Properties](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Exporter-Properties#xds-exporter) 
 configurations - `DocumentEntry.includeAnatomicRegionCodes`.
 
 | Body Part Examined (0018,0015) | Codes |
