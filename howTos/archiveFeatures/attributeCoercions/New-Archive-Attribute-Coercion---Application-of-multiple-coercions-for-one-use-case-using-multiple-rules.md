@@ -140,14 +140,7 @@ if DICOM attributes are present on device and missing in above incoming / outgoi
     - `PatientID={PatientID,slice,3}`
     - `IssuerOfPatientID={00100010,hash}-{00100030}`
 - _{attributeID}_ inside _{value}_ will be replaced by the value of that attribute in the original dataset.
-- Available attributes formatting options on coercion :
-
-  | Attributes format | Meaning | Example |
-  | --- | --- | --- |
-  | `slice` | Slice attribute value from a certain index / position <br>(optionally upto an end index / position) | `PatientID={PatientID,slice,3}` <br>`PatientID={PatientID,slice,3[,7]}` |
-  | `hash` | Hash the value of specified attribute | `IssuerOfPatientID={00100010,hash}-{00100030}` |
-  | `upper` | Convert specified attribute's value to upper case | `AccessionNumber={AccessionNumber,upper}` |
-
+- Refer [[Attributes Formatting Options on Coercion]]
 - To nullify an attribute, just specify attribute without any value _{attributeID}=_, for example :
     - `AccessionNumber=`
     - similar to [Legacy archive attribute coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html)'s - [Nullify Attribute Tag(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifytag)
