@@ -140,7 +140,7 @@ if DICOM attributes are present on device and missing in above incoming / outgoi
     - `PatientID={PatientID,slice,3}`
     - `IssuerOfPatientID={00100010,hash}-{00100030}`
 - _{attributeID}_ inside _{value}_ will be replaced by the value of that attribute in the original dataset.
-- Refer [[Attributes Formatting Options on Coercion]]
+  Refer various [[Attributes Formatting Options on Coercions]] that can be used.
 - To nullify an attribute, just specify attribute without any value _{attributeID}=_, for example :
     - `AccessionNumber=`
     - similar to [Legacy archive attribute coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html)'s - [Nullify Attribute Tag(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifytag)
@@ -223,6 +223,8 @@ There are considerable differences in the way legacy and new archive attribute c
 ## Configuration Comparison based on Coercion Types
 
 ### Supplement from device
+
+Refer [[Supplement Dataset Attributes from Device]] for general understanding on this coercion type.
 
 | [Legacy archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html) | [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html) |
 | --- | --- |
@@ -318,7 +320,7 @@ The AE Title of Calling system / client is primarily used to coerce incoming (MW
 
 ### Trim ISO 2022 Character Set
 
-Refer [[Trim ISO 2022 Character Sets using Coercions]]
+Refer [[Trim ISO 2022 Character Sets using Coercions]] for general understanding on this coercion type.
 
 | [Legacy archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html) | [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html) |
 | --- | --- |

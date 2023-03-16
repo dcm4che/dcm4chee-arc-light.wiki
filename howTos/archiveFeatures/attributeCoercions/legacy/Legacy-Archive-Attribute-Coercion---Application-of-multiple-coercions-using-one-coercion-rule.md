@@ -105,7 +105,8 @@ Can be applicable in all [Use Cases](#use-cases)
   - `IssuerOfPatientID={00100010,hash}-{00100030}`
   
 _{attributeID}_ inside _{value}_ will be replaced by the value of that attribute in the original dataset.
-- Refer [[Attributes Formatting Options on Coercion]]
+
+Refer various [[Attributes Formatting Options on Coercion]] that can be used.
 
 ## Configurations specific to _Nullify attributes_ coercion type
 
@@ -167,27 +168,7 @@ Can be applicable in following [Use Cases](#use-cases) :
 
 [Supplement from Device](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmsupplementfromdevicereference)
 
-- [Device level attributes](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html) applied on each entity level are as follows :
-
-| Supplement entity -> <br>-----------------<br>Applicable Device level fields <br>(below) | Instance | MWL | MPPS | Query |
-| --- | --- | --- | --- | --- |
-| [Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofpatientid) | Y | Y | Y | Y |
-| [Issuer of Accession Number](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofaccessionnumber) | Y <br>also inside RequestAttributesSequence | Y | Y <br>inside ScheduledStepAttributesSequence | Y <br>also inside RequestAttributesSequence |
-| [Issuer of Admission ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofadmissionid) | Y | Y | Y | Y |
-| [Issuer of Service Episode ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofserviceepisodeid) | Y | Y | Y | Y |
-| [Issuer of Container Identifier](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofcontaineridentifier) | N | N | N | Y |
-| [Issuer of Specimen Identifier](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomissuerofspecimenidentifier) | N | N | N | Y |
-| [Order Placer Identifier](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomorderplaceridentifier) | Y <br>inside RequestAttributesSequence | Y | Y <br>inside ScheduledStepAttributesSequence | Y <br>inside RequestAttributesSequence |
-| [Order Filler Identifier](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomorderfilleridentifier) | Y <br>inside RequestAttributesSequence | Y | Y <br>inside ScheduledStepAttributesSequence | Y <br>inside RequestAttributesSequence |
-| [Manufacturer](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicommanufacturer) | Y | N | N | N |
-| [Manufacturer Model Name](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicommanufacturermodelname) | Y | N | N | N |
-| [Software Version(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomsoftwareversion) | Y | N | N | N |
-| [Station Name](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomstationname) | Y | N | N | N |
-| [Device Serial Number](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicomdeviceserialnumber) | Y | N | N | N |
-| [Institution Name(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutionname) | Y | N | N | N |
-| [Institution Code(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutioncode) | Y | N | N | N |
-| [Institution Department Name(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutiondepartmentname) | Y | N | N | N |
-| [Institution Address(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#dicominstitutionaddress) | Y | N | N | N |
+Refer [[Supplement Dataset Attributes from Device]] for general understanding on this coercion type.
 
 ## Configurations specific to _De-identify or anonymize attributes_ coercion type
 
@@ -235,7 +216,7 @@ Can be applicable in following [Use Cases](#use-cases) :
 
 [Trim ISO 2022 Character Set](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmtrimiso2022characterset)
 
-Refer [[Trim ISO 2022 Character Sets using Coercions]]
+Refer [[Trim ISO 2022 Character Sets using Coercions]] for general understanding on this coercion type.
 
 # Use Cases
 
