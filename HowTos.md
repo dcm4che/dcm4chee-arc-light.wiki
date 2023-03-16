@@ -44,6 +44,7 @@ Content
 - [[Archive Coercions Basic Overview]]
   - [[Legacy Archive Attribute Coercion - Application of multiple coercions using one coercion rule]]
   - [[New Archive Attribute Coercion - Application of multiple coercions for one use case using multiple rules]]
+- [[Attributes Formatting Options on Coercions]]
 - Use Cases
   - [[Anonymize objects on Retrieve]]
   - [[Coerce attributes as per Leading Archive]]

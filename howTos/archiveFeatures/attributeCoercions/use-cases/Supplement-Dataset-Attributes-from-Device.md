@@ -7,10 +7,14 @@ Supplements attributes to
 - outgoing (MWL) C-FIND requests from archive
 - incoming MPPS N-CREATE requests to archive
 
-if DICOM attributes are present on device and missing in above incoming / outgoing requests / responses to / from the archive
+if DICOM attributes are present on device and missing in above incoming / outgoing requests / responses datasets to / from the archive.
 
-- Applicable only for _Supplement attributes from Device_ Coercion Type explained in [Attribute Coercion URI](#attribute-coercion-uri)
-- [Device level attributes](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html) applied on each entity level are as follows :
+Supplementing attributes from device can be applied using :
+
+- [Legacy Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html) - [Supplement from Device](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmsupplementfromdevicereference) field
+- [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html) - [Device Name Coercion Parameter](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmsupplementfromdevicereference) field with [Attribute Coercion URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmuri) as `sup-from-dev:`
+
+[Device level attributes](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html) applied on each entity level are as follows :
 
 | Supplement entity -> <br>-----------------<br>Applicable Device level fields <br>(below) | Instance | MWL | MPPS | Query |
 | --- | --- | --- | --- | --- |
@@ -131,3 +135,7 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
    - Using archive UI, verify in the Patient's attributes.
    - Alternatively, one may start the [mppsscp tool](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-mppsscp/README.md), configure a forward destination in archive device `dcmFwdMppsDestination`
    and verify in the attributes of the [forwarded MPPS](Forwarding-of-MPPS-N‒CREATE-and-N‒SET-messages).
+
+References :
+- [[Legacy Archive Attribute Coercion - Application of multiple coercions using one coercion rule]]
+- [[New Archive Attribute Coercion - Application of multiple coercions for one use case using multiple rules]]
