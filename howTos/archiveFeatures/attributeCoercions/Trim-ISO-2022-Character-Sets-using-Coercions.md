@@ -18,7 +18,7 @@ Replaces _single code for Single-Byte Character Sets with Code Extensions_ by _c
 applicable for :
 
 - [Legacy Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html) - [Trim ISO 2022 Character Set](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmtrimiso2022characterset) field
-- [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html) - [Attribute Coercion URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmuri) as f.e. `trim-ISO2022:`
+- [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html) - [Attribute Coercion URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmuri) as `trim-ISO2022:`
 
 References :
 - [[Legacy Archive Attribute Coercion - Application of multiple coercions using one coercion rule]]
