@@ -49,7 +49,7 @@ Content
   - [[Coerce attributes as per Leading Archive]]
   - [[Coerce Issuer of Patient ID]]
   - [[Coerce received DICOM objects attributes by XSLT]]
-  - [[Supplement received MPPS and DICOM Objects with Attributes]]
+  - [[Supplement Dataset Attributes from Device]]
 
 ### General Features
 - [[Access control based on Archive AEs]]
