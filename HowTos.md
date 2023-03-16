@@ -46,6 +46,7 @@ Content
   - [[New Archive Attribute Coercion - Application of multiple coercions for one use case using multiple rules]]
 - [[Attributes Formatting Options on Coercions]]
 - [[De-identification Profiles supported for Coercions]]
+- [[Trim ISO 2022 Character Sets using Coercions]]
 - Use Cases
   - [[Anonymize objects on Retrieve]]
   - [[Coerce attributes as per Leading Archive]]
