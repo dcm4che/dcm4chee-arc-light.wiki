@@ -1,3 +1,7 @@
+For older releases go [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-older-releases)
+
+**Latest released archive version is 5.29.2**
+
 Install DCM4CHEE Archive 5.x
 ============================
 Content
@@ -450,8 +454,6 @@ Import default configuration into LDAP Server
 
 Setup WildFly
 -------------
-
-Latest released archive version is 5.29.2
 
 NOTE : _**Below configurations for Wildfly can be done only with archive versions 5.16.1 onwards. Older archive versions
 rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly versions 13.0.0 onwards.**_
