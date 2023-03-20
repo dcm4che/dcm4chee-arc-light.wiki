@@ -171,6 +171,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Default Scheduled Station for HL7 Order Messages]]
 - [[HL7 Receiver]]
 - [[Web Application]]
+  - [[Web Application Properties]]
 
 ### Archive Common Configurations 
 - [[Attribute Update Policy]]
