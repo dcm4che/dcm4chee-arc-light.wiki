@@ -63,5 +63,5 @@ Notes :
 
 | Properties | Configurable values | Notes |
 | --- | --- | --- |
-| `MWLAccessionNumberGenerator` | <name-of-cd-import-acc-no-id-generator> | Requires an Accession Number specific [ID Generator](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/idGenerator.html) to be configured first. |
-| `STOWWebApp` | <name-of-cd-import-stow-web-app> | Requires a [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html) with _STOW_RS_ [Web Service Class](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dcmwebserviceclass) configuration first. |
+| `MWLAccessionNumberGenerator` | `<name-of-cd-import-acc-no-id-generator>` | Requires an Accession Number specific [ID Generator](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/idGenerator.html) to be configured first. |
+| `STOWWebApp` | `<name-of-cd-import-stow-web-app>` | Requires a [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html) with _STOW_RS_ [Web Service Class](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dcmwebserviceclass) configuration first. |
