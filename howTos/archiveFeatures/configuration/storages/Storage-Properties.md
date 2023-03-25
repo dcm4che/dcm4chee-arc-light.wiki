@@ -1,3 +1,11 @@
+- [Overview](#overview)
+- [Storage Properties Configurations based on Storage Type](#storage-properties-configurations-based-on-storage-type)
+  * [Filesystem Storage](#filesystem-storage)
+  * [Cloud Storage](#cloud-storage)
+  * [S3 Storage](#s3-storage)
+  * [EMC-ECS S3 Storage](#emc-ecs-s3-storage)
+  * [Amazon S3 Storage](#amazon-s3-storage)
+
 ## Overview
 
 Any storage configured in archive requires certain basic storage specific properties to be configured for it. As storages 
