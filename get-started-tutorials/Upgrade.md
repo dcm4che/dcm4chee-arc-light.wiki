@@ -309,7 +309,7 @@ and unzip it inside `WILDFLY_HOME`.
   *Note*: The private key `keystores/key.p12` and the trusted CA certificate `keystores/cacerts.p12` used in TLS 
   connections are not stored in LDAP.
 
-If upgrading from a version older than 5.16.1, it requires [complete new setup of Wildfly (version 14 onwards)](Installation#setup-wildfly).
+If upgrading from a version older than 5.16.1, it requires [complete new setup of Wildfly (version 14 onwards)](Installation.md#setup-wildfly).
 **QueryDSL is no longer supported with DCM4CHEE Archive version 5.16.1 onwards.**
 
 1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules. This also contains the Keycloak Admin Client (Version 5.22.4 onwards, this module is required)

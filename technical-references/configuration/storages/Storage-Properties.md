@@ -26,7 +26,6 @@ This is the most commonly used type of storage system used in archive's default 
 | `altCreateDirectories` | | `true` | By default, creates a directory by creating all nonexistent parent directories first. <br><br>If set to `true`, creates a new directory by checking for the existence of the file. Optionally, uses list of file attributes to set atomically when creating the new directory. |
 | `retryCreateDirectories` | `0` |  | No. of times the creation of directories is retried. |
 | `onFileExists` | | `NOOP` <br><br>`FAILURE` | `NOOP` : does not store the object to the Storage, but adds a reference to the existing file for the instance in the database. <br><br>`FAILURE` : storage fails with `FileAlreadyExistsException` <br><br>On no configuration of `onFileExists` property, creates random 8 hex-digits file name, preserving the previous behavior. <br>Available since 5.29.3 |
-| `archiver` | | `tar` | Creates TAR objects of the (Study, Series) entity for writing to a different Storage system and insert corresponding Location records in the DB referring the individual objects in the TAR on that Storage system - used in Storage Exporter. <br>Available since 5.29.3 |
 
 **Notes for _pathFormat_ Alternatives**
 
