@@ -1,4 +1,4 @@
-###### Secured Archive services using [Keycloak](http://www.keycloak.org/) as Authentication Server
+###### Secured Archive services using [Keycloak](http://www.keycloak.org/) as Authentication Server.
 
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/secured-archive-services.svg)
 
