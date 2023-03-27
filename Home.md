@@ -14,7 +14,7 @@ DCM4CHEE Archive 5.x Documentation
   - DCM4CHEE Archive 5.x Conformance with
     - [IHE Frameworks](https://www.ihe.net/) - [[IHE Integration Statement]]
     - [DICOM Standard](https://www.dicomstandard.org/current) - [DICOM Conformance Statement](http://dcm4chee-arc-cs.readthedocs.org)
-    - [HL7 Standard](https://www.hl7.org) [HL7 Conformance Statement](http://dcm4chee-arc-hl7cs.readthedocs.org)
+    - [HL7 Standard](https://www.hl7.org) - [HL7 Conformance Statement](http://dcm4chee-arc-hl7cs.readthedocs.org)
   - [[Database Schema]]
   - [[RESTful Services]]
     - [REST APIs](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#)
