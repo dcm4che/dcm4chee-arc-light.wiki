@@ -10,7 +10,7 @@ DCM4CHEE Archive 5.x Documentation
     - [[Upgrade on Docker]] - Upgrade using Docker
       - [[Upgrade Keycloak on Docker]] 
 - [[HowTo Guides]]
-- [[Technical References]]
+- Technical References
   - DCM4CHEE Archive 5.x Conformance with
     - [IHE Frameworks](https://www.ihe.net/) - [[IHE Integration Statement]]
     - [DICOM Standard](https://www.dicomstandard.org/current) - [DICOM Conformance Statement](http://dcm4chee-arc-cs.readthedocs.org)
