@@ -41,12 +41,12 @@ A _condition_ can be specified in one of the following formats such as :
 
   | Example | Meaning |
   | --- | --- |
-  | `SendingApplicationEntityTitle=FORWARD` | apply coercion only when remote system's AE equals `FORWARD` |
-  | `Modality!=MR\|CT` | apply coercion for all [`Modality (0008,0060)`](https://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_C.7.3.1.1.1) values other than `MR` or `CT` |
-  | `PatientID=00.*` | apply coercion only if `Patient ID (0010,0020)` begins with `00` prefix |
-  | `AccessionNumber!=.+` | apply coercion only if `Accession Number (0008,0050)` in object dataset has no value |
-  | `StudyDescription!=Test` | apply coercion for studies with `Study Description (0008,1030)` not valued as `TEST` |
-  | `ProcedureCodeSequence.CodeValue=MRProcedure` | apply coercion only if code (i.e. `Code Value (0008,0100)`) in   `Procedure Code Sequence (0008,1032)` matches the specified value. |
-  | `00180015=JAW\|THROAT` | apply coercion only if [`Body Part Examined (0018,0015)`](https://dicom.nema.org/medical/dicom/current/output/html/part16.html#chapter_L) equals `JAW` or `THROAT`. |
-  | `00321034.00080100=RequestingServiceCode` | apply coercion if code (i.e. `Code Value (0008,0100)`) in `Requesting  Service Code Sequence (0032,1034)` matches the specified value. |
-  | `ImageType[3]=LOCALIZER` | apply coercion if _third_ value in the multi-valued [`Image Type (0008,0008)`](https://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_C.7.6.1.1.2) attribute equals `Localizer`. |
+  | `SendingApplicationEntityTitle=FORWARD` | apply configuration only when remote system's AE equals `FORWARD` |
+  | `Modality!=MR\|CT` | apply configuration for all [`Modality (0008,0060)`](https://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_C.7.3.1.1.1) values other than `MR` or `CT` |
+  | `PatientID=00.*` | apply configuration only if `Patient ID (0010,0020)` begins with `00` prefix |
+  | `AccessionNumber!=.+` | apply configuration only if `Accession Number (0008,0050)` in object dataset has no value |
+  | `StudyDescription!=Test` | apply configuration for studies with `Study Description (0008,1030)` not valued as `TEST` |
+  | `ProcedureCodeSequence.CodeValue=MRProcedure` | apply configuration only if code (i.e. `Code Value (0008,0100)`) in   `Procedure Code Sequence (0008,1032)` matches the specified value. |
+  | `00180015=JAW\|THROAT` | apply configuration only if [`Body Part Examined (0018,0015)`](https://dicom.nema.org/medical/dicom/current/output/html/part16.html#chapter_L) equals `JAW` or `THROAT`. |
+  | `00321034.00080100=RequestingServiceCode` | apply configuration if code (i.e. `Code Value (0008,0100)`) in `Requesting  Service Code Sequence (0032,1034)` matches the specified value. |
+  | `ImageType[3]=LOCALIZER` | apply configuration if _third_ value in the multi-valued [`Image Type (0008,0008)`](https://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_C.7.6.1.1.2) attribute equals `Localizer`. |
