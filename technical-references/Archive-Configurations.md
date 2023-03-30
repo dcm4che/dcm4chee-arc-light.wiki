@@ -1,5 +1,3 @@
-# Archive Configurations
-  
 - [Device](#device)
 - [Device Extension](#device-extension)
 - [Archive Common Configurations](#archive-common-configurations)
