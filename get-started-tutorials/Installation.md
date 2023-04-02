@@ -79,16 +79,20 @@ before deploying the archive.
         > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/create-case-insensitive-index.sql
 
 ### MySQL and MariaDB
-1. Create database and grant access to user::
+1. create database user
+
+        mysql> CREATE USER 'USERNAME'@localhost IDENTIFIED BY 'PASSWORD';
+
+2. Create database and grant access to user::
 
         > mysql -u root -p<root-password>
         mysql> create database <database-name>;
         mysql> grant all on <database-name>.* to '<user-name>' identified by '<user-password>';
         mysql> quit
 
-2. Create tables and indexes::
+3. Create tables and indexes::
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/create-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/mysql/create-mysql.sql
 
 ### Firebird
 1. Create user
