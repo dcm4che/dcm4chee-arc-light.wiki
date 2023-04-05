@@ -43,15 +43,15 @@ One has to start Wildfly before updating the tables using the H2 console. Access
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
 scheme by:
 
-        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.29-h2.sql'
+        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/h2/update-5.29-h2.sql'
 
 ### PostgreSQL
 
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.29-psql.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/psql/update-5.29-psql.sql
 
 ### MySQL and MariaDB
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.29-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/mysql/update-5.29-mysql.sql
 
 ### Firebird
 
@@ -59,7 +59,7 @@ scheme by:
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> connect 'localhost:<database-name>'
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/update-5.29-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/firebird/update-5.29-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -67,13 +67,13 @@ scheme by:
         > su <user-name>
         Password: <user-password>
         > db2 connect to <database-name>
-        > db2 -t < $DCM4CHEE_ARC/sql/update-5.29-db2.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/db2/update-5.29-db2.sql
         > db2 terminate
 
 ### Oracle
 
         $ sqlplus <user-name>/<user-password>
-        SQL> @$DCM4CHEE_ARC/sql/update-5.29-oracle.sql
+        SQL> @$DCM4CHEE_ARC/sql/oracle/update-5.29-oracle.sql
 
 ### MS SQL Server
 

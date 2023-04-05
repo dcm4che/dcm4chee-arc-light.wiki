@@ -74,9 +74,9 @@ before deploying the archive.
 
 3. Create tables and indexes:
        
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/create-psql.sql
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/create-fk-index.sql
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/create-case-insensitive-index.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/psql/create-psql.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/psql/create-fk-index.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/psql/create-case-insensitive-index.sql
 
 ### MySQL and MariaDB
 1. create database user
@@ -92,7 +92,7 @@ before deploying the archive.
 
 3. Create tables and indexes::
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/mysql/create-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/mysql/create-mysql.sql
 
 ### Firebird
 1. Create user
@@ -111,7 +111,7 @@ before deploying the archive.
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> create database 'localhost:<database-name>' pagesize 16384
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/create-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/firebird/create-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -129,8 +129,8 @@ before deploying the archive.
         > su <user-name>
         Password: <user-password>
         > db2 connect to <database-name>
-        > db2 -t < $DCM4CHEE_ARC/sql/create-db2.sql
-        > db2 -t < $DCM4CHEE_ARC/sql/create-fk-index.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/db2/create-db2.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/db2/create-fk-index.sql
         > db2 terminate
 
 ### Oracle
@@ -161,9 +161,9 @@ before deploying the archive.
 3. Create tables and indexes
 
         $ sqlplus <user-name>/<user-password>
-        SQL> @$DCM4CHEE_ARC/sql/create-oracle.sql
-        SQL> @$DCM4CHEE_ARC/sql/create-fk-index.sql
-        SQL> @$DCM4CHEE_ARC/sql/create-case-insensitive-index.sql
+        SQL> @$DCM4CHEE_ARC/sql/oracle/create-oracle.sql
+        SQL> @$DCM4CHEE_ARC/sql/oracle/create-fk-index.sql
+        SQL> @$DCM4CHEE_ARC/sql/oracle/create-case-insensitive-index.sql
 
 ### MS SQL Server
 
@@ -614,7 +614,7 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
        `JDBC URL`, `User name` und `Password` matching the values passed to above `data-source add --name=PacsDS`.
     4. Create tables and indexes:
 
-            RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/create-h2.sql'
+            RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/h2/create-h2.sql'
 
 13. Only upto archive version 5.23.3, create JMS Queues using JBoss CLI:
 
