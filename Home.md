@@ -9,6 +9,7 @@ DCM4CHEE Archive 5.x Documentation
     - [[Upgrade]] - Manual Setup
     - [[Upgrade on Docker]] - Upgrade using Docker
       - [[Upgrade Keycloak on Docker]] 
+  - [[Setup Local Development Environment]]
 - [[HowTo Guides]]
 - Technical References
   - DCM4CHEE Archive 5.x Conformance with
@@ -18,7 +19,7 @@ DCM4CHEE Archive 5.x Documentation
   - [[Database Schema]]
   - [[RESTful Services]]
     - [REST APIs](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#)
-  - [[Archive Configurations]] 
+  - [[Configurations]] 
   - [[DICOM Content Mapping Resources]] 
 - [[Background Explanations]]
 

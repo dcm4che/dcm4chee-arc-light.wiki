@@ -17,3 +17,5 @@ It assumes you are comfortable with the command line, and understand the basics 
   - Using Docker
     - [[Upgrade on Docker]]
       - [[Upgrade Keycloak on Docker]]
+
+- [[Setup Local Development Environment]]
