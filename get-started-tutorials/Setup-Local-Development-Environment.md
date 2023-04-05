@@ -1,5 +1,3 @@
-# Set up the local development environment
-
 This page is may help developers to work with [dcm4che libraries](https://github.com/dcm4che/dcm4che) / [dcm4chee archive](https://github.com/dcm4che/dcm4chee-arc-light) 
 code locally on their systems. The local development environment allows you to work on your archive application, testing 
 it as you go on your own system.
