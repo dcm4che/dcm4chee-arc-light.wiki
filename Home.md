@@ -1,28 +1,29 @@
-DCM4CHEE Archive 5.x Documentation
+# DCM4CHEE Archive 5.x Documentation
 
-- [[Get Started Tutorials]]
-  - DCM4CHEE Archive 5.x Installation
-    - [[Installation]] - Manual Setup
-    - [[Running on Docker]] - Installation using Docker
-    - [[Deploy Docker Images to Kubernetes]]
-  - DCM4CHEE Archive 5.x Upgrades
-    - [[Upgrade]] - Manual Setup
-    - [[Upgrade on Docker]] - Upgrade using Docker
-      - [[Upgrade Keycloak on Docker]] 
-  - [[Setup Local Development Environment]]
-- [[HowTo Guides]]
-- Technical References
-  - DCM4CHEE Archive 5.x Conformance with
-    - [IHE Frameworks](https://www.ihe.net/) - [[IHE Integration Statement]]
-    - [DICOM Standard](https://www.dicomstandard.org/current) - [DICOM Conformance Statement](http://dcm4chee-arc-cs.readthedocs.org)
-    - [HL7 Standard](https://www.hl7.org) - [HL7 Conformance Statement](http://dcm4chee-arc-hl7cs.readthedocs.org)
-  - [[Database Schema]]
-  - [[RESTful Services]]
-    - [REST APIs](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#)
-  - [[Configurations]] 
-  - [[DICOM Content Mapping Resources]] 
-- [[Background Explanations]]
+DCM4CHEE Archive 5 is a [DICOM](https://www.dicomstandard.org/current) Archive Java EE application running in WildFly. 
 
-Connect with DCM4CHEE Archive 5.x developers on
+It is a complete rewrite of [DCM4CHEE Archive 2.x](https://dcm4che.atlassian.net/wiki/spaces/ee2/overview).
+One major improvement to 2.x is the use of LDAP as central configuration, compliant to the DICOM Application Configuration 
+Management Profile, specified in [DICOM 2015, Part 15, Annex H](http://dicom.nema.org/medical/dicom/current/output/chtml/part15/chapter_H.html).
+
+[[Get Started Tutorials]] : A hands-on introduction to DCM4CHEE Archive 5 Installation and Upgrades using Dockerized or 
+manual procedures.  
+
+[[HowTo Guides]] : Step-by-step guides covering key features and functionalities of DCM4CHEE Archive 5.
+
+[[Technical References]] : Covers technical specifications and descriptions of DCM4CHEE Archive 5, together with conformance to
+[DICOM](https://www.dicomstandard.org/current) / [HL7](https://www.hl7.org) standards and [IHE](https://www.ihe.net/) 
+frameworks. 
+
+[[Background Explanations]] : Clarification and discussions of key topics of DCM4CHEE Archive 5 oriented towards 
+understanding the workings of the archive.
+
+[[Integration with 3rd Party Softwares]] : Guides to integrate DCM4CHEE Archive 5 with other open source software products.
+
+Refer all of released versions of archive till date
+- [DCM4CHE Library Releases](https://github.com/dcm4che/dcm4che/releases)
+- [DCM4CHEE Archive 5 Releases](https://github.com/dcm4che/dcm4chee-arc-light/releases)
+
+Connect with DCM4CHEE Archive 5 developers on
 - [dcm4che User Forum](https://groups.google.com/forum/#!forum/dcm4che)
 - [dcm4chee-arc-light Discussions](https://github.com/dcm4che/dcm4chee-arc-light/discussions)

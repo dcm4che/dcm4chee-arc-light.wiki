@@ -17,7 +17,6 @@ Content
 - [Tests](#tests)
 - [Troubleshooting](#troubleshooting)
 - [Miscellaneous](#miscellaneous)
-- [Integration with 3rd Party Products](#integration-with-3rd-party-products)
 
 ## Audit Records
 - [[Emission of Audit Messages]]
@@ -178,13 +177,9 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Customize Keycloak Login Page]]
 - [[Cluster Keycloak with MariaDB and LDAP using Docker Standalone]]
 - [[Compare Studies in Archive with CSV Entries]]
-- [[Connecting to the Google Cloud Healthcare API]]
-- [[Different languages for Archive UI]]
 - [[Master-to-Master Replication between two MariaDB Servers]]
 - [[Predict the size of database growth]]
 - [[Running ApacheDS on Docker]]
 - [[Use Custom Keystore with Archive]]
 
-## Integration with 3rd Party Products
-- [[KHEOPS Data Sharing Platform Integration]]
-- [[Weasis Viewer Integration]]
+
