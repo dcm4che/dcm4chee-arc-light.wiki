@@ -6,21 +6,23 @@ It is a complete rewrite of [DCM4CHEE Archive 2.x](https://dcm4che.atlassian.net
 One major improvement to 2.x is the use of LDAP as central configuration, compliant to the DICOM Application Configuration 
 Management Profile, specified in [DICOM 2015, Part 15, Annex H](http://dicom.nema.org/medical/dicom/current/output/chtml/part15/chapter_H.html).
 
-[[Get Started Tutorials]] : A hands-on introduction to DCM4CHEE Archive 5 Installation and Upgrades using Dockerized or 
+Refer following list of resources to start working with DCM4CHEE Archive 5 :
+- [[Get Started Tutorials]] : A hands-on introduction to DCM4CHEE Archive 5 Installation and Upgrades using Dockerized or 
 manual procedures.  
 
-[[HowTo Guides]] : Step-by-step guides covering key features and functionalities of DCM4CHEE Archive 5.
+- [[HowTo Guides]] : Step-by-step guides covering key features and functionalities of DCM4CHEE Archive 5.
 
-[[Technical References]] : Covers technical specifications and descriptions of DCM4CHEE Archive 5, together with conformance to
+- [[Technical References]] : Covers technical specifications and descriptions of DCM4CHEE Archive 5, together with conformance to
 [DICOM](https://www.dicomstandard.org/current) / [HL7](https://www.hl7.org) standards and [IHE](https://www.ihe.net/) 
 frameworks. 
 
-[[Background Explanations]] : Clarification and discussions of key topics of DCM4CHEE Archive 5 oriented towards 
+- [[Background Explanations]] : Clarification and discussions of key topics of DCM4CHEE Archive 5 oriented towards 
 understanding the workings of the archive.
 
-[[Integration with 3rd Party Softwares]] : Guides to integrate DCM4CHEE Archive 5 with other open source software products.
+Additional Resources :
+- [[Integration with 3rd Party Softwares]] : Guides to integrate DCM4CHEE Archive 5 with other open source software products.
 
-Refer all of released versions of archive till date
+Refer all of released versions of DCM4CHE Libraries and DCM4CHEE Archive 5 till date :
 - [DCM4CHE Library Releases](https://github.com/dcm4che/dcm4che/releases)
 - [DCM4CHEE Archive 5 Releases](https://github.com/dcm4che/dcm4chee-arc-light/releases)
 
