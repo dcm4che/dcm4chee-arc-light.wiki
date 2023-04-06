@@ -13,6 +13,7 @@
     * [Configurations](./Configurations)
     * [DICOM Content Mapping Resources](./DICOM-Content-Mapping-Resources)
     * [IHE Integration Statement](./IHE-Integration-Statement)
+    * [DICOM Conformance Statement](https://dcm4chee-arc-cs.readthedocs.io/en/latest/)
   * [Background Explanations](./Background-Explanations)
     * [Different languages for Archive UI](./Different-languages-for-Archive-UI) 
   * [Integration with 3rd Party Softwares](./Integration-with-3rd-Party-Softwares)
