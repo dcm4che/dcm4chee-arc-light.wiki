@@ -181,7 +181,8 @@ if DICOM attributes are present on device and missing in above incoming / outgoi
   | `ScheduledProcedureStepID` | Scheduled Procedure Step ID and Study Instance UID from DICOM images' dataset considered for querying MWLs. <br>Note : Scheduled Procedure Step ID is taken from Request Attributes Sequence from DICOM images' dataset. |
 
 2. _local-mwl-scp_
-- Equivalent to legacy coercion's [Merge Local MWL SCP(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergelocalmwlscp)
+- Equivalent to legacy coercion's [Merge Local MWL Worklist Label(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergelocalmwlworklistlabel) 
+  - Note : Until v5.29.2 legacy coercion contained _Merge Local MWL SCP(s)_ in place of current _Merge Local MWL Worklist Label(s)_ config (available v5.30.0 onwards).
 - AE Title of archive’s MWL SCP used to lookup MWL Item to coerce request attributes of received objects. If absent, the Archive DB is queried for a matching MWL item provided by any Archive MWL AE.
 - Multiple values for local MWL SCP can be specified using (`|`) separator, f.e. in CUF `local-mwl-scp=CBLM_CUFVNA|HPRT_CUFVNA`
 3. _local-mwl-status_
@@ -203,7 +204,7 @@ if DICOM attributes are present on device and missing in above incoming / outgoi
 2. _mwl-scp_
 - Can be only single valued, i.e. only one external MWL SCP AET can be specified.
 - Equivalent to legacy coercion's [Merge MWL SCP](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergemwlscp).
-- AE Title of External MWL SCP used to lookup MWL Item to coerce request attributes of received objects. If configured, external MWL SCP is queried by invoking a C-FIND RQ of the DICOM MWL Service and Merge Local MWL SCP is ignored.
+- AE Title of External MWL SCP used to lookup MWL Item to coerce request attributes of received objects. If configured, external MWL SCP is queried by invoking a C-FIND RQ of the DICOM MWL Service and _Merge Local MWL Worklist Label(s)_ are ignored.
 3. _filter-by-scu_
 - Equivalent to legacy coercion's [Merge MWL Filter by SCU](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmwlimportfilterbyscu)
 - Indicates to apply specified filter on matches returned by external MWL SCP.
@@ -234,7 +235,10 @@ Refer [[Supplement Dataset Attributes from Device]] for general understanding on
 
 | [Legacy archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html) | [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html) |
 | --- | --- |
-| [Merge MWL Template URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergemwltemplateuri) set to `<path-to-merge-mwl.xsl>` <br>[Merge MWL Matching Key](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergemwlmatchingkey) <br>[Merge Local MWL SCP(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergelocalmwlscp) <br>[Merge Local MWL With Status(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergelocalmwlwithstatus) | Set [Attribute Coercion URI](#attribute-coercion-uri) to `merge-mwl:<path-to-merge-mwl.xsl>` <br> See examples in [Other Coercion Parameter(s)](#other-coercion-parameter-s) & <br>explanation in [Other Coercion Parameter(s) - Merge attributes from local MWL SCP - Notes](#other-coercion-parameter-s-merge-attributes-from-local-mwl-scp-notes) |
+| [Merge MWL Template URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergemwltemplateuri) set to `<path-to-merge-mwl.xsl>` <br>[Merge MWL Matching Key](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergemwlmatchingkey) <br>[Merge Local MWL Worklist Label(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergelocalmwlworklistlabel) <br>[Merge Local MWL With Status(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergelocalmwlwithstatus) | Set [Attribute Coercion URI](#attribute-coercion-uri) to `merge-mwl:<path-to-merge-mwl.xsl>` <br> See examples in [Other Coercion Parameter(s)](#other-coercion-parameter-s) & <br>explanation in [Other Coercion Parameter(s) - Merge attributes from local MWL SCP - Notes](#other-coercion-parameter-s-merge-attributes-from-local-mwl-scp-notes) |
+
+Note : 
+- Until v5.29.2 legacy coercion contained _Merge Local MWL SCP(s)_ in place of current _Merge Local MWL Worklist Label(s)_ config (available v5.30.0 onwards).
 
 ### Merge from _external_ MWL
 

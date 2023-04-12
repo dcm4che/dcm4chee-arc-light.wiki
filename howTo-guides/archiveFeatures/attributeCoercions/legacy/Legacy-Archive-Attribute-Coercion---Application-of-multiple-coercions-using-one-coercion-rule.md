@@ -87,8 +87,13 @@ Following configurations are common to merging attributes from _local_ as well a
 
 ### Merge attributes from _local_ MWL SCP
 
-- [Merge Local MWL SCP(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergelocalmwlscp)
 - [Merge Local MWL With Status(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergelocalmwlwithstatus)
+
+Until v5.29.2
+- _Merge Local MWL SCP(s)_
+
+Version 5.30.0 onwards
+- [Merge Local MWL Worklist Label(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmmergelocalmwlworklistlabel)
 
 ### Merge attributes from _external_ MWL SCP
 
