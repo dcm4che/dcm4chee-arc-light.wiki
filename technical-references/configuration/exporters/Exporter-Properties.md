@@ -13,6 +13,9 @@ configuration is required for each such exporter.
 Note : [Exporter Property](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmproperty) configuration is not required for : 
 - DICOM Objects Exporter (using C-STORE) : [Exporter URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmuri) scheme specific part is `dicom:{destinationAET}`
 - STOW Exporter (STore DICOM Objects Over Web) : [Exporter URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmuri) scheme specific part is `stow:{DestinationSTOWRSServerWebApplication}`
+- Storage Exporter : [Exporter URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmuri) scheme specific part is `storage:{storageID}:`; 
+  wherein `{storageID}` reflects the value of ID of Storage Descriptor where the DICOM objects shall be stored to 
+  eg. Store objects from Online to Nearline Storage using above storage exporter.
 
 ## Exporter Properties Configurations based on Exporter Type
 
