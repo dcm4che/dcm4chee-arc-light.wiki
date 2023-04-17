@@ -10,3 +10,5 @@
   - [DICOM Conformance Statement](http://dcm4chee-arc-cs.readthedocs.org)
   - [HL7 Conformance Statement](http://dcm4chee-arc-hl7cs.readthedocs.org)
 - [DCM4CHE DICOM Toolkit](https://github.com/dcm4che/dcm4che#utilities)
+- Secured Archive : UI and/or REST services of archive are secured with Keycloak
+  - [[Secure Archive Users and Roles]] 

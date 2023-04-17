@@ -17,3 +17,5 @@ It assumes you are comfortable with the command line, and understand the basics 
       - [[Upgrade Keycloak on Docker]]
 
 - [[Setup Local Development Environment]]
+- Secured Archive : UI and/or REST services of archive are secured with Keycloak
+  - [[Reverse Proxy in front of Keycloak and Archive]] 

@@ -18,6 +18,8 @@ Content
 - [Troubleshooting](#troubleshooting)
 - [Miscellaneous](#miscellaneous)
 
+Additional newer [_HowTos_](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HowTo-Guides-new)
+
 ## Audit Records
 - [[Emission of Audit Messages]]
   - [[Supported Audit Messages and Events]]
@@ -106,7 +108,7 @@ Content
 ### RESTful Services Specific Features 
 
 Note : Any external clients which want to access secured [[RESTful Services]] of archive, shall always pass an access token
-retrieved from Keycloak in HTTP _Authorization_ header as _Bearer {Token}_. See [[Getting OIDC Access Token using curl]]
+retrieved from Keycloak in HTTP _Authorization_ header as _Bearer {Token}_. See [[Get OIDC Access Token using curl]]
 
 - [[Accessing External Archive]]
 - [[Activate GZip Compression for QIDO and WADO Metadata responses in Wildfly]]
@@ -148,14 +150,9 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[UPS Template Workitem]]
 
 ## Secured Archive
-- [[Enabling SSL HTTPS for the Keycloak Server]]
-- [[Forward Authorization Requests]]
-- [[Getting OIDC Access Token using curl]]
 - [[Keycloak Realm Management]]
-- [[Secure Archive Users and Roles]]
 - [[Secure Archive UI and RESTful Services using Keycloak]]
 - [[Upgrade Secured]]
-- [[Reverse Proxy in front of Keycloak and the Archive]]
 
 ## Tests
 - [[Archive UI Testplan]]
@@ -178,7 +175,6 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Cluster Keycloak with MariaDB and LDAP using Docker Standalone]]
 - [[Compare Studies in Archive with CSV Entries]]
 - [[Master-to-Master Replication between two MariaDB Servers]]
-- [[Predict the size of database growth]]
 - [[Running ApacheDS on Docker]]
 - [[Use Custom Keystore with Archive]]
 

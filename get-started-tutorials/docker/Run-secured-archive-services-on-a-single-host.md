@@ -187,16 +187,18 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 6. ##### Verify OIDC client for Archive UI in Keycloak
 
     Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
-    `https://<docker-host>:8843/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
-    the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
-    Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
+    `https://<docker-host>:8843/admin/dcm4che/console`
+    Note : 
+    - Replace `<docker-host>` by the hostname of the docker host.
+   - If you changed the default realm name `dcm4che` by environment variable [REALM_NAME](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#realm_name)
+     for Keycloak and Archive Containers, replace `dcm4che` by that value in the URL.
 
     Keycloak docker image `dcm4che/keycloak:21.0.0` and newer creates an OIDC client for the Archive UI on first
-    startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
-    [`UI_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#ui_client_id),
-    [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host),
-    [`ARCHIVE_HTTP_PORT`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_http_port) and
-    [`ARCHIVE_HTTPS_PORT`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_https_port):
+    startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables) :
+    - [`UI_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#ui_client_id)
+    - [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host)
+    - [`ARCHIVE_HTTP_PORT`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_http_port) 
+    - [`ARCHIVE_HTTPS_PORT`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_https_port)
 
     ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-dcm4chee-arc-ui.png)
 
@@ -237,13 +239,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
 8. ##### (Optional) Change preconfigured users and roles
 
-    There are 3 users configured by default:
-    
-    Name | Password | Role(s) 
-    --- | --- | --- 
-    `root` | `changeit` | `user`<br/> `root`<br/> `auditlog`<br/> `ADMINISTRATOR`<br/> all roles specified by client `realm-management` 
-    `admin` | `changeit` | `user`<br/> `admin`
-    `user` | `changeit`| `user` 
+    Secured archive setup has pre-configured users / roles intended for different purposes - refer [[Secure Archive Users and Roles]].
    
     Optionally, add separate users for Keycloak / Wildfly administration to decouple roles / responsibilities of archive 
     `root` user :
@@ -256,7 +252,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     using scripts :
     - _add-keycloak-admin_
         ````
-        $ docker exec ldap add-keycloak-admin keycloak-admin secret
+        $ docker exec ldap add-keycloak-admin keycloak-admin changeit
         adding new entry "uid=keycloak-admin,ou=users,dc=dcm4che,dc=org"
         modifying entry "cn=user,ou=users,dc=dcm4che,dc=org"
         modifying entry "cn=create-client,ou=realm-management,dc=dcm4che,dc=org"
@@ -281,11 +277,15 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
         ````
     - _add-wildfly-admin_ 
         ````
-        $ docker exec ldap add-wildfly-admin wildfly-admin secret
+        $ docker exec ldap add-wildfly-admin wildfly-admin changeit
         adding new entry "uid=wildfly-admin,ou=users,dc=dcm4che,dc=org"
         modifying entry "cn=user,ou=users,dc=dcm4che,dc=org"
         modifying entry "cn=ADMINISTRATOR,ou=users,dc=dcm4che,dc=org"
         ````
+    
+      resulting in
+      
+      ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-additional-users.png)
     
     By default, `root` user has `ADMINISTRATOR` as well as all roles specified by client `realm-management`:
     
@@ -299,11 +299,20 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-realm-management-roles-removed.png)
     
     ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-ADMINISTRATOR-role-removed.png)
-
-    [Synchronize users from LDAP](https://www.keycloak.org/docs/latest/server_admin/index.html#sync-of-ldap-users-to-keycloak)
-    by navigating to `User Federation >> Ldap` and clicking the `Synchronize all users` button in the Ldap `Settings` tab:
+    
+    will result in
+    
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-root-user-roles-removed.png)
+    
+    By default, the `Import Users` is turned `ON` which ensures import of LDAP users into Keycloak DB and synced by configured sync policies.
+    Additionally, `Sync Registrations` is also turned `ON` to add new users created by Keycloak in LDAP.
+    Both these settings can be verified by navigating to `User Federation >> Ldap` and navigating to `Synchronization Settings` in the _Ldap_ `Settings` tab
 
     ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-user-federation-ldap.png)
+    
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-user-federation-ldap-2.png)
+    
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-user-federation-ldap-3.png)
 
     and [edit, delete or add new users](https://www.keycloak.org/docs/latest/server_admin/index.html#user-management) by
     navigating to `Users`:

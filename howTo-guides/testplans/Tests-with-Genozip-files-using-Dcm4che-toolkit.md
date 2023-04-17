@@ -234,7 +234,7 @@ Sent 1 objects (=51.243MB) in 6.214s (=8.246MB/s) in this http request and TCP c
 
 ### stowrs tool usage with secured archive
 
-- Refer [[Getting OIDC Access Token using curl]] to create a _Confidential_ client in Keycloak.
+- Refer [[Get OIDC Access Token using curl]] to create a _Confidential_ client in Keycloak.
 - Use this Keycloak client to get an access token from Keycloak server and use it in _bearer_ flag of stowrs tool
 
 ````

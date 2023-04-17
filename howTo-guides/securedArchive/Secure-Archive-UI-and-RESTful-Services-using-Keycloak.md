@@ -562,7 +562,7 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
   - Replace `truststore` path pointing to your truststore location in archive's wildfly.
 - Also note in the above step, for `dcm4chee-arc-rs` we have `bearer-only` as `true`. This means that if any application, 
 other than the DCM4CHEE Archive UI (for eg. Viewers), are using the secured RESTful services, then these applications 
-shall send `Authorization` Request Header with the `Bearer <token>`. Refer [[Getting OIDC Access Token using curl]]. 
+shall send `Authorization` Request Header with the `Bearer <token>`. Refer [[Get OIDC Access Token using curl]]. 
 The Archive UI (as a Client) handles this case already.
 - Restart your archive and deploy 
   - Upto version 5.23.2 : secure ear using JBoss CLI

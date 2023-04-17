@@ -56,4 +56,4 @@ one or more roles mapped to it.
 </table>
 
 As required by one's project needs, one may choose to decouple various roles by creating different users to restrict or 
-limit the functionalities / usage to only a certain group of users mapped to a particular type of role. 
+limit the functionalities / usage to only a certain group of users mapped to a particular type of role - refer [Change preconfigured users and roles](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Run-secured-archive-services-on-a-single-host#optional-change-preconfigured-users-and-roles).

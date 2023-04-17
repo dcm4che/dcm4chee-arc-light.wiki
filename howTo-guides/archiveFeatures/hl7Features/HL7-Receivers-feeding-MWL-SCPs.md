@@ -4,7 +4,8 @@ Content
   - [HL7 Network Connection](#hl7-network-connection)
   - [HL7 Application](#hl7-application)
     - [HL7 Application associated AE](#hl7-application-associated-ae)
-    - [HL7 Application Destination MWL SCP](#hl7-application-destination-mwl-scp)
+    - [HL7 Application Destination MWL SCP](#hl7-application-destination-mwl-scp) - until v5.29.2
+    - [HL7 Application MWL Worklist Label](#hl7-application-destination-mwl-scp) - v5.30.0 onwards
   - [HL7 to MWL Mapping](#hl7-to-mwl-mapping)
   - [MWL C-FIND Requests Attribute Coercions](#mwl-c-find-requests-attribute-coercions)
 
@@ -66,12 +67,13 @@ with different HL7 Applications of archive.
 
 #### HL7 Application Destination MWL SCP
 
-Each HL7 Application may be associated with a destination [Application Entity](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkAE.html) 
-to facilitate creation / update of modality worklist items from HL7 order messages received by the archive. 
+**Note : This field is available only upto archive version 5.29.2**
 
-By default, there is no destination AE configured on default HL7 application `*`, implying any MWLs created / updated by 
-`*` HL7 application of archive (on receive of HL7 order messages) shall be provided by all configured MWL SCPs of the archive 
-(i.e. `Destination MWL SCPs` of all other HL7 applications of archive).
+Each HL7 Application may be associated with a destination [Application Entity](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkAE.html) 
+to facilitate separation of DICOM Modality Worklists during creation on receive of HL7 order messages.
+
+By default, there is no destination AE configured on default HL7 application `*`, implying the created MWL items will be 
+provided by all configured MWL SCPs of the archive.
 
 Optionally choose to configure specific AE on default (`*`) / specific HL7 application(s) of the archive.
 - Go to `Configuration -> Devices -> dcm4chee-arc -> Child Objects -> Network AEs`.
@@ -83,6 +85,29 @@ Optionally choose to configure specific AE on default (`*`) / specific HL7 appli
 - Select the created / clone AE for `Destination MWL SCP` field and `Save`.
 
 Note : The AE configured as `Destination MWL SCP` may be used to configure attribute coercions specific to MWL C-FIND requests 
+received by this AE
+
+#### HL7 Application MWL Worklist Label
+
+**Note : This field is available only in archive versions 5.30.0 onwards**
+
+Each HL7 Application may be associated with a `Worklist Label (0074,1202)` to facilitate separation of DICOM Modality 
+Worklists during creation on receive of HL7 order messages.
+
+By default, there is no [MWL Worklist Label](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveHL7Application.html#dcmmwlworklistlabel) 
+configured on default HL7 application `*`, implying created MWL items are not bound to a particular MWL Worklist and are provided 
+by all Archive AEs with MWL SCP Transfer Capability.
+
+Optionally choose to configure specific Worklist Label on default (`*`) / specific HL7 application(s) of the archive.
+- Go to `Configuration -> Devices -> dcm4chee-arc -> Child Objects -> Network AEs`.
+- Use `Clone this Network AEs part` against `DCM4CHEE` from the list of application entities.
+- Rename `AE Title` and `Save`.
+- Go to `Configuration -> Devices -> dcm4chee-arc -> Extensions -> Device Extension -> Child Objects -> HL7 Application`.
+- Select the created / clone HL7 Application from the list.
+- Go to its `Extensions -> Archive HL7 Application -> Edit extension -> Attributes`.
+- Select the created / clone AE for `MWL Worklist Label` field and `Save`.
+
+Note : The AE configured as `Destination MWL SCP` may be used to configure attribute coercions specific to MWL C-FIND requests
 received by this AE
 
 ### HL7 to MWL Mapping
