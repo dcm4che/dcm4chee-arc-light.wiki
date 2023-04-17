@@ -6,7 +6,7 @@ Content
 
 ## Overview
 
-For several howtos users need to create / update archive configurations. This howto guide is mainly aimed at beginners 
+For several howtos, users need to create / update archive configurations. This howto guide is mainly aimed at beginners 
 of DCM4CHEE Archive 5.x and at those users who are less acquainted with usage of archive configurations.
 
 A user can make changes to the archive configurations either 
@@ -24,11 +24,11 @@ Most configurations in archive can be either on :
 - [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html) level
 - [Archive Device Extension (Child Objects)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html) level
 
-Additionally, users may choose to update [Network Connection](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html) level configurations as well
+Additionally, users may choose to update [Network Connection](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html) level configurations as well.
 
 For each of the above levels, where and how you can create and import ldif scripts varies.
 
-Some sample configurations for each of the above levels are used and shown below.
+Some sample configurations for each of the above levels shown below.
 
 ## Import using Apache Directory Studio
 
@@ -66,7 +66,7 @@ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f config.ldif
 
 ### Device level configurations
 
-**Add a Child Object / Attribute on device _dcm4chee-arc_**
+eg. **Add a Child Object / Attribute on device _dcm4chee-arc_**
 
 ````
 version: 1
@@ -89,7 +89,7 @@ dicomInstitutionName: Hospital1
 
 ### Network Application Entity level configurations
 
-**Create a coercion rule on _DCM4CHEE_ AE / Add an alias _Other AE Title_ to _DCM4CHEE_ AE**
+eg. **Create a coercion rule on _DCM4CHEE_ AE / Add an alias _Other AE Title_ to _DCM4CHEE_ AE**
 
 ````
 version: 1
@@ -114,7 +114,7 @@ dcmOtherAETitle: DCM_COMMON
 
 ### HL7 Application level configurations
 
-**Update associated AE Title _HL7SND|DCM4CHEE_ HL7 application to reflect the Other AE Title added as alias in Network AE above**
+eg. **Update associated AE Title _HL7SND|DCM4CHEE_ HL7 application to reflect the Other AE Title added as alias in Network AE above**
 
 ````
 version: 1
@@ -127,7 +127,7 @@ dicomAETitle: DCM_COMMON
 
 ### Web Application level configurations
 
-**Update associated AE Title and Web Service Path in _DCM4CHEE_ web application to reflect the Other AE Title added as alias in Network AE above**
+eg. **Update associated AE Title and Web Service Path in _DCM4CHEE_ web application to reflect the Other AE Title added as alias in Network AE above**
 
 ````
 version: 1
@@ -143,7 +143,7 @@ dcmWebServicePath: /dcm4chee-arc/aets/DCM_COMMON/rs
 
 ### Archive Device Extension - Child Objects level configurations
 
-**Update a Child Object / Add Attribute on device _dcm4chee-arc_**
+eg. **Update a Child Object / Add Attribute on device _dcm4chee-arc_**
 
 ````
 version: 1
@@ -164,7 +164,7 @@ dcmPurgeStoragePollingInterval: P1D
 
 ### Network Connection level configurations
 
-**Update host / port**
+eg. **Update DICOM host / port**
 
 ````
 version: 1

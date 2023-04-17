@@ -1,7 +1,7 @@
 Content
 - [What is an Archive Attribute Coercion rule?](#what-is-an-archive-attribute-coercion-rule)
 - [Types of Archive Attribute Coercion rules](#types-of-archive-attribute-coercion-rules)
-- [Where to configure Archive Attribute Coercion rules](#where-to-configure-archive-attribute-coercion-rules)
+- [Where to configure Archive Attribute Coercion rules?](#where-to-configure-archive-attribute-coercion-rules)
 - [Usage of Archive Attribute Coercion rules](#usage-of-archive-attribute-coercion-rules)
 - [Types of Coercion](#types-of-coercion)
 - [Application of Coercion Types by Archive Attribute Coercion rules](#application-of-coercion-types-by-archive-attribute-coercion-rules)
@@ -18,7 +18,7 @@ Archive configurations currently contain 2 types of Archive Attribute Coercion r
 - [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html) 
 - [Legacy Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html)
 
-## Where to configure Archive Attribute Coercion rules
+## Where to configure Archive Attribute Coercion rules?
 
 Configure archive attribute coercion rules either on  
 - Archive Device Extension level : Applicable to DICOM datasets received or sent by **any** archive application entity.

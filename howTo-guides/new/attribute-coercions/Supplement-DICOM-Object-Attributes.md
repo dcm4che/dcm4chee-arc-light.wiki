@@ -80,10 +80,10 @@ dcmSupplementFromDeviceReference: dicomDeviceName=storescu,cn=Devices,cn=DICOM C
 
 ### Test
 
-Send test study to archive
+Send test study to archive using [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md) tool.
 
 ````
-storescu -b SUP_MISS_NEW -s PatientID=P123 -s "IssuerOfPatientID=" -s AccessionNumber=ACC123 -s AdmissionID=ADM123  -s "InstitutionName="  -c DCM4CHEE@localhost:11112 ~/work/testdata/DICOM/modality/CT/CT2
+storescu -b SUP_MISS_NEW -s PatientID=P123 -s "IssuerOfPatientID=" -s AccessionNumber=ACC123 -s AdmissionID=ADM123  -s "InstitutionName=" -c DCM4CHEE@localhost:11112 ~/work/testdata/DICOM/modality/CT/CT2
 ````
 
 ### Verification
@@ -155,7 +155,11 @@ dcmSupplementFromDeviceReference: dicomDeviceName=storescu,cn=Devices,cn=DICOM C
 
 ### Test
 
+Send test study to archive using [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md) tool.
 
+````
+storescu -b SUP_MISS_LEGACY -s PatientID=P456 -s "IssuerOfPatientID=" -s AccessionNumber=ACC456 -s AdmissionID=ADM456  -s "InstitutionName=" -c DCM4CHEE@localhost:11112 ~/work/testdata/DICOM/modality/US/US2
+````
 
 ### Verification
 
