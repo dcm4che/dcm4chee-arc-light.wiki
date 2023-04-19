@@ -1,3 +1,9 @@
+Content
+- [Overview](#overview)
+- [Common Configuration](#common-configuration)
+- [Coercion using New Archive Attribute Coercion](#coercion-using-new-archive-attribute-coercion)
+- [Coercion using Legacy Archive Attribute Coercion](#coercion-configuration-using-legacy-archive-attribute-coercion)
+
 ## Overview 
 
 DICOM objects stored from modalities to the archive may not contain certain DICOM attributes in it. Configure following 
