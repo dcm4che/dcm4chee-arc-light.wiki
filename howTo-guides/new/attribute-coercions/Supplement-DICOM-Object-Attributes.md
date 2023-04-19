@@ -83,7 +83,7 @@ dcmSupplementFromDeviceReference: dicomDeviceName=storescu,cn=Devices,cn=DICOM C
 Send test study to archive using [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md) tool.
 
 ````
-storescu -b SUP_MISS_NEW -s PatientID=P123 -s "IssuerOfPatientID=" -s AccessionNumber=ACC123 -s AdmissionID=ADM123  -s "InstitutionName=" -c DCM4CHEE@localhost:11112 ~/work/testdata/DICOM/modality/CT/CT2
+storescu -b SUP_MISS_NEW -s PatientID=P123 -s "IssuerOfPatientID=" -s AccessionNumber=ACC123 -s AdmissionID=ADM123 -s "InstitutionName=" -c DCM4CHEE@localhost:11112 ~/work/testdata/DICOM/modality/CT/CT2
 ````
 
 ### Verification
@@ -91,7 +91,6 @@ storescu -b SUP_MISS_NEW -s PatientID=P123 -s "IssuerOfPatientID=" -s AccessionN
 In archive server log at `$WILDFLY_HOME/standalone/log/server.log`
 
 ````
-
 22:26:58,278 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Accept connection Socket[addr=/127.0.0.1,port=59353,localport=11112]
 22:26:58,302 INFO  [org.dcm4che3.net.Association] (EE-ManagedExecutorService-default-Thread-16) DCM4CHEE<-SUP_MISS_NEW(3) >> A-ASSOCIATE-RQ
 22:26:58,303 INFO  [org.dcm4che3.net.Association] (EE-ManagedExecutorService-default-Thread-16) DCM4CHEE<-SUP_MISS_NEW(3) << A-ASSOCIATE-AC
@@ -158,7 +157,7 @@ dcmSupplementFromDeviceReference: dicomDeviceName=storescu,cn=Devices,cn=DICOM C
 Send test study to archive using [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md) tool.
 
 ````
-storescu -b SUP_MISS_LEGACY -s PatientID=P456 -s "IssuerOfPatientID=" -s AccessionNumber=ACC456 -s AdmissionID=ADM456  -s "InstitutionName=" -c DCM4CHEE@localhost:11112 ~/work/testdata/DICOM/modality/US/US2
+storescu -b SUP_MISS_LEGACY -s PatientID=P456 -s "IssuerOfPatientID=" -s AccessionNumber=ACC456 -s AdmissionID=ADM456 -s "InstitutionName=" -c DCM4CHEE@localhost:11112 ~/work/testdata/DICOM/modality/US/US2
 ````
 
 ### Verification
