@@ -3,7 +3,7 @@
   in [Web Applications](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html) 
   configurations used by archive's user interface.
     - [REST APIs](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#)
-- [[Configurations]]
+- [[Configurations]] 
 - [[DICOM Content Mapping Resources]] 
 - DCM4CHEE Archive 5.x Conformance
   - [[IHE Integration Statement]]

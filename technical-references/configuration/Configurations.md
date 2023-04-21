@@ -4,6 +4,7 @@
 - [Archive Device (extension to `Device Extension`)](#archive-device-extension-to-device-extension)
   - [Exporter](#exporter)
     - [Exporter Properties](#exporter-properties)
+  - [ID Generator](#id-generator)
   - [Study Retention Policies](#study-retention-policies)
   - [Storages](#storages)
     - [Storage Properties](#storage-properties)
@@ -52,6 +53,8 @@ Configurations you can do on an [Archive Device Extension](https://dcm4chee-arc-
 - [[XDS Exporter]]
 
   ##### [[Exporter Properties]]
+
+### [[ID Generator]]
 
 ### Study Retention Policies
 
