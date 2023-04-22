@@ -69,7 +69,7 @@ using one or more Coercion Types as described below.
 | Merge or Nullify Attributes | Used for merging or nullifying values of one or more DICOM attributes in a dataset using different [[Attributes Formatting Options on Coercions]] |
 | Coerce from XSL | Coerce one or more attributes using XSL stylesheet. Can be customized as per vendor's requirements. |
 | [[Supplement Dataset Attributes from Device]] | The device which is used for supplementing shall contain one or more DICOM fields configured on it, whose values are used for supplementing missing attributes in the dataset |
-| Anonymize data | Anonymize one or more attributes in a dataset according to one or more [[De-identification Profiles supported for Coercions]] |
+| Anonymize Data | Anonymize one or more attributes in a dataset according to one or more [[De-identification Profiles supported for Coercions]] |
 | Use Calling AE Title as | Typically useful to set _Sending Application Entity Title of Series_ <br>DICOM field to calling AET of equipment storing studies to archive |
 | Coerce attributes from Leading archive | Query Leading archive for study using Study UID in received dataset and coerce based on configured [[Attribute Update Policy]] |
 | [[Trim ISO 2022 Character Sets using Coercions]] | Used for replacing _single code for Single-Byte Character Sets with Code Extensions_ with _code for Single-Byte Character Sets without Code Extensions_ in a dataset. |

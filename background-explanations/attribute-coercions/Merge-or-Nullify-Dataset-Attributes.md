@@ -2,7 +2,7 @@ This page briefly guides and acquaints the user with coercion type to merge or n
 
 Content
 - [Brief Description](#brief-description)
-- [Applicability using Archive Attribute Coercion rules](#uapplicability-using-archive-attribute-coercion-rules)
+- [Applicability using Archive Attribute Coercion rules](#applicability-using-archive-attribute-coercion-rules)
 - [Configurable fields on Archive Attribute Coercion rules](#configurable-fields-on-archive-attribute-coercion-rules)
 - [Merge Attributes Formatting Options](#merge-attributes-formatting-options)
 

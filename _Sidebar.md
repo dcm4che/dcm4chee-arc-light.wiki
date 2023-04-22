@@ -21,6 +21,7 @@
     * [Secure Archive Users and Roles](./Secure-Archive-Users-and-Roles)
   * [Background Explanations](./Background-Explanations)
     * [Archive Coercions Basic Overview](./Archive-Coercions-Basic-Overview) 
+    * [Anonymize or Deidentify Data](./Anonymize-or-Deidentify-Data) 
     * [Supplement Dataset Attributes from Device](./Supplement-Dataset-Attributes-from-Device) 
     * [Merge or Nullify Dataset Attributes](./Merge-or-Nullify-Dataset-Attributes) 
     * [Different languages for Archive UI](./Different-languages-for-Archive-UI) 

@@ -34,7 +34,6 @@ Additional newer [_HowTos_](https://github.com/dcm4che/dcm4chee-arc-light/wiki/H
 - [[Archive Coercions Basic Overview]]
   - [[Legacy Archive Attribute Coercion - Application of multiple coercions using one coercion rule]]
   - [[New Archive Attribute Coercion - Application of multiple coercions for one use case using multiple rules]]
-- [[De-identification Profiles supported for Coercions]]
 - [[Trim ISO 2022 Character Sets using Coercions]]
 - Use Cases
   - [[Anonymize objects on Retrieve]]
