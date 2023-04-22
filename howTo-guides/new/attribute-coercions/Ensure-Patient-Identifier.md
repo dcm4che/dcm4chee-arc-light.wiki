@@ -5,7 +5,7 @@ Content
 
 ## Overview
 
-Patient records in DCM4CHEE 5 are identified by a primary patient identifier. For instances wherein modalities store DICOM 
+Patient records in DCM4CHEE 5 are identified by a primary patient identifier. For cases wherein modalities store DICOM 
 objects to the archive without any `Patient ID (0010,0020)` DICOM attributes in it, users can configure following coercion 
 to coerce missing Patient ID using `Patient Name (0010,0010)` and hash value of `Study Instance UID (0020,000D)`. 
 
