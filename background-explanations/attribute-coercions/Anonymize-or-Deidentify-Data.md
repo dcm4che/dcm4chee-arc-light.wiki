@@ -12,6 +12,9 @@ A DICOM dataset coming in or going out of the archive may require anonymization 
 values, to allow DICOM data to be used for research or teaching purposes or to share with any third party systems.
 Anonymize or de-identify certain DICOM attributes with help of a _Anonymize Data_ coercion type.
 
+Anonymization or de-identification of DICOM dataset attribute values is done in conformance with [DICOM Part 15's 
+Attribute Confidentiality Profiles](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#chapter_E)
+
 Refer
 - [[Archive Coercions Basic Overview]] for general understanding on archive attribute coercions.
 
