@@ -22,6 +22,7 @@
   * [Background Explanations](./Background-Explanations)
     * [Archive Coercions Basic Overview](./Archive-Coercions-Basic-Overview) 
     * [Supplement Dataset Attributes from Device](./Supplement-Dataset-Attributes-from-Device) 
+    * [Merge or Nullify Dataset Attributes](./Merge-or-Nullify-Dataset-Attributes) 
     * [Different languages for Archive UI](./Different-languages-for-Archive-UI) 
   * [Integration with 3rd Party Softwares](./Integration-with-3rd-Party-Softwares)
     * [Connecting to Google Cloud Healthcare API](./Connecting-to-Google-Cloud-Healthcare-API)
