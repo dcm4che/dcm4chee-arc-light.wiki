@@ -1,7 +1,6 @@
 Content
 - [Overview](#overview)
-- [Coercion using New Archive Attribute Coercion](#coercion-using-new-archive-attribute-coercion)
-- [Coercion using Legacy Archive Attribute Coercion](#coercion-configuration-using-legacy-archive-attribute-coercion)
+- [Default configured Coercion](#default-configured-coercion)
 
 ## Overview
 
