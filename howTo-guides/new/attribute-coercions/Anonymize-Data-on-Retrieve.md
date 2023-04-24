@@ -25,7 +25,8 @@ although the former is recommended. See [Important Notes](https://github.com/dcm
 
 Test and verify anonymization of data on retrieving the objects from archive, using either :
 - [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) with [dcmdump](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmdump/README.md) tools.
-- Starting a second DCM4CHEE 5 archive and exporting objects from first archive to the second.
+- Starting a second DCM4CHEE 5 archive following [[Run minimum set of archive services on a single host]] and exporting 
+  DICOM objects from first archive to the second.
 
 Additionally, refer [Where to configure Archive Attribute Coercion rules](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Archive-Coercions-Basic-Overview#where-to-configure-archive-attribute-coercion-rules)
 
