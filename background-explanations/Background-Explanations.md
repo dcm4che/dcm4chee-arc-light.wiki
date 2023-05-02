@@ -2,8 +2,8 @@
 
 - [[Archive Coercions Basic Overview]]
 - [[Anonymize or Deidentify Data]]
-- [[Supplement Dataset Attributes from Device]]
 - [[Merge or Nullify Dataset Attributes]]
+- [[Supplement Dataset Attributes from Device]]
 
 ## Miscellaneous 
 

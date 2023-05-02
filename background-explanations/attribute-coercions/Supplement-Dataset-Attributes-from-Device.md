@@ -36,6 +36,9 @@ can be used to supplement DICOM attributes to :
 - outgoing (MWL) C-FIND requests from archive
 - incoming MPPS N-CREATE requests to archive
 
+See
+- [Important Notes](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Archive-Coercions-Basic-Overview#important-notes)
+
 ## Configurable fields on Archive Attribute Coercion rules
 
 Supplementing dataset attributes from device can be applied using either :

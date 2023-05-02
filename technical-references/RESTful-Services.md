@@ -219,6 +219,8 @@ proprietary DCM4CHEE Archive count entities in local archive REST services. Alte
 
 [Web Service Path](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dcmwebservicepath) : `/dcm4chee-arc/aets/{aet}/dimse/{findscp}`
 
+| Method | Append URL | Service Name |
+| --- | --- | --- | 
 | GET | /patients/count | [Count Patients  from external C-FIND SCP](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/FIND-RS/CountPatientsExternal) |
 | GET | /studies/count | [Count Studies  from external C-FIND SCP](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/FIND-RS/CountStudiesExternal) |
 | GET | /series/count | [Count Series  from external C-FIND SCP](https://petstore.swagger.io/index.html?url=https://dcm4che.github.io/dcm4chee-arc-light/swagger/openapi.json#/FIND-RS/CountSeriesExternal) |

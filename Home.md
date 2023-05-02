@@ -12,9 +12,10 @@ manual procedures.
 
 - [[HowTo Guides]] : Step-by-step guides covering key features and functionalities of DCM4CHEE Archive 5.
 
-- [[Technical References]] : Covers technical specifications and descriptions of DCM4CHEE Archive 5, together with conformance to
-[DICOM](https://www.dicomstandard.org/current) / [HL7](https://www.hl7.org) standards and [IHE](https://www.ihe.net/) 
-frameworks. 
+- [[Technical References]] : Covers technical specifications and descriptions of DCM4CHEE Archive 5, together with conformance to :
+  - [DICOM](https://www.dicomstandard.org/current) standard
+  - [HL7](https://www.hl7.org) standard
+  - [IHE](https://www.ihe.net/resources/technical_frameworks/) frameworks
 
 - [[Background Explanations]] : Clarification and discussions of key topics of DCM4CHEE Archive 5 oriented towards 
 understanding the workings of the archive.
@@ -22,7 +23,7 @@ understanding the workings of the archive.
 Additional Resources :
 - [[Integration with 3rd Party Softwares]] : Guides to integrate DCM4CHEE Archive 5 with other open source software products.
 
-Refer all of released versions of DCM4CHE Libraries and DCM4CHEE Archive 5 till date :
+Released versions of DCM4CHE Libraries and DCM4CHEE Archive 5 till date :
 - [DCM4CHE Library Releases](https://github.com/dcm4che/dcm4che/releases)
 - [DCM4CHEE Archive 5 Releases](https://github.com/dcm4che/dcm4chee-arc-light/releases)
 

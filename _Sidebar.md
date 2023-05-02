@@ -16,7 +16,7 @@
     * [DICOM Content Mapping Resources](./DICOM-Content-Mapping-Resources)
     * [IHE Integration Statement](./IHE-Integration-Statement)
     * [DICOM Conformance Statement](https://dcm4chee-arc-cs.readthedocs.io/en/latest/)
-    * [HL7 Conformance Statement](https://dcm4chee-arc-cs.readthedocs.io/en/latest/)
+    * [HL7 Conformance Statement](https://dcm4chee-arc-hl7cs.readthedocs.org)
     * [DCM4CHE DICOM Toolkit](https://github.com/dcm4che/dcm4che#utilities)
     * [Secure Archive Users and Roles](./Secure-Archive-Users-and-Roles)
   * [Background Explanations](./Background-Explanations)
