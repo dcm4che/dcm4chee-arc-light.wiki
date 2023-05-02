@@ -98,17 +98,11 @@ By default, there is no [MWL Worklist Label](https://dcm4chee-arc-cs.readthedocs
 configured on default HL7 application `*`, implying created MWL items are not bound to a particular MWL Worklist and are provided 
 by all Archive AEs with MWL SCP Transfer Capability.
 
-Optionally choose to configure specific Worklist Label on default (`*`) / specific HL7 application(s) of the archive.
-- Go to `Configuration -> Devices -> dcm4chee-arc -> Child Objects -> Network AEs`.
-- Use `Clone this Network AEs part` against `DCM4CHEE` from the list of application entities.
-- Rename `AE Title` and `Save`.
-- Go to `Configuration -> Devices -> dcm4chee-arc -> Extensions -> Device Extension -> Child Objects -> HL7 Application`.
-- Select the created / clone HL7 Application from the list.
-- Go to its `Extensions -> Archive HL7 Application -> Edit extension -> Attributes`.
-- Select the created / clone AE for `MWL Worklist Label` field and `Save`.
+Optionally choose to configure specific Worklist Label on default (`*`) / specific HL7 application(s) of the archive, 
+by configuring one or more [UI MWL Worklist Label(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/uiConfig.html#dcmuimwlworklistlabel).
 
-Note : The AE configured as `Destination MWL SCP` may be used to configure attribute coercions specific to MWL C-FIND requests
-received by this AE
+These configured UI MWL Worklist Labels can then be selected in [MWL Worklist Label](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveHL7Application.html#dcmmwlworklistlabel) 
+of the HL7 application.
 
 ### HL7 to MWL Mapping
 
