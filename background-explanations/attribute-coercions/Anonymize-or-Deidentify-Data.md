@@ -5,6 +5,7 @@ Content
 - [Applicability using Archive Attribute Coercion rules](#applicability-using-archive-attribute-coercion-rules)
 - [Configurable fields on Archive Attribute Coercion rules](#configurable-fields-on-archive-attribute-coercion-rules)
 - [Supported De-identification Profiles](#supported-de-identification-profiles)
+- [Supported De-identification Profiles](#supported-de-identification-profiles)
 
 ## Brief Description
 
@@ -58,11 +59,42 @@ Selecting one or more [Supported De-identification Profiles](#supported-de-ident
 See
 - [Important Notes](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Archive-Coercions-Basic-Overview#important-notes)
 
+## De-identification Action Codes
+
+Each de-identification profile or option protects or retains specific DICOM attributes in a dataset, based on specific
+de-identification action codes. 
+
+| Action Code | Meaning |
+| --- | --- |
+| D | replace with a non-zero length value that may be a dummy value and consistent with the Value Representation |
+| Z | replace with a zero length value, or a non-zero length value that may be a dummy value and consistent with the Value Representation |
+| X | remove the attribute value |
+| U | replace with a non-zero length UID that is internally consistent within a set of Instances |
+
+Action codes are applicable to both Sequence and non Sequence attributes. In the case of Sequences, the action is applicable 
+to the Sequence and all of its contents.
+
 ## Supported De-identification Profiles
 
 - [BasicApplicationConfidentialityProfile](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.2)
 - [RetainLongitudinalTemporalInformationFullDatesOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.6)
 - [RetainDeviceIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.8)
-- [RetainInstitutionIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.11)
+
+### [RetainInstitutionIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.11)
+
+If this option is used in the coercion i.e. `Attribute Coercion URI` is set as `deidentify:RetainInstitutionIdentityOption`, 
+following institution specific fields in incoming DICOM objects are retained in the DB.
+
+- `Institution Name (0008,0080)`
+- `Institution Code Sequence (0008,0082)`
+- `Institution Address (0008,0081)`
+- `Institutional Department Name (0008,1040)`
+- `Institutional Department Type Code Sequence (0008,1041)`
+
+To illustrate
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/attribute-coercions/anonymize/bg-exp/de-identification-profiles/retain-institution-identity.png)
+
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/attribute-coercions/anonymize/bg-exp/de-identification-profiles/retain-institution-identity.png)
+
 - [RetainUIDsOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.9)
 - `RetainPatientIDHashOption` ([proprietary to DCM4CHEE 5](https://github.com/dcm4che/dcm4chee-arc-light/issues/3696))
