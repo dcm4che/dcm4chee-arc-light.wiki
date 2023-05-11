@@ -77,8 +77,8 @@ to the Sequence and all of its contents.
 
 ## Supported De-identification Profiles
 
-### 1. [BasicApplicationConfidentialityProfile](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.2)
-### 2. [RetainLongitudinalTemporalInformationFullDatesOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.6)
+### 1. [Basic Application Confidentiality Profile](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.2)
+### 2. [Retain Longitudinal Temporal Information Full Dates Option](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.6)
 
 If this option is used in the coercion i.e. `Attribute Coercion URI` is set as `deidentify:RetainLongitudinalTemporalInformationFullDatesOption`,
 following _**date time**_ fields in incoming DICOM objects are retained in the DB.
@@ -124,7 +124,7 @@ following _**date time**_ fields in incoming DICOM objects are retained in the D
 - `Start Acquisition Date Time (0018,9516)`
 - `Verification Date Time (0040,A030)`
 
-### 3. [RetainDeviceIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.8)
+### 3. [Retain Device Identity Option](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.8)
 
 If this option is used in the coercion i.e. `Attribute Coercion URI` is set as `deidentify:RetainDeviceIdentityOption`,
 following _**device identity**_ specific fields in incoming DICOM objects are retained in the DB.
@@ -150,7 +150,7 @@ following _**device identity**_ specific fields in incoming DICOM objects are re
 - `Station Name (0008,1010)`
 - `Device UID (0018,1002)`
 
-### 4. [RetainInstitutionIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.11)
+### 4. [Retain Institution Identity Option](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.11)
 
 If this option is used in the coercion i.e. `Attribute Coercion URI` is set as `deidentify:RetainInstitutionIdentityOption`, 
 following _**institution identity**_ specific fields in incoming DICOM objects are retained in the DB.
@@ -161,7 +161,7 @@ following _**institution identity**_ specific fields in incoming DICOM objects a
 - `Institutional Department Name (0008,1040)`
 - `Institutional Department Type Code Sequence (0008,1041)`
 
-### 5. [RetainUIDsOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.9)
+### 5. [Retain UIDs Option](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.9)
 
 If this option is used in the coercion i.e. `Attribute Coercion URI` is set as `deidentify:RetainUIDsOption`,
 SOP Class & SOP Instance UIDs within following fields in incoming DICOM objects are retained in the DB.
@@ -169,7 +169,7 @@ SOP Class & SOP Instance UIDs within following fields in incoming DICOM objects 
 - `Referenced Performed Procedure Step Sequence (0008,1111)`
 - `Referenced Study Sequence (0008,1110)`
 
-### 6. `RetainPatientIDHashOption` ([proprietary to DCM4CHEE 5](https://github.com/dcm4che/dcm4chee-arc-light/issues/3696))
+### 6. `Retain Patient ID Hash Option` ([proprietary to DCM4CHEE 5](https://github.com/dcm4che/dcm4chee-arc-light/issues/3696))
 
 If this option is used in the coercion i.e. `Attribute Coercion URI` is set as `deidentify:RetainPatientIDHashOption`,
 _**patient identifier**_ values in incoming DICOM objects are hashed and are retained in the DB.
