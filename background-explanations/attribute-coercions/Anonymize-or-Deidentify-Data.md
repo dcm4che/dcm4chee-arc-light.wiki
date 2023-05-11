@@ -76,9 +76,9 @@ to the Sequence and all of its contents.
 
 ## Supported De-identification Profiles
 
-- [BasicApplicationConfidentialityProfile](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.2)
-- [RetainLongitudinalTemporalInformationFullDatesOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.6)
-- [RetainDeviceIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.8)
+### [BasicApplicationConfidentialityProfile](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.2)
+### [RetainLongitudinalTemporalInformationFullDatesOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.6)
+### [RetainDeviceIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.8)
 
 ### [RetainInstitutionIdentityOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.11)
 
@@ -91,10 +91,5 @@ following institution specific fields in incoming DICOM objects are retained in 
 - `Institutional Department Name (0008,1040)`
 - `Institutional Department Type Code Sequence (0008,1041)`
 
-To illustrate
-![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/attribute-coercions/anonymize/bg-exp/de-identification-profiles/retain-institution-identity.png)
-
-![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/attribute-coercions/anonymize/bg-exp/de-identification-profiles/retain-institution-identity.png)
-
-- [RetainUIDsOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.9)
-- `RetainPatientIDHashOption` ([proprietary to DCM4CHEE 5](https://github.com/dcm4che/dcm4chee-arc-light/issues/3696))
+### [RetainUIDsOption](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.9)
+### `RetainPatientIDHashOption` ([proprietary to DCM4CHEE 5](https://github.com/dcm4che/dcm4chee-arc-light/issues/3696))
