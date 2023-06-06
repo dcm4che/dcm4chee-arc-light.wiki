@@ -111,7 +111,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e SYSLOG_PROTOCOL=TLS \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.6.3-29.2
+               -d dcm4che/slapd-dcm4chee:2.6.3-30.0
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-openldap-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e SYSLOG_HOST=<elk-node>` - you have to replace
@@ -132,7 +132,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-               -d dcm4che/postgres-dcm4chee:14.5-29
+               -d dcm4che/postgres-dcm4chee:15.2-30
     ```
 
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-postgresql-server)
@@ -171,7 +171,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
-               -d dcm4che/keycloak:21.0.0
+               -d dcm4che/keycloak:21.0.2
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-keycloak-authentication-server)
     by
@@ -209,7 +209,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.29.2-secure
+               -d dcm4che/dcm4chee-arc-psql:5.30.0-secure
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
@@ -226,7 +226,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     the Archive Node. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
-    Keycloak docker image `dcm4che/keycloak:21.0.0` and newer creates an OIDC client for the Archive UI on first
+    Keycloak docker image `dcm4che/keycloak:21.0.2` and newer creates an OIDC client for the Archive UI on first
     startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
     [`UI_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#ui_client_id),
     [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host),
@@ -240,7 +240,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     Access to the [Wildfly Administration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting%20Wildfly%20Adminstration%20Console%20With%20Keycloak.html).
 
-    Keycloak docker image `dcm4che/keycloak:21.0.0` and newer creates also another OIDC client for the Wildfly Administration
+    Keycloak docker image `dcm4che/keycloak:21.0.2` and newer creates also another OIDC client for the Wildfly Administration
     Console on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
     [`WILDFLY_CONSOLE`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#wildfly_console),
     [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host) and
@@ -262,7 +262,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
    Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
    the URL.
 
-   Keycloak docker image `dcm4che/keycloak:21.0.0` and newer creates an OIDC client for OAuth2-Proxy for
+   Keycloak docker image `dcm4che/keycloak:21.0.2` and newer creates an OIDC client for OAuth2-Proxy for
    securing Kibana on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
    [`KIBANA_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_client_id),
    [`KIBANA_CLIENT_SECRET`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_client_secret) and
@@ -446,7 +446,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.3-29.2
+        image: dcm4che/slapd-dcm4chee:2.6.3-30.0
         logging:
           driver: gelf
           options:
@@ -459,7 +459,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
       db:
-        image: dcm4che/postgres-dcm4chee:14.5-29
+        image: dcm4che/postgres-dcm4chee:15.2-30
         logging:
           driver: gelf
           options:
@@ -493,7 +493,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       keycloak:
-        image: dcm4che/keycloak:21.0.0
+        image: dcm4che/keycloak:21.0.2
         logging:
           driver: gelf
           options:
@@ -542,7 +542,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
           OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /templates
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.29.2-secure
+        image: dcm4che/dcm4chee-arc-psql:5.30.0-secure
         logging:
           driver: gelf
           options:

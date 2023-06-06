@@ -30,7 +30,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host1-ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.3-29.2
+        image: dcm4che/slapd-dcm4chee:2.6.3-30.0
         logging:
           driver: json-file
           options:
@@ -69,7 +69,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:21.0.0
+        image: dcm4che/keycloak:21.0.2
         logging:
           driver: json-file
           options:
@@ -102,7 +102,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       db:
-        image: dcm4che/postgres-dcm4chee:14.5-29
+        image: dcm4che/postgres-dcm4chee:15.2-30
         logging:
           driver: json-file
           options:
@@ -115,7 +115,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.29.2-secure
+        image: dcm4che/dcm4chee-arc-psql:5.30.0-secure
         logging:
           driver: json-file
           options:
@@ -153,7 +153,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host2-ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.3-29.2
+        image: dcm4che/slapd-dcm4chee:2.6.3-30.0
         logging:
           driver: json-file
           options:
@@ -193,7 +193,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:21.0.0
+        image: dcm4che/keycloak:21.0.2
         logging:
           driver: json-file
           options:
@@ -225,7 +225,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       db:
-        image: dcm4che/postgres-dcm4chee:14.5-29
+        image: dcm4che/postgres-dcm4chee:15.2-30
         ports:
           - "5432:5432"
         env_file: docker-compose.env
@@ -234,7 +234,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.29.2-secure
+        image: dcm4che/dcm4chee-arc-psql:5.30.0-secure
         ports:
           - "8080:8080"
           - "8443:8443"

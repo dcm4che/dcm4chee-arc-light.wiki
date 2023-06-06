@@ -465,7 +465,7 @@ spec:
         kubernetes.io/hostname: <db-node>
       containers:
         - name: ldap
-          image: dcm4che/slapd-dcm4chee:2.6.2-27.0
+          image: dcm4che/slapd-dcm4chee:2.6.3-30.0
           env:
             - name: LDAP_URLS
               value: ldap:/// ldaps:///
@@ -564,7 +564,7 @@ spec:
         kubernetes.io/hostname: `<db-node>`
       containers:
         - name: db
-          image: dcm4che/postgres-dcm4chee:14.4-27
+          image: dcm4che/postgres-dcm4chee:15.2-30
           envFrom:
             - secretRef:
                 name: postgres-secret
@@ -1220,8 +1220,8 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     elasticsearch       1/1     1            1           133m    elasticsearch       elasticsearch:8.4.2                       app=elasticsearch
     logstash            1/1     1            1           130m    logstash            dcm4che/logstash-dcm4chee:8.4.2-15        app=logstash
     kibana              1/1     1            1           129m    kibana              kibana:8.4.2                              app=kibana
-    ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.2-27.0         app=ldap
-    db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:14.4-27         app=db
+    ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.3-30.0         app=ldap
+    db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:15.2-30         app=db
     keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:19.0.1                   app=keycloak
     mariadb             1/1     1            1           54m     mariadb             mariadb:10.7.3                            app=mariadb
     kibana-oauth2proxy  1/1     1            1           9m56s   kibana-oauth2proxy  dcm4che/oauth2-proxy:7.3.0                app=kibana-oauth2proxy
