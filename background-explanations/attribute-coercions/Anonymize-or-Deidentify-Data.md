@@ -80,8 +80,9 @@ to the Sequence and all of its contents.
 ### 1. [Basic Application Confidentiality Profile](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.2)
 ### 2. [Retain Longitudinal Temporal Information Full Dates Option](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.6)
 
-If this option is used in the coercion i.e. `Attribute Coercion URI` is set as `deidentify:RetainLongitudinalTemporalInformationFullDatesOption`,
-following _**date time**_ fields in incoming DICOM objects are retained in the DB.
+If this option is used in the coercion i.e. [Attribute Coercion URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmuri) 
+is set as `deidentify:RetainLongitudinalTemporalInformationFullDatesOption`, following _**date time**_ fields in incoming 
+DICOM objects are retained in the DB.
 
 - `Curve Date (0008,0025)`
 - `Curve Time (0008,0035)`
@@ -126,8 +127,9 @@ following _**date time**_ fields in incoming DICOM objects are retained in the D
 
 ### 3. [Retain Device Identity Option](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.8)
 
-If this option is used in the coercion i.e. `Attribute Coercion URI` is set as `deidentify:RetainDeviceIdentityOption`,
-following _**device identity**_ specific fields in incoming DICOM objects are retained in the DB.
+If this option is used in the coercion i.e. [Attribute Coercion URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmuri) 
+is set as `deidentify:RetainDeviceIdentityOption`, following _**device identity**_ specific fields in incoming DICOM 
+objects are retained in the DB.
 
 - `Cassette ID (0018,1007)`
 - `Gantry ID (0018,1008)`
@@ -152,8 +154,9 @@ following _**device identity**_ specific fields in incoming DICOM objects are re
 
 ### 4. [Retain Institution Identity Option](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.11)
 
-If this option is used in the coercion i.e. `Attribute Coercion URI` is set as `deidentify:RetainInstitutionIdentityOption`, 
-following _**institution identity**_ specific fields in incoming DICOM objects are retained in the DB.
+If this option is used in the coercion i.e. [Attribute Coercion URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmuri) 
+is set as `deidentify:RetainInstitutionIdentityOption`, following _**institution identity**_ specific fields in incoming 
+DICOM objects are retained in the DB.
 
 - `Institution Name (0008,0080)`
 - `Institution Code Sequence (0008,0082)`
@@ -163,16 +166,18 @@ following _**institution identity**_ specific fields in incoming DICOM objects a
 
 ### 5. [Retain UIDs Option](https://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_E.3.9)
 
-If this option is used in the coercion i.e. `Attribute Coercion URI` is set as `deidentify:RetainUIDsOption`,
-SOP Class & SOP Instance UIDs within following fields in incoming DICOM objects are retained in the DB.
+If this option is used in the coercion i.e. [Attribute Coercion URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmuri) 
+is set as `deidentify:RetainUIDsOption`, SOP Class & SOP Instance UIDs within following fields in incoming DICOM objects 
+are retained in the DB.
 
 - `Referenced Performed Procedure Step Sequence (0008,1111)`
 - `Referenced Study Sequence (0008,1110)`
 
 ### 6. `Retain Patient ID Hash Option` ([proprietary to DCM4CHEE 5](https://github.com/dcm4che/dcm4chee-arc-light/issues/3696))
 
-If this option is used in the coercion i.e. `Attribute Coercion URI` is set as `deidentify:RetainPatientIDHashOption`,
-_**patient identifier**_ values in incoming DICOM objects are hashed and are retained in the DB.
+If this option is used in the coercion i.e. [Attribute Coercion URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html#dcmuri) 
+is set as `deidentify:RetainPatientIDHashOption`, _**patient identifier**_ values in incoming DICOM objects are hashed 
+and are retained in the DB.
 
 - `Patient ID (0010,0020)`
 - `Issuer of Patient ID (0010,0021)`
