@@ -27,7 +27,7 @@ you still have to open an [issue in dcm4chee-arc-light](https://github.com/dcm4c
 
 ## Steps to add new language for archive UI
 
-### Language already supported in [Supported Languages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Different-languages-for-Archive-UI/#supported-languages)
+### Available [Supported Languages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Different-languages-for-Archive-UI/#supported-languages)
 
 - Start secured version of archive (secured UI OR secured UI + secured REST). Refer [Run secured archive services on a single host](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Run-secured-archive-services-on-a-single-host)
 - Login with `root` user credentials, alternatively with a user having `root` role.
@@ -108,7 +108,7 @@ various configuration entities of the archive.
     in the [schema folder](https://github.com/dcm4che/dcm4chee-arc-lang/tree/master/src/main/webapp/assets/schema) and 
     add all the translated configuration schemas in here. 
 - The project developers shall also add support for the new language locale code by adding it in the UI languages' list.
-- With subsequent next released version of archive, you can start using your language for the UI by 
+- With subsequent next released version of archive, you can start using your language for the UI by [Available Supported Languages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Different-languages-for-Archive-UI#available-supported-languages) 
 
 ## References
 
