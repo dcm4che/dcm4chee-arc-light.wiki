@@ -1,3 +1,7 @@
+- [Overview](#overview)
+- [Supported Languages](#supported-languages)
+- [Steps to add new language for archive UI](#steps-to-add-new-language-for-archive-ui)
+
 ## Overview
 
 This page briefly describes how one can internationalize archive UI in a language other than English. The whole text
@@ -5,8 +9,8 @@ content of archive UI is broadly divided in two parts :
 - Text for UI different components and pages
 - Various [[Configurations]] schemas in the archive
 
-Currently, the archive UI can be configured in a different language only for the secured version of archive. Supporting
-it for the unsecured version of archive is [not implemented yet](https://github.com/dcm4che/dcm4chee-arc-light/issues/2293).
+**_Currently, the archive UI can be configured in a different language only for the secured version of archive. Supporting
+it for the unsecured version of archive is [not implemented yet](https://github.com/dcm4che/dcm4chee-arc-light/issues/2293)._**
 
 Apart from the language specific changes that you do in [dcm4chee-arc-lang](https://github.com/dcm4che/dcm4chee-arc-lang),
 you still have to open an [issue in dcm4chee-arc-light](https://github.com/dcm4che/dcm4chee-arc-light/iisues) to support your
@@ -27,9 +31,11 @@ you still have to open an [issue in dcm4chee-arc-light](https://github.com/dcm4c
 
 ## Steps to add new language for archive UI
 
-### Available [Supported Languages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Different-languages-for-Archive-UI/#supported-languages)
+### Available [Supported Languages](#supported-languages)
 
-- Start secured version of archive (secured UI OR secured UI + secured REST). Refer [Run secured archive services on a single host](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Run-secured-archive-services-on-a-single-host)
+To use archive UI using one of the [Supported Languages](#supported-languages), build and configure the archive using 
+following steps :
+- Start **_secured version of archive_** (secured UI OR secured UI + secured REST). Refer [Run secured archive services on a single host](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Run-secured-archive-services-on-a-single-host)
 - Login with `root` user credentials, alternatively with a user having `root` role.
 - Configure one or more non-English languages in your UI configuration by adding a language configuration, as shown below
 
@@ -51,9 +57,15 @@ you still have to open an [issue in dcm4chee-arc-light](https://github.com/dcm4c
 
 ### Language not available in [Supported Languages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Different-languages-for-Archive-UI/#supported-languages)
 
-#### UI Components' specific Resources
+To use archive UI using a language not part of [Supported Languages](#supported-languages), provide translations for
+- Text for UI different components and pages
+- Various [[Configurations]] schemas in the archive
 
-A key/value map in JSON format used by the UI for labeling UI components.
+as described below.
+
+#### UI Components' specific resources
+
+UI Components' specific resources are present as a key/value map in JSON format used by the UI for labeling UI components.
 
 - Copy / clone English version of UI specific texts using [en.json](https://github.com/dcm4che/dcm4chee-arc-lang/blob/master/src/main/webapp/assets/locale/en.json) 
   on your local machine and rename it to code specific to your locale. 
@@ -64,8 +76,8 @@ A key/value map in JSON format used by the UI for labeling UI components.
 
 #### Archive Configuration Schemas
 
-Various JSON Schema files, specifying the `name`, `type`, `description`, `default value` of configuration attributes of 
-various configuration entities of the archive.
+Archive configuration schemas are various JSON Schema files, specifying the `name`, `type`, `description`, `default value` 
+of configuration attributes of various configuration entities of the archive.
 
 - Copy / clone English version of configuration schemas, either using
   - [json files](https://github.com/dcm4che/dcm4chee-arc-lang/tree/master/src/main/webapp/assets/schema) 
@@ -80,7 +92,7 @@ various configuration entities of the archive.
   - `Arbitrary/Meaningful name of the Archive Attribute Coercion` 
     
     in `archiveAttributeCoercion.cn:Name|Arbitrary/Meaningful name of the Archive Attribute Coercion`
-- If you have cloned json files, provide translations for `title` and `description` 
+- If you have cloned json files, provide translations _**only**_ for `title` and `description` 
   eg. In [archiveAttributeCoercion.schema.json](https://github.com/dcm4che/dcm4chee-arc-lang/blob/master/src/main/webapp/assets/schema/archiveAttributeCoercion.schema.json),
   translate
   - `Name`
@@ -97,7 +109,7 @@ various configuration entities of the archive.
     }
     ````
 
-#### Supporting new language UI languages' list 
+#### Supporting new language in UI languages' list 
 
 - Once you have prepared the UI components specific texts in your locale json file and properties / json configuration 
   schemas, create an issue / pull request in [Archive UI's language project - dcm4chee-arc-lang](https://github.com/dcm4che/dcm4chee-arc-lang)
@@ -107,8 +119,9 @@ various configuration entities of the archive.
   - For your language specific configuration schemas, create your locale code specific folder eg. `pt` (for Portuguese) 
     in the [schema folder](https://github.com/dcm4che/dcm4chee-arc-lang/tree/master/src/main/webapp/assets/schema) and 
     add all the translated configuration schemas in here. 
-- The project developers shall also add support for the new language locale code by adding it in the UI languages' list.
-- With subsequent next released version of archive, you can start using your language for the UI by [Available Supported Languages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Different-languages-for-Archive-UI#available-supported-languages) 
+- The project developers shall also add support for the new language locale code by adding it in the [UI languages' list](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-ui2/src/app/constants/globalvar.ts#L465-L521).
+- With subsequent next released version of archive, you can start using your language for the UI by following steps 
+  mentioned in [Available Supported Languages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Different-languages-for-Archive-UI#available-supported-languages) 
 
 ## References
 
