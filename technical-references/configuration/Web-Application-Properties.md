@@ -3,6 +3,7 @@
   * [_WADO / QIDO_ [Exporter](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html) used in [[Pre fetch of WADO objects]] feature.](#-wado---qido---exporter--https---dcm4chee-arc-csreadthedocsio-en-latest-networking-config-exporterhtml--used-in---pre-fetch-of-wado-objects---feature)
   * [DICOM to UPS [Exporter](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html) / [[FHIR HL7 PDQ Service]]](#dicom-to-ups--exporter--https---dcm4chee-arc-csreadthedocsio-en-latest-networking-config-exporterhtml------fhir-hl7-pdq-service--)
   * [Archive as STOW client in [[STOW RS Exporter]]](#archive-as-stow-client-in---stow-rs-exporter--)
+  * [RESTful Forward Rules](#restful-forward-ruleshttpsdcm4chee-arc-csreadthedocsioenlatestnetworkingconfigrsforwardrulehtml)
   * [[[Invoke Image Display]] with [[Weasis Viewer Integration]]](#--invoke-image-display---with---weasis-viewer-integration--)
   * [CD Import feature in professional version of archive](#cd-import-feature-in-professional-version-of-archive)
 
@@ -41,6 +42,13 @@ depending upon where each of these web applications get used in the archive.
 | `chunked` | `true`<br>`false` | `false` | Indicates to send STOW-RS requests in chunked transfer mode |
 | `transfer-syntax` | eg. `JPEGLosslessSV1` | | Comma separated list of Transfer Syntax identified by its UID or keyword acceptable by the STOW-RS service. If absent or if the Transfer Syntax of object stored at archive matches with one of the configured values, send the object in the Transfer Syntax as it is stored at the archive. Otherwise send the object decompressed to Explicit VR Little Endian. If the specified list does not include Explicit VR Little Endian, but Implicit VR Little Endian, the objects will be send decompressed to Implicit VR Little Endian. |
 | `concurrency` | | `1` | Specifies maximal number of concurrently invoked STOW-RS requests. |
+
+### [RESTful Forward Rules](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/rsForwardRule.html)
+
+| Properties | Configurable values | Default | Notes |
+| --- | --- | --- | --- |
+| `allow-any-hostname` | `true`<br>`false` | `false` | If HTTPS is used you may set this property to `true` to accept server certificates which does not match the actual host name of the server. |
+| `disable-trust-manager` | `true`<br>`false` | `false` | If HTTPS is used you may set this property to `true` to do not need to configure a truststore for verifying the server certificate |
 
 ### [[Invoke Image Display]] with [[Weasis Viewer Integration]]
 
