@@ -141,7 +141,7 @@ configurations' - `DocumentEntry.includeAnatomicRegionCodes` is set to `true`.
 | [ICA](http://snomed.info/id/86117002) | `("86117002", "SCT", null, "Internal carotid artery")` |
 | [INTILIACA](http://snomed.info/id/90024005) | `("90024005", "SCT", null, "Internal iliac artery")` |
 | [INTJUGULARV](http://snomed.info/id/12123001) | `("12123001", "SCT", null, "Internal jugular vein")` |
-| [INTMAMMARYA](http://snomed.info/id/86117002) | `("86117002", "SCT", null, "Internal mammary artery")` |
+| [INTMAMMARYA](http://snomed.info/id/86117002) | `("69327007", "SCT", null, "Internal mammary artery")` |
 | [INTRACRANIAL](http://snomed.info/id/1101003) | `("1101003", "SCT", null, "Intracranial")` |
 | [JAW](http://snomed.info/id/661005) | `("661005", "SCT", null, "Jaw region")` |
 | [JEJUNUM](http://snomed.info/id/21306003) | `("21306003", "SCT", null, "Jejunum")` |
