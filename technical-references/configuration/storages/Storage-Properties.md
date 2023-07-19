@@ -14,7 +14,11 @@ specific storage.
 
 ## Storage Properties Configurations based on Storage Type
 
-### Filesystem Storage
+### Filesystem Storage 
+
+Note : These filesystem storage properties are available only until archive version 5.30.0. Version 5.31.0 onwards, the 
+[storage properties are replaced by individual fields on the storage descriptor](https://github.com/dcm4che/dcm4chee-arc-light/issues/4128) 
+itself.
 
 This is the most commonly used type of storage system used in archive's default configuration used for storing DICOM objects. 
 
