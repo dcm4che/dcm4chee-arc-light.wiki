@@ -41,21 +41,28 @@ $ mkdir /tmp/backup
 $ docker run --name prev-ldap --rm -d \
    -e LDAP_ROOTPASS=secret \
    -e LDAP_CONFIGPASS=secret \
-   -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
-   -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
+   -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \ # Note 1
+   -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
    dcm4che/slapd-dcm4chee:2.6.3-30.0
 $ docker exec prev-ldap export-data > /tmp/backup/data.ldif
 $ docker exec prev-ldap export-users > /tmp/backup/users.ldif
-$ docker exec prev-ldap export-realm-management > /tmp/backup/realm-management.ldif # Note 1
+$ docker exec prev-ldap export-realm-management > /tmp/backup/realm-management.ldif # Note 2
 $ docker exec prev-ldap export-account > /tmp/backup/account.ldif
 $ docker stop prev-ldap
 ```
-_Note 1:_
-Caused by a typo, you have to invoke
-```
-$ docker exec prev-ldap export-realm-managment > /tmp/backup/realm-management.ldif
-```
-on exporting from 2.4.44-Y.Y versions!
+- _Note 1:_
+  You have to mount different directories on exporting from 2.4.44-Y.Y versions:
+  ```
+     -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
+     -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
+     dcm4che/slapd-dcm4chee:2.4.44-19.0
+  ```
+- _Note 2:_
+  Caused by a typo, you have to invoke
+  ```
+  $ docker exec prev-ldap export-realm-managment > /tmp/backup/realm-management.ldif
+  ```
+  on exporting from 2.4.44-Y.Y versions!
 
 ### Restore LDAP configuration data from backup (required for upgrading from 2.4.44-Y.Y versions)
 Purge the host directories containing the LDAP database and the OpenLDAP server configuration of previous version. E.g.:
