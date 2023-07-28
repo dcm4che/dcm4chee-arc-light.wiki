@@ -324,7 +324,7 @@ $ docker exec slapd-container-name init-ui-config
 
 ## Upgrading PostgreSQL major version
 Not needed for upgrading from a PostgreSQL version with equal major version, e.g. from `14.2-26` to `14.4-27`.
-s. [PostgreSQL Documentation, Upgrading a PostgreSQL Cluster](https://www.postgresql.org/docs/13/upgrading.html)
+s. [PostgreSQL Documentation, Upgrading a PostgreSQL Cluster](https://www.postgresql.org/docs/15/upgrading.html)
 
 ## Run new version of PostgreSQL Server
 Run new version of PostgreSQL Server, mounting the same host directories as used with
