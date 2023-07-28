@@ -133,7 +133,7 @@ modifying entry "cn={7}dcm4chee-archive-ui,cn=schema,cn=config"
 ### Update LDAP configuration
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
-Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
+Network Application Entities or by configuring multiple Archive Devices - then applying the provided update scripts
 should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.28.0 to 5.30.0,
 apply the update scripts for the previous versions, e.g.:
 ```
@@ -154,9 +154,9 @@ $ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name updat
 ...
 $ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.30.0
 ```
-for each added Network Application Entity of the Archive Device
+for each added Network Application Entity of the Archive Device.
 
-If you have added additional Archive Device devices, you have to additionally apply
+If you have added additional Archive Devices, you have to additionally apply
 ```
 $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e ARCHIVE_AET=<aet-of-additional-archive> \
@@ -193,6 +193,7 @@ $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e AE_TITLE_WORKLIST=<worklist-aet-of-additional-archive> \
               slapd-container-name update-data 5.30.0
 ```
+for each added Archive Device.
 
 And if you have added additional Network Application Entities to the additional Archive Device, you have to additionally apply
 ```
