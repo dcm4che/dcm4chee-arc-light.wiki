@@ -97,16 +97,15 @@ adding new entry "cn=query-clients,ou=realm-management,dc=dcm4che,dc=org"
 Stop the container by `CTRL+C`.
 
 ### Run new version of OpenLDAP Server
-Run new version of OpenLDAP Server, mounting the same host directories as used with
-the previous version. Take care to pass the hostname or IP address of the Archive by
-Environment Variable [ARCHIVE_HOST](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#archive_host),
-which is required for the new Study page, which depends on configured [Web Applications](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html),
-referring `http(s)` [Network Connections](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html),
-which _Hostname_ must match the actual hostname or IP address of the Archive and not `localhost`!
+Run new version of OpenLDAP Server, mounting the same host directories and also set the same
+[Envirionment Variables](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#environment-variables) as used running
+the previous version.
 E.g.:
 ```
 $ docker run --network=dcm4chee_default --name ldap \
            -p 389:389 \
+           -e ARCHIVE_DEVICE_NAME=<archive-device-name> \
+           -e ARCHIVE_AET=<archive-aet> \
            -e ARCHIVE_HOST=<archive-host> \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
@@ -147,6 +146,68 @@ $ docker exec slapd-container-name update-data 5.30.0
 adding entry "cn=dicom-tls,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
+
+If you have added additional Network Application Entities to the Archive Device, you have to additionally apply
+```
+$ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.29.0
+$ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.29.1
+...
+$ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.30.0
+```
+for each added Network Application Entity of the Archive Device
+
+If you have added additional Archive Device devices, you have to additionally apply
+```
+$ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
+              -e ARCHIVE_AET=<aet-of-additional-archive> \
+              -e ARCHIVE_HOST=<host-of-additional-archive> \
+              -e AE_TITLE_IOCM_REGULAR_USE=<iocm-regular-use-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_QUALITY=<iocm-quality-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_PAT_SAFETY=<iocm-pat-safety-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_WRONG_MWL=<iocm-wrong-mwl-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_EXPIRED=<iocm-expired-aet-of-additional-archive> \
+              -e AE_TITLE_AS_RECEIVED=<as-received-aet-of-additional-archive> \
+              -e AE_TITLE_WORKLIST=<worklist-aet-of-additional-archive> \
+              slapd-container-name update-data 5.29.0
+$ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
+              -e ARCHIVE_AET=<aet-of-additional-archive> \
+              -e ARCHIVE_HOST=<host-of-additional-archive> \
+              -e AE_TITLE_IOCM_REGULAR_USE=<iocm-regular-use-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_QUALITY=<iocm-quality-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_PAT_SAFETY=<iocm-pat-safety-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_WRONG_MWL=<iocm-wrong-mwl-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_EXPIRED=<iocm-expired-aet-of-additional-archive> \
+              -e AE_TITLE_AS_RECEIVED=<as-received-aet-of-additional-archive> \
+              -e AE_TITLE_WORKLIST=<worklist-aet-of-additional-archive> \
+              slapd-container-name update-data 5.29.1
+...
+$ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
+              -e ARCHIVE_AET=<aet-of-additional-archive> \
+              -e ARCHIVE_HOST=<host-of-additional-archive> \
+              -e AE_TITLE_IOCM_REGULAR_USE=<iocm-regular-use-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_QUALITY=<iocm-quality-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_PAT_SAFETY=<iocm-pat-safety-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_WRONG_MWL=<iocm-wrong-mwl-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_EXPIRED=<iocm-expired-aet-of-additional-archive> \
+              -e AE_TITLE_AS_RECEIVED=<as-received-aet-of-additional-archive> \
+              -e AE_TITLE_WORKLIST=<worklist-aet-of-additional-archive> \
+              slapd-container-name update-data 5.30.0
+```
+
+And if you have added additional Network Application Entities to the additional Archive Device, you have to additionally apply
+```
+$ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
+              -e ARCHIVE_AET=<additional-aet-of-additional-archive> \
+              slapd-container-name update-comp DCM4CHEE 5.29.0
+$ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
+              -e ARCHIVE_AET=<additional-aet-of-additional-archive> \
+              slapd-container-name update-comp DCM4CHEE 5.29.1
+...
+$ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
+              -e ARCHIVE_AET=<additional-aet-of-additional-archive> \
+              slapd-container-name update-comp DCM4CHEE 5.30.0
+```
+for each added Network Application Entity of the additional Archive Device.
 
 Since v5.6.0, user names and passwords for the secured version are stored in LDAP. For upgrading from
 previous versions than v5.6.0 one may import default user/passwords `user/user` and `admin/admin` by
