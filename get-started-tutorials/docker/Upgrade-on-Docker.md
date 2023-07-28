@@ -107,8 +107,6 @@ $ docker run --network=dcm4chee_default --name ldap \
            -e ARCHIVE_DEVICE_NAME=<archive-device-name> \
            -e ARCHIVE_AET=<archive-aet> \
            -e ARCHIVE_HOST=<archive-host> \
-           -v /etc/localtime:/etc/localtime:ro \
-           -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
            -d dcm4che/slapd-dcm4chee:2.6.3-30.0
