@@ -140,7 +140,7 @@ apply the update scripts for the previous versions, e.g.:
 $ docker exec slapd-container-name update-data 5.29.0
 $ docker exec slapd-container-name update-data 5.29.1
 ```
-before one can update the LDAP configuration the current version by:
+before one can update the LDAP configuration to the current version by:
 ```console
 $ docker exec slapd-container-name update-data 5.30.0
 adding entry "cn=dicom-tls,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
@@ -151,7 +151,6 @@ If you have added additional Network Application Entities to the Archive Device,
 ```
 $ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.29.0
 $ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.29.1
-...
 $ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.30.0
 ```
 for each added Network Application Entity of the Archive Device.
@@ -180,7 +179,6 @@ $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e AE_TITLE_AS_RECEIVED=<as-received-aet-of-additional-archive> \
               -e AE_TITLE_WORKLIST=<worklist-aet-of-additional-archive> \
               slapd-container-name update-data 5.29.1
-...
 $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e ARCHIVE_AET=<aet-of-additional-archive> \
               -e ARCHIVE_HOST=<host-of-additional-archive> \
@@ -203,7 +201,6 @@ $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
 $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e ARCHIVE_AET=<additional-aet-of-additional-archive> \
               slapd-container-name update-comp DCM4CHEE 5.29.1
-...
 $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e ARCHIVE_AET=<additional-aet-of-additional-archive> \
               slapd-container-name update-comp DCM4CHEE 5.30.0
