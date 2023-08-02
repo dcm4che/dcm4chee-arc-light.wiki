@@ -210,6 +210,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
+               -e AUTH_SERVER_URL=https://keycloak:8843 \
                -e UI_AUTH_SERVER_URL=https://<docker-host>:8843 \
                -e WILDFLY_WAIT_FOR="ldap:389 db:5432 keycloak:8843" \
                -v /etc/localtime:/etc/localtime:ro \
@@ -219,6 +220,8 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     only by
+    - `-e AUTH_SERVER_URL=https://keycloak:8843` - ensures, that the archive connects to the keycloak container via
+      the bridge network using the right port, specified by keycloak container `-e KC_HTTPS_PORT=8843`,
     - `-e UI_AUTH_SERVER_URL=https://<docker-host>:8843` - you have to replace _\<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
     - `-d dcm4che/dcm4chee-arc-psql:5.30.0-secure` - to select the Docker image for the Archive with secured UI and
@@ -499,6 +502,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           POSTGRES_DB: pacsdb
           POSTGRES_USER: pacs
           POSTGRES_PASSWORD: pacs
+          AUTH_SERVER_URL: https://keycloak:8843
           UI_AUTH_SERVER_URL: https://<docker-host>:8843
           WILDFLY_CHOWN: /storage
           WILDFLY_WAIT_FOR: ldap:389 db:5432 keycloak:8843
