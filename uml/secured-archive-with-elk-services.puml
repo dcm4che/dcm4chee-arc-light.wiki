@@ -2,14 +2,15 @@
 node "Docker Host" {
 [Archive] --> [PostgreSQL]
 [Archive] --> [OpenLDAP]
-[Archive] <-> [Keycloak]
+[Archive] -> [Keycloak]
 [Archive] --> [Logstash]
 [Keycloak] --> [OpenLDAP]
+[MariaDB] <- [Keycloak]
 [Keycloak] --> [Logstash]
-[Keycloak] <--> [OAuth2\nProxy]
+[Keycloak] <-- [OAuth2\nProxy]
 [OAuth2\nProxy] --> [Kibana]
 [Logstash] --> [Elasticsearch]
-[Kibana] --> [Elasticsearch]
+[Kibana] -> [Elasticsearch]
 }
 
 () "HTTP(s)" as HTTP1

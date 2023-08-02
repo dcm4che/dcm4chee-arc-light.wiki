@@ -2,8 +2,9 @@
 node "Docker Host" {
 [Archive] --> [PostgreSQL]
 [Archive] --> [OpenLDAP]
-[Archive] <-> [Keycloak]
+[Archive] -> [Keycloak]
 [Keycloak] --> [OpenLDAP]
+[Keycloak] --> [MariaDB]
 }
 () "HTTP(s)" as HTTP1
 () "HTTP(s)" as HTTP2

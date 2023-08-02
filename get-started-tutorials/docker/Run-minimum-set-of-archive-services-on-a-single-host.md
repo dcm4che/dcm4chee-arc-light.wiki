@@ -171,7 +171,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     the Archive application will fail to connect to the LDAP Server or will not find its configuration in the
     LDAP directory. 
 
-    `-e WILDFLY_WAIT_FOR="ldap:389 db:5432"` delays the start of WildFly until OpenLDAP slapd and the PostgreSQL
+    `-e WILDFLY_WAIT_FOR="ldap:389 db:5432"` delays the start of WildFly until OpenLDAP slapd and the PostgreSQL server
     are listening on the specified ports, which prevents error on restart of all containers caused by failures to
     connect to LDAP and PostgreSQL by the Archive application, before OpenLDAP slapd and PostgreSQL are ready to
     accept connections.

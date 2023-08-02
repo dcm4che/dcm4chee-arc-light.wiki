@@ -27,7 +27,47 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
 2. ##### Start OpenLDAP Server as described in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server).
 
-3. ##### Start Keycloak Authentication Server
+3. ##### Start MariaDB Server used by Keycloak Authentication Server
+
+    Launch a container providing Maria DB Server into the created network, e.g:
+    ```
+    $ docker run --network=dcm4chee_network --name mariadb \
+               -p 3306:3306 \
+               -e MYSQL_ROOT_PASSWORD=secret \
+               -e MYSQL_DATABASE=keycloak \
+               -e MYSQL_USER=keycloak \
+               -e MYSQL_PASSWORD=keycloak \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
+               -v /var/local/dcm4chee-arc/mysql:/var/lib/mysql \
+               -d mariadb:10.11.4
+   ```
+
+   Publishing MariaDB Server port `3306` from the container to the host by `-p 3306:3306` enables to access the
+   MariaDB Server also by external MariaDB/MySQL clients. It is not required for running Keycloak, because the
+   Keycloak container connects the Server port of the MariaDB Server container over the created bridge network.
+
+    ```
+    -e MYSQL_ROOT_PASSWORD=secret
+    -e MYSQL_DATABASE=keycloak \
+    -e MYSQL_USER=keycloak \
+    -e MYSQL_PASSWORD=keycloak \
+    ```
+   set the password of the MariaDB `root` superuser account, the name of the database, a user and its password.
+
+   See further available [environment variables of the MariaDB container](https://github.com/docker-library/docs/tree/master/mariadb#environment-variables).
+
+   Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
+   host timezone inside the container. Otherwise, the container timezone is UTC. **Attention:** If there is no
+   `/etc/timezone` on your host, you have to create one (e.g.: `$ echo "Europe/Vienna" > /etc/timezone`) before
+   launching the container, otherwise the container will not start.
+
+   Bind mount `-v /var/local/dcm4chee-arc/mysql:/var/lib/mysql` takes care to store the database in the
+   specified host directory. It is initialized on first container start-up if it is not already present in the
+   specified host directory. That ensures that the data does not get lost on deletion and re-creation of the
+   MariaDB Server container.
+
+4. ##### Start Keycloak Authentication Server
 
     Launch a container providing preconfigured Keycloak Authentication Server into the created network, e.g:
     ```
@@ -37,10 +77,15 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e KC_HOSTNAME=<docker-host> \
                -e KEYCLOAK_ADMIN=admin \
                -e KEYCLOAK_ADMIN_PASSWORD=changeit \
+               -e KC_DB: mariadb
+               -e KC_DB_URL_DATABASE: keycloak
+               -e KC_DB_URL_HOST: mariadb
+               -e KC_DB_USERNAME: keycloak
+               -e KC_DB_PASSWORD: keycloak
                -e KC_LOG=file \
                -e KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN=true \
                -e ARCHIVE_HOST=<docker-host> \
-               -e KEYCLOAK_WAIT_FOR=ldap:389 \
+               -e KEYCLOAK_WAIT_FOR=ldap:389 mariadb:3306 \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
@@ -65,11 +110,6 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     specifies the public host name of the Keycloak server.
 
     ```
-    -e KC_HTTP_RELATIVE_PATH=/auth \
-    ```
-    specifies the path to '/auth' for serving resources, matching the context path of previous Wildfly based Keycloak Server.
-
-    ```
     -e KEYCLOAK_ADMIN=admin \
     -e KEYCLOAK_ADMIN_PASSWORD=changeit \
     ```
@@ -77,6 +117,18 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     realm at `https://${KC_HOSTNAME}:${KC_HTTPS_PORT}[/${KC_HTTP_RELATIVE_PATH}]`. Once the first user with
     administrative rights exists, you may use the UI to change the password or create additional admin users
     and/or delete that initial admin user.
+
+    ```
+    -e KC_DB: mariadb
+    -e KC_DB_URL_DATABASE: keycloak
+    -e KC_DB_URL_HOST: mariadb
+    -e KC_DB_USERNAME: keycloak
+    -e KC_DB_PASSWORD: keycloak
+    ```
+    specifies the database vendor, name, host, user name and password of the database used by Keycloak.
+    `KC_DB_URL_DATABASE`, `KC_DB_USERNAME` and `KC_DB_PASSWORD` have to match with the values set for
+    `MYSQL_DATABASE`, `MYSQL_USER` and `MYSQL_PASSWORD` on launching the MariaDB Server container, and
+    `KC_DB_URL_HOST` have to match with its container name.
 
     ```
     KC_LOG=file
@@ -99,9 +151,9 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     and the Wildfly Administration Console of the archive initialized on first startup. You have to replace
     _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
-    `-e KEYCLOAK_WAIT_FOR=ldap:389` delays the start of Keycloak until OpenLDAP is listening on the specified port,
-    which prevents error on restart of all containers caused by failures to connect LDAP by Keycloak, before
-    OpenLDAP slapd is ready to accept connections.
+    `-e KEYCLOAK_WAIT_FOR=ldap:389 mariadb:3306` delays the start of Keycloak until OpenLDAP slapd and MariaDB server
+    is listening on the specified ports, which prevents error on restart of all containers caused by failures to
+    connect LDAP by Keycloak, before OpenLDAP slapd and MariaDB server is ready to accept connections.
 
     For further available environment variables of the Keycloak container see
     https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables.
@@ -111,10 +163,8 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     `/etc/timezone` on your host, you have to create one (e.g.: `$ echo "Europe/Vienna" > /etc/timezone`) before
     launching the container, otherwise the container will not start.
     
-    Bind mount `-v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data` takes care to store the Keycloak server
-    configuration in the specified host directory. It is initialized on first container start-up if it is not already
-    present in the specified host directory. That ensures that the data does not get lost on deletion and re-creation
-    of the Keycloak Server container.
+    Bind mount `-v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data` maps Keycloak log and temporary files to the
+    specified host directory.
 
     By default the https service will use the certificate
     ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/cert.png)
@@ -142,9 +192,9 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
    See further [environment variables of Keycloak](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
 
-4. ##### Start PostgreSQL Server as described in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
+5. ##### Start PostgreSQL Server as described in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
 
-5. ##### Start Wildfly with deployed dcm4che Archive 5 application
+6. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
@@ -160,8 +210,8 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
-               -e AUTH_SERVER_URL=https://<docker-host>:8843 \
-               -e WILDFLY_WAIT_FOR="ldap:389 db:5432" \
+               -e UI_AUTH_SERVER_URL=https://<docker-host>:8843 \
+               -e WILDFLY_WAIT_FOR="ldap:389 db:5432 keycloak:8843" \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
@@ -169,7 +219,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     only by
-    - `-e AUTH_SERVER_URL=https://<docker-host>:8843` - you have to replace _\<docker-host>_ by the hostname of
+    - `-e UI_AUTH_SERVER_URL=https://<docker-host>:8843` - you have to replace _\<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
     - `-d dcm4che/dcm4chee-arc-psql:5.30.0-secure` - to select the Docker image for the Archive with secured UI and
       secured RESTful services. If you want to secure the Archive UI without securing the RESTful services use
@@ -184,7 +234,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
    See further [environment variables of Archive](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
 
-6. ##### Verify OIDC client for Archive UI in Keycloak
+7. ##### Verify OIDC client for Archive UI in Keycloak
 
     Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
     `https://<docker-host>:8843/admin/dcm4che/console`
@@ -219,7 +269,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     Only users with all roles specified by client `realm-management` are permitted to access the Keycloak Administration 
     Console and perform administration changes.
 
-7. ##### Verify OIDC client for Wildfly Administration Console in Keycloak
+8. ##### Verify OIDC client for Wildfly Administration Console in Keycloak
 
     Access to the [Wildfly Administration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting%20Wildfly%20Adminstration%20Console%20With%20Keycloak.html).
 
@@ -237,7 +287,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     `https://<docker-host>:9993` will redirect you to the Login page of Keycloak. You may sign in with User/Password
     `root`/`changeit`.
 
-8. ##### (Optional) Change preconfigured users and roles
+9. ##### (Optional) Change preconfigured users and roles
 
     Secured archive setup has pre-configured users / roles intended for different purposes - refer [[Secure Archive Users and Roles]].
    
@@ -325,22 +375,22 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     specified by environment variable [SUPER_USER_ROLE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role)
     for the Archive container - have access to all UI features, independent of their other roles and configured UI Permissions.)
 
-9. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as described in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
+10. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as described in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
 
-10. ##### You may stop all 4 containers by:
+11. ##### You may stop all 5 containers by:
     ```
-    $ docker stop ldap keycloak db arc
-    ```
-
-    and start all 3 containers again by:
-
-    ```
-    $ docker start ldap keycloak db arc
+    $ docker stop ldap mariadb keycloak db arc
     ```
 
-11. ##### You may delete the stopped containers by
+    and start all 5 containers again by:
+
     ```
-    $ docker rm -v ldap keycloak db arc
+    $ docker start ldap mariadb keycloak db arc
+    ```
+
+12. ##### You may delete the stopped containers by
+    ```
+    $ docker rm -v ldap mariadb keycloak db arc
     ```
 
     You may delete the created bridge network by
@@ -366,10 +416,29 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
         ports:
           - "389:389"
           - "636:636"
-        env_file: docker-compose.env
+        environment:
+          ARCHIVE_HOST: <docker-host>
+          STORAGE_DIR: /storage/fs1
         volumes:
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
+      mariadb:
+        image: mariadb:10.11.4
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
+        ports:
+          - "3306:3306"
+        environment:
+          MYSQL_ROOT_PASSWORD: secret
+          MYSQL_DATABASE: keycloak
+          MYSQL_USER: keycloak
+          MYSQL_PASSWORD: keycloak
+        volumes:
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
+          - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
       keycloak:
         image: dcm4che/keycloak:21.0.2
         logging:
@@ -378,17 +447,23 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
             max-size: "10m"
         ports:
           - "8843:8843"
-        env_file: docker-compose.env
         environment:
           KC_HTTPS_PORT: 8843
           KC_HOSTNAME: <docker-host>
           KEYCLOAK_ADMIN: admin
           KEYCLOAK_ADMIN_PASSWORD: changeit
+          KC_DB: mariadb
+          KC_DB_URL_DATABASE: keycloak
+          KC_DB_URL_HOST: mariadb
+          KC_DB_USERNAME: keycloak
+          KC_DB_PASSWORD: keycloak
           KC_LOG: file
           KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN: "true"
-          KEYCLOAK_WAIT_FOR: ldap:389
+          ARCHIVE_HOST: <docker-host>
+          KEYCLOAK_WAIT_FOR: ldap:389 mariadb:3306
         depends_on:
           - ldap
+          - mariadb
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
@@ -401,7 +476,10 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
             max-size: "10m"
         ports:
           - "5432:5432"
-        env_file: docker-compose.env
+        environment:
+          POSTGRES_DB: pacsdb
+          POSTGRES_USER: pacs
+          POSTGRES_PASSWORD: pacs
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
@@ -417,10 +495,13 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - "2762:2762"
           - "2575:2575"
           - "12575:12575"
-        env_file: docker-compose.env
         environment:
-          WILDFLY_CHOWN: /opt/wildfly/standalone /storage
-          WILDFLY_WAIT_FOR: ldap:389 db:5432
+          POSTGRES_DB: pacsdb
+          POSTGRES_USER: pacs
+          POSTGRES_PASSWORD: pacs
+          UI_AUTH_SERVER_URL: https://<docker-host>:8843
+          WILDFLY_CHOWN: /storage
+          WILDFLY_WAIT_FOR: ldap:389 db:5432 keycloak:8843
         depends_on:
           - ldap
           - keycloak
@@ -433,6 +514,13 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     ```
    you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
+   See all available environment variables for containers :
+    - [Slapd](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/blob/master/README.md#environment-variables)
+    - [PostgreSQL](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables)
+    - [Archive](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
+    - [Keycloak](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
+    - [MariaDB](https://github.com/docker-library/docs/tree/master/mariadb#environment-variables)
+
    Note : If there are difficulties starting the archive service due to
     ````
     There is insufficient memory for the Java Runtime Environment to continue. Cannot create GC thread. Out of system resources.
@@ -443,70 +531,54 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
      - seccomp:unconfined
     ````
 
-2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
-    ```INI
-    ARCHIVE_HOST=<docker-host>
-    STORAGE_DIR=/storage/fs1
-    POSTGRES_DB=pacsdb
-    POSTGRES_USER=pacs
-    POSTGRES_PASSWORD=pacs
-    AUTH_SERVER_URL=https://<docker-host>:8843
-    ```
-    you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
-
-   See available environment variables for containers :
-    - [Slapd](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/blob/master/README.md#environment-variables)
-    - [PostgreSQL](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables)
-    - [Archive](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
-    - [Keycloak](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
-
-3. ##### Create and start the 4 containers by invoking
+2. ##### Create and start the 4 containers by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
-    Creating network "dcm4chee_network" with the default driver
-    Creating dcm4chee_db_1 ... 
-    Creating dcm4chee_ldap_1 ... 
-    Creating dcm4chee_db_1
-    Creating dcm4chee_ldap_1 ... done
-    Creating dcm4chee_keycloak_1 ... 
+    Creating network "dcm4chee_default" with the default driver
+    Creating dcm4chee_ldap_1    ... done
+    Creating dcm4chee_mariadb_1 ... done
+    Creating dcm4chee_db_1      ... done
     Creating dcm4chee_keycloak_1 ... done
-    Creating dcm4chee_arc_1 ... 
-    Creating dcm4chee_arc_1 ... done
+    Creating dcm4chee_arc_1      ... done
     ```
-    in the directory containing `docker-compose.yml` and `docker-compose.env`.
+    in the directory containing `docker-compose.yml`.
 
-4. ##### Register the Archive UI as OIDC client in Keycloak as described [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
+3. ##### Register the Archive UI as OIDC client in Keycloak as described [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as described [above](#register-the-wildfly-adminstration-console-as-oidc-client-in-keycloak).
+4. ##### Register the WildFly Administration Console as OIDC client in Keycloak as described [above](#register-the-wildfly-adminstration-console-as-oidc-client-in-keycloak).
 
-6. ##### You may stop all 4 containers by:
+5. ##### You may stop all 5 containers by:
     ```console
     $ docker-compose -p dcm4chee stop
     Stopping dcm4chee_arc_1      ... done
     Stopping dcm4chee_keycloak_1 ... done
     Stopping dcm4chee_ldap_1     ... done
+    Stopping dcm4chee_mariadb_1  ... done
     Stopping dcm4chee_db_1       ... done
     ```
 
-    and start all 4 containers again by:
+    and start all 5 containers again by:
     ```console
     $ docker-compose -p dcm4chee start
-    Starting db       ... done
     Starting ldap     ... done
+    Starting mariadb  ... done
     Starting keycloak ... done
+    Starting db       ... done
     Starting arc      ... done
     ```
 
-6. ##### You may stop and delete all 4 containers by
+6. ##### You may stop and delete all 5 containers by
     ```console
     $ docker-compose -p dcm4chee down
     Stopping dcm4chee_arc_1      ... done
     Stopping dcm4chee_keycloak_1 ... done
     Stopping dcm4chee_ldap_1     ... done
+    Stopping dcm4chee_mariadb_1  ... done
     Stopping dcm4chee_db_1       ... done
     Removing dcm4chee_arc_1      ... done
     Removing dcm4chee_keycloak_1 ... done
     Removing dcm4chee_ldap_1     ... done
+    Removing dcm4chee_mariadb_1  ... done
     Removing dcm4chee_db_1       ... done
     Removing network dcm4chee_network
     ```
