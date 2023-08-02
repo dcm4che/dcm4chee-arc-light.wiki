@@ -295,7 +295,8 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
             max-size: "10m"
         ports:
           - "389:389"
-        env_file: docker-compose.env
+        environment:
+          STORAGE_DIR: /storage/fs1
         volumes:
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
@@ -340,6 +341,11 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
           - /var/local/dcm4chee-arc/storage:/storage
     ```
+
+   See available environment variables for
+    - [Slapd container](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/blob/master/README.md#environment-variables)
+    - [PostgreSQL container](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables)
+    - [Archive container](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
 
     Note : If there are difficulties starting the archive service due to 
     ````

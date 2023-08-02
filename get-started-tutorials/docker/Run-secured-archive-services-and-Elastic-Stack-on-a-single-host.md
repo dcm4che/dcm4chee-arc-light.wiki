@@ -180,7 +180,6 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                --log-opt gelf-address=udp://<docker-host>:12201 \
                --log-opt tag=slapd \
                -p 389:389 \
-               -e ARCHIVE_HOST=<archive-host>
                -e SYSLOG_HOST=logstash \
                -e SYSLOG_PORT=8514 \
                -e SYSLOG_PROTOCOL=TLS \
@@ -198,7 +197,30 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
    See further [environment variables of Slapd](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/blob/master/README.md#environment-variables)
 
-6. ##### Start Keycloak Authentication Server
+6. ##### Start MariaDB Server used by Keycloak Authentication Server
+
+   Launch a container providing Maria DB Server into the created network, e.g:
+    ```
+    $ docker run --network=dcm4chee_network --name mariadb \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<docker-host>:12201 \
+               --log-opt tag=mariadb \
+               -p 3306:3306 \
+               -e MYSQL_ROOT_PASSWORD=secret \
+               -e MYSQL_DATABASE=keycloak \
+               -e MYSQL_USER=keycloak \
+               -e MYSQL_PASSWORD=keycloak \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
+               -v /var/local/dcm4chee-arc/mysql:/var/lib/mysql \
+               -d mariadb:10.11.4
+   ```
+   which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-mariadb-server-used-by-keycloak-authentication-server)
+   by
+    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201`, `--log-opt tag=mariadb` -
+      configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
+
+7. ##### Start Keycloak Authentication Server
 
     Launch a container providing preconfigured Keycloak Authentication Server into the created network, e.g:
     ```
@@ -211,15 +233,15 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e KC_HOSTNAME=<docker-host> \
                -e KEYCLOAK_ADMIN=admin \
                -e KEYCLOAK_ADMIN_PASSWORD=changeit \
+               -e KC_DB: mariadb
+               -e KC_DB_URL_DATABASE: keycloak
+               -e KC_DB_URL_HOST: mariadb
+               -e KC_DB_USERNAME: keycloak
+               -e KC_DB_PASSWORD: keycloak
                -e KC_LOG=file \
                -e KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN=true \
                -e ARCHIVE_HOST=<docker-host> \
-               -e GELF_ENABLED=true \
-               -e LOGSTASH_HOST=logstash \
-               -e KIBANA_CLIENT_ID=kibana \
-               -e KIBANA_CLIENT_SECRET=<kibana-client-secret> \
-               -e KIBANA_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback/* \
-               -e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514" \
+               -e KEYCLOAK_WAIT_FOR=ldap:389 mariadb:3306 \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
@@ -227,7 +249,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-keycloak-authentication-server)
     by
-    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201` -
+    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201` , `--log-opt tag=keycloak` -
       configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
     - `-e GELF_ENABLED=true` and `-e LOGSTASH_HOST=logstash` - enables the [Quarkus GELF Logger](https://quarkus.io/guides/centralized-log-management)
       to emit System logs to Logstash.
@@ -261,7 +283,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     which differs from [Run secured archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server)
     by
-    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201` -
+    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201`,  `--log-opt tag=postgres` -
       configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
 
    See further [environment variables of PostgreSQL](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables)
@@ -282,12 +304,13 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -p 2575:2575 \
                -p 12575:12575 \
                -p 11112:11112 \
+               -e LOGSTASH_HOST=logstash \
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
-               -e LOGSTASH_HOST=logstash \
-               -e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514" \
-               -e AUTH_SERVER_URL=https://<docker-host>:8843 \
+               -e AUTH_SERVER_URL=https://keycloak:8843 \
+               -e UI_AUTH_SERVER_URL=https://<docker-host>:8843 \
+               -e WILDFLY_WAIT_FOR="ldap:389 db:5432 keycloak:8843 logstash:8514" \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
@@ -295,12 +318,12 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
-    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201` -
+    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201`, `--log-opt tag=dcm4chee-arc` -
       configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
     - `-e LOGSTASH_HOST=logstash` - configures the [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to
       emit System logs to Logstash.
-    - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
-      PostgreSQL **and Logstash** are listening on the specified ports.
+    - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432  keycloak:8843 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
+      PostgreSQL, Keycloak **and Logstash** are listening on the specified ports.
 
    See further [environment variables of Archive](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
 
@@ -416,21 +439,21 @@ Note :
 
     See further [environment variables of OAuth2-Proxy](https://github.com/dcm4che-dockerfiles/oauth2-proxy#readme)
 
-13. ##### You may stop all 8 containers by:
+13. ##### You may stop all 9 containers by:
 
     ```
-    $ docker stop elasticsearch kibana logstash ldap keycloak oauth2-proxy db arc
+    $ docker stop elasticsearch kibana logstash ldap mariadb keycloak oauth2-proxy db arc
     ```
 
-    and start all 8 containers again by:
+    and start all 9 containers again by:
 
     ```
-    $ docker start elasticsearch kibana logstash ldap keycloak oauth2-proxy db arc
+    $ docker start elasticsearch kibana logstash ldap mariadb keycloak oauth2-proxy db arc
     ```
 
 14. ##### You may delete the stopped containers by
     ```
-    $ docker rm -v elasticsearch kibana logstash ldap keycloak oauth2-proxy db arc
+    $ docker rm -v elasticsearch kibana logstash ldap mariadb keycloak oauth2-proxy db arc
     ```
 
     You may delete the created bridge network by
@@ -500,10 +523,33 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
             tag: slapd
         ports:
           - "389:389"
-        env_file: docker-compose.env
+          - "636:636"
+        environment:
+          SYSLOG_HOST: logstash
+          SYSLOG_PORT: 8514
+          SYSLOG_PROTOCOL: TLS
+          STORAGE_DIR: /storage/fs1
         volumes:
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
+      mariadb:
+        image: mariadb:10.11.4
+        logging:
+          driver: gelf
+          options:
+            gelf-address: "udp://<docker-host>:12201"
+            tag: mariadb
+        ports:
+          - "3306:3306"
+        environment:
+          MYSQL_ROOT_PASSWORD: secret
+          MYSQL_DATABASE: keycloak
+          MYSQL_USER: keycloak
+          MYSQL_PASSWORD: keycloak
+        volumes:
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
+          - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
       keycloak:
         image: dcm4che/keycloak:21.0.2
         logging:
@@ -513,23 +559,23 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
             tag: keycloak
         ports:
           - "8843:8843"
-        env_file: docker-compose.env
         environment:
           KC_HTTPS_PORT: 8843
           KC_HOSTNAME: <docker-host>
           KEYCLOAK_ADMIN: admin
           KEYCLOAK_ADMIN_PASSWORD: changeit
+          KC_DB: mariadb
+          KC_DB_URL_DATABASE: keycloak
+          KC_DB_URL_HOST: mariadb
+          KC_DB_USERNAME: keycloak
+          KC_DB_PASSWORD: keycloak
           KC_LOG: file
           KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN: "true"
-          GELF_ENABLED: "true"
-          LOGSTASH_HOST: logstash
-          KIBANA_CLIENT_ID: kibana
-          KIBANA_CLIENT_SECRET: changeit
-          KIBANA_REDIRECT_URL: "https://<docker-host>:8643/oauth2/callback/*"
-          KEYCLOAK_WAIT_FOR: ldap:389 logstash:8514
+          ARCHIVE_HOST: <docker-host>
+          KEYCLOAK_WAIT_FOR: ldap:389 mariadb:3306 logstash:8514
         depends_on:
           - ldap
-          - logstash
+          - mariadb
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
@@ -591,10 +637,15 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - "2762:2762"
           - "2575:2575"
           - "12575:12575"
-        env_file: docker-compose.env
         environment:
-          WILDFLY_CHOWN: /opt/wildfly/standalone /storage
-          WILDFLY_WAIT_FOR: ldap:389 db:5432 logstash:8514
+          LOGSTASH_HOST: logstash
+          POSTGRES_DB: pacsdb
+          POSTGRES_USER: pacs
+          POSTGRES_PASSWORD: pacs
+          AUTH_SERVER_URL: https://keycloak:8843
+          UI_AUTH_SERVER_URL: https://<docker-host>:8843
+          WILDFLY_CHOWN: /storage
+          WILDFLY_WAIT_FOR: ldap:389 db:5432 keycloak:8843 logstash:8514
         depends_on:
           - ldap
           - keycloak
@@ -607,6 +658,17 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/storage:/storage
     ```
     you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
+
+   See available environment variables for containers :
+    - [Slapd](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/blob/master/README.md#environment-variables)
+    - [PostgreSQL](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables)
+    - [Archive](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
+    - [Keycloak](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
+    - [MariaDB](https://github.com/docker-library/docs/tree/master/mariadb#environment-variables)
+    - [Logstash](https://github.com/dcm4che-dockerfiles/logstash-dcm4chee#environment-variables)
+    - [OAuth2-Proxy](https://github.com/dcm4che-dockerfiles/oauth2-proxy#readme)
+    - [Kibana](https://www.elastic.co/guide/en/kibana/current/docker.html#environment-variable-config)
+    - [Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#_prepare_the_environment)
 
 Note :
 - `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/realms/dcm4che"` applies **only for** Keycloak v18.0+
@@ -624,53 +686,29 @@ Note :
      - seccomp:unconfined
     ````
 
-2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
-    ```INI
-    LOGSTASH_HOST=logstash
-    ARCHIVE_HOST=<docker-host>
-    SYSLOG_HOST=logstash
-    SYSLOG_PORT=8514
-    SYSLOG_PROTOCOL=TLS
-    STORAGE_DIR=/storage/fs1
-    POSTGRES_DB=pacsdb
-    POSTGRES_USER=pacs
-    POSTGRES_PASSWORD=pacs
-    AUTH_SERVER_URL=https://<docker-host>:8843
-    ```
-    you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
-
-   See available environment variables for containers :
-    - [Slapd](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/blob/master/README.md#environment-variables)
-    - [PostgreSQL](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables)
-    - [Archive](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
-    - [Keycloak](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
-    - [Logstash](https://github.com/dcm4che-dockerfiles/logstash-dcm4chee#environment-variables)
-    - [OAuth2-Proxy](https://github.com/dcm4che-dockerfiles/oauth2-proxy#readme)
-    - [Kibana](https://www.elastic.co/guide/en/kibana/current/docker.html#environment-variable-config)
-    - [Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#_prepare_the_environment)
-
-3. ##### Create and start all 8 containers
+2. ##### Create and start all 8 containers
     ```console
     $ docker-compose -p dcm4chee up -d
     Creating network "dcm4chee_default" with the default driver
     Creating dcm4chee_elasticsearch_1       ... done
     Creating dcm4chee_logstash_1            ... done
     Creating dcm4chee_ldap_1                ... done
+    Creating dcm4chee_mariadb_1             ... done
     Creating dcm4chee_db_1                  ... done
     Creating dcm4chee_kibana_1              ... done
     Creating dcm4chee_keycloak_1            ... done
     Creating dcm4chee_arc_1                 ... done
-    Creating dcm4chee_oauth2-proxy_1 ... done
+    Creating dcm4chee_oauth2-proxy_1        ... done
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-4. ##### Register the Archive UI as OIDC client in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
+3. ##### Register the Archive UI as OIDC client in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-wildfly-administration-console-as-oidc-client-in-keycloak).
+4. ##### Register the WildFly Administration Console as OIDC client in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-wildfly-administration-console-as-oidc-client-in-keycloak).
 
-6. ##### Register OAuth2 Proxy as OIDC client in Keycloak as described [above](#verify-oidc-client-for-OAuth2-proxy-securing-kibana-in-keycloak)
+5. ##### Register OAuth2 Proxy as OIDC client in Keycloak as described [above](#verify-oidc-client-for-OAuth2-proxy-securing-kibana-in-keycloak)
 
-7. ##### (Conditional) Recreate and start the container running OAuth2 Proxy with adjusted Client Secret
+6. ##### (Conditional) Recreate and start the container running OAuth2 Proxy with adjusted Client Secret
     If you configured the client for OAuth2 Proxy with `Access Type: confidential`, you have to adjust the value
     for the environment variable `OAUTH2_PROXY_CLIENT_SECRET` of the `oauth2-proxy` service in `docker-compose.yml` to
     match with the actual value from the `Credentials` tab for the OIDC client in the Realm Admin Console of Keycloak
@@ -681,6 +719,7 @@ Note :
     dcm4chee_kibana_1 is up-to-date
     dcm4chee_logstash_1 is up-to-date
     dcm4chee_ldap_1 is up-to-date
+    dcm4chee_mariadb_1 is up-to-date
     dcm4chee_db_1 is up-to-date
     dcm4chee_keycloak_1 is up-to-date
     Recreating dcm4chee_oauth2-proxy_1 ... 
@@ -688,7 +727,7 @@ Note :
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-8. ##### You may stop all 8 containers by:
+7. ##### You may stop all 9 containers by:
     ```console
     $ docker-compose -p dcm4chee stop
     Stopping dcm4chee_arc_1                 ... done
@@ -697,6 +736,7 @@ Note :
     Stopping dcm4chee_kibana_1              ... done
     Stopping dcm4chee_logstash_1            ... done
     Stopping dcm4chee_elasticsearch_1       ... done
+    Stopping dcm4chee_mariadb_1             ... done
     Stopping dcm4chee_db_1                  ... done
     Stopping dcm4chee_ldap_1                ... done
     ```
@@ -708,13 +748,14 @@ Note :
     Starting elasticsearch       ... done
     Starting kibana              ... done
     Starting ldap                ... done
+    Starting mariadb             ... done
     Starting logstash            ... done
     Starting keycloak            ... done
     Starting oauth2-proxy        ... done
     Starting arc                 ... done
     ```
 
-9. ##### You may stop and delete all 8 containers by
+8. ##### You may stop and delete all 9 containers by
     ```console
     $ docker-compose -p dcm4chee down
     Stopping dcm4chee_arc_1                 ... done
@@ -723,6 +764,7 @@ Note :
     Stopping dcm4chee_kibana_1              ... done
     Stopping dcm4chee_logstash_1            ... done
     Stopping dcm4chee_elasticsearch_1       ... done
+    Stopping dcm4chee_mariadb_1             ... done
     Stopping dcm4chee_db_1                  ... done
     Stopping dcm4chee_ldap_1                ... done
     Removing dcm4chee_arc_1                 ... done
@@ -731,6 +773,7 @@ Note :
     Removing dcm4chee_kibana_1              ... done
     Removing dcm4chee_logstash_1            ... done
     Removing dcm4chee_elasticsearch_1       ... done
+    Removing dcm4chee_mariadb_1             ... done
     Removing dcm4chee_db_1                  ... done
     Removing dcm4chee_ldap_1                ... done
     Removing network dcm4chee_default

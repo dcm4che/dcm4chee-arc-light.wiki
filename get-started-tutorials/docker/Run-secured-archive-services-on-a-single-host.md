@@ -420,7 +420,6 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - "389:389"
           - "636:636"
         environment:
-          ARCHIVE_HOST: <docker-host>
           STORAGE_DIR: /storage/fs1
         volumes:
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
@@ -535,7 +534,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
      - seccomp:unconfined
     ````
 
-2. ##### Create and start the 4 containers by invoking
+2. ##### Create and start the 5 containers by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
     Creating network "dcm4chee_default" with the default driver
