@@ -57,6 +57,7 @@ $ sudo mkdir -p /var/local/dcm4chee-arc/storage
 $ sudo mkdir -p /var/local/dcm4chee-arc/ldap
 $ sudo mkdir -p /var/local/dcm4chee-arc/slapd.d
 $ sudo mkdir -p /var/local/dcm4chee-arc/db
+$ sudo mkdir -p /var/local/dcm4chee-arc/mysql
 ```
 
 ###### On the Elastic Stack Node
@@ -312,7 +313,67 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     start-up if they are not already present in the specified host directories. That ensures that changes on the
     Archive configuration does not get lost on deletion and re-creation of the OpenLDAP Server container.
 
-6. ##### Deploy Keycloak Authentication Server to the swarm
+6. ##### Deploy MariaDB Server used by Keycloak Authentication Server
+
+   Create a Swarm Service running the LDAP server on the Database node, e.g:
+    ```
+    $ docker service create \
+               --network dcm4chee_default \
+               --name mariadb \
+               --constraint 'node.hostname == <db-node>' \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<elk-node>:12201 \
+               --log-opt tag=mariadb \
+               -p published=3306,target=3306,mode=host \
+               --endpoint-mode dnsrr \
+               -e MYSQL_ROOT_PASSWORD=secret \
+               -e MYSQL_DATABASE=keycloak \
+               -e MYSQL_USER=keycloak \
+               -e MYSQL_PASSWORD=keycloak \
+               --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
+               --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
+               --mount type=bind,src=/var/local/dcm4chee-arc/mysql,dst=/var/lib/omysql \
+               -d mariadb:10.11.4
+    ```
+    You have to replace `<db-node>`  and `<elk-node>` by the hostnames of the Database and the Elastic Stack node.
+
+    ```
+    --log-driver gelf \
+    --log-opt gelf-address=udp://<elk-node>:12201 \
+    --log-opt tag=mariadb \
+    ```
+    configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the service.
+
+    ```
+    -p published=3306,target=3306,mode=host \
+    --endpoint-mode dnsrr \
+    ```
+    publishes the MariaDB Server port `3306`directly at the `<db-node>`, [bypassing the routing mesh](https://docs.docker.com/engine/swarm/ingress/#bypass-the-routing-mesh),
+    to enable access the MariaDB Server also by MariaDB/MySQL clients outside the swarm. It is not required for running Keycloak,
+    because the Keycloak container connects the Server port of the MariaDB Server container over the created overlay network.
+
+    ```
+    -e MYSQL_ROOT_PASSWORD=secret
+    -e MYSQL_DATABASE=keycloak \
+    -e MYSQL_USER=keycloak \
+    -e MYSQL_PASSWORD=keycloak \
+    ```
+   set the password of the MariaDB `root` superuser account, the name of the database, a user and its password.
+
+   See further available [environment variables of the MariaDB container](https://github.com/docker-library/docs/tree/master/mariadb#environment-variables).
+
+   Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
+   `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
+   Otherwise the container timezone is UTC. **Attention:** If there is no `/etc/timezone` on the Archive node,
+   you have to create one (e.g.: `$ echo "Europe/Vienna" > /etc/timezone`) before creating the service, otherwise the
+   container will not start.
+
+   Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/mysql,dst=/var/lib/mysql` takes care to store the database
+   in the specified host directory. It is initialized on first container start-up if it is not already present in the
+   specified host directory. That ensures that the data does not get lost on deletion and re-creation of the
+   MariaDB Server container.
+
+7. ##### Deploy Keycloak Authentication Server to the swarm
 
     Create a Swarm Service running preconfigured Keycloak Authentication Server on the Archive node, e.g:
     ```
@@ -329,15 +390,20 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e KC_HOSTNAME=<arc-node> \
                -e KEYCLOAK_ADMIN=admin \
                -e KEYCLOAK_ADMIN_PASSWORD=changeit \
-               -e KC_LOG=file \
+               -e KC_DB=mariadb \
+               -e KC_DB_URL_DATABASE=keycloak \
+               -e KC_DB_URL_HOST=mariadb \
+               -e KC_DB_USERNAME=keycloak \
+               -e KC_DB_PASSWORD=keycloak \
+               -e KC_LOG=file,gelf \
+               -e KC_LOG_GELF_HOST=<elk-node> \
                -e KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN=true \
                -e ARCHIVE_HOST=<arc-node> \
-               -e GELF_ENABLED=true \
                -e LOGSTASH_HOST=logstash \
                -e KIBANA_CLIENT_ID=kibana \
                -e KIBANA_CLIENT_SECRET=changeit \
-               -e KIBANA_ROOT_URL=https://<elk-node>:8643 \
-               -e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514" \
+               -e KIBANA_REDIRECT_URL=https://<arc-node>:8643/oauth2/callback/* \
+               -e KEYCLOAK_WAIT_FOR="ldap:389 mariadb:8514 logstash:8514" \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/keycloak,dst=/opt/keycloak/data \
@@ -370,8 +436,8 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     that environment variables also for the Keycloak service. Otherwise Keycloak will fail to connect to the LDAP
     Server. 
 
-    `-e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514"` delays the start of Keycloak until OpenLDAP and Logstash are
-    listening on the specified port.
+    `-e KEYCLOAK_WAIT_FOR="ldap:389 mariadb:8514 logstash:8514"` delays the start of Keycloak until OpenLDAP, MariaDB
+    and Logstash are listening on the specified port.
 
     Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
     `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
@@ -721,7 +787,7 @@ Note :
    ```
 
    ```console
-   $ docker service ps elasticsearch kibana logstash ldap keycloak oauth2-proxy db arc
+   $ docker service ps elasticsearch kibana logstash ldap mariadb keycloak oauth2-proxy db arc
    ID                  NAME                       IMAGE                                                 NODE                DESIRED STATE       CURRENT STATE                   ERROR                       PORTS
    76janjrnoca8        elasticsearch.1            docker.elastic.co/elasticsearch/elasticsearch:8.4.2   elk-node            Running             Running 4 minutes ago                                
    nqfj2jw1zosw        arc.1                      dcm4che/dcm4chee-arc-psql:5.30.0-secure               arc-node            Running             Running 4 minutes ago                                       
@@ -735,16 +801,16 @@ Note :
 
 14. ##### You may stop services by
     ```
-    $ docker service scale elasticsearch=0 kibana=0 logstash=0 ldap=0 keycloak=0 oauth2-proxy=0 db=0 arc=0
+    $ docker service scale elasticsearch=0 kibana=0 logstash=0 ldap=0 mariadb=0 keycloak=0 oauth2-proxy=0 db=0 arc=0
     ```
     and re-start services by
     ```
-    $ docker service scale elasticsearch=1 kibana=1 logstash=1 ldap=1 keycloak=1 oauth2-proxy=1 db=1 arc=1
+    $ docker service scale elasticsearch=1 kibana=1 logstash=1 ldap=1 mariadb=1 keycloak=1 oauth2-proxy=1 db=1 arc=1
     ```
 
 15. ##### You may delete services from the swarm by
     ```
-    $ docker service rm elasticsearch kibana logstash ldap keycloak oauth2-proxy db arc
+    $ docker service rm elasticsearch kibana logstash ldap mariadb keycloak oauth2-proxy db arc
     ```
 
     You may delete the created overlay network by
@@ -859,10 +925,36 @@ Alternatively to [Docker Service](#use-docker-service) one may use
             published: 389
             protocol: tcp
             mode: host
-        env_file: docker-compose.env
+        environment:
+          SYSLOG_HOST: logstash
+          SYSLOG_PORT: 8514
+          SYSLOG_PROTOCOL: TLS
+          STORAGE_DIR: /storage/fs1
         volumes:
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
+        deploy:
+          endpoint_mode: dnsrr
+          placement:
+            constraints: [node.hostname == <db-node>]
+      mariadb:
+        image: mariadb:10.11.4
+        logging:
+          driver: gelf
+          options:
+            gelf-address: "udp://<elk-node>:12201"
+            tag: mariadb
+        ports:
+          - "3306:3306"
+        environment:
+          MYSQL_ROOT_PASSWORD: secret
+          MYSQL_DATABASE: keycloak
+          MYSQL_USER: keycloak
+          MYSQL_PASSWORD: keycloak
+        volumes:
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
+          - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
         deploy:
           endpoint_mode: dnsrr
           placement:
@@ -879,20 +971,24 @@ Alternatively to [Docker Service](#use-docker-service) one may use
             published: 8843
             protocol: tcp
             mode: host
-        env_file: docker-compose.env
         environment:
           KC_HTTPS_PORT: 8843
           KC_HOSTNAME: <arc-node>
           KEYCLOAK_ADMIN: admin
           KEYCLOAK_ADMIN_PASSWORD: changeit
-          KC_LOG: file
+          KC_DB: mariadb
+          KC_DB_URL_DATABASE: keycloak
+          KC_DB_URL_HOST: mariadb
+          KC_DB_USERNAME: keycloak
+          KC_DB_PASSWORD: keycloak
+          KC_LOG: file,gelf
+          KC_LOG_GELF_HOST: logstash
           KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN: "true"
-          GELF_ENABLED: "true"
-          LOGSTASH_HOST: logstash
+          ARCHIVE_HOST: <arc-node>
           KIBANA_CLIENT_ID: kibana
-          KIBANA_CLIENT_SECRET: changeit
-          KIBANA_REDIRECT_URL: "https://<arc-node>:8643"
-          KEYCLOAK_WAIT_FOR: <db-node>:389 <elk-node>:8514
+          KIBANA_CLIENT_SECRET: <kibana-client-secret>
+          KIBANA_REDIRECT_URL: https://<arc-node>:8643/oauth2/callback/*
+          KEYCLOAK_WAIT_FOR: ldap:389 mariadb:3306 logstash:8514
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
@@ -942,7 +1038,10 @@ Alternatively to [Docker Service](#use-docker-service) one may use
             published: 5432
             protocol: tcp
             mode: host
-        env_file: docker-compose.env
+        environment:
+          POSTGRES_DB: pacsdb
+          POSTGRES_USER: pacs
+          POSTGRES_PASSWORD: pacs
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
@@ -951,7 +1050,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           endpoint_mode: dnsrr
           placement:
             constraints: [node.hostname == <db-node>]
-     arc:
+      arc:
         image: dcm4che/dcm4chee-arc-psql:5.30.0-secure
         logging:
           driver: gelf
@@ -991,11 +1090,15 @@ Alternatively to [Docker Service](#use-docker-service) one may use
             published: 12575
             protocol: tcp
             mode: host
-        env_file: docker-compose.env
         environment:
           LOGSTASH_HOST: logstash
-          WILDFLY_CHOWN: /opt/wildfly/standalone /storage
-          WILDFLY_WAIT_FOR: <db-node>:5432 <db-node>:389 <elk-node>:8514
+          POSTGRES_DB: pacsdb
+          POSTGRES_USER: pacs
+          POSTGRES_PASSWORD: pacs
+          AUTH_SERVER_URL: https://keycloak:8843
+          UI_AUTH_SERVER_URL: https://<arc-host>:8843
+          WILDFLY_CHOWN: /storage
+          WILDFLY_WAIT_FOR: ldap:389 mariadb:5432 logstash:8514
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
@@ -1017,22 +1120,7 @@ Note :
 - If lower versions of Keycloak are used **or** if [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
   is set to `/auth` for Keycloak v18.0+, then `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<arc-node>:8843/auth/realms/dcm4che"`
 
-2. ##### Specify the environment variables in the referenced file [`docker-compose.env`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/docker-compose.env) (e.g.):
-    ```INI
-    LOGSTASH_HOST=logstash
-    SYSLOG_HOST=logstash
-    SYSLOG_PORT=8514
-    SYSLOG_PROTOCOL=TLS
-    STORAGE_DIR=/storage/fs1
-    POSTGRES_DB=pacsdb
-    POSTGRES_USER=pacs
-    POSTGRES_PASSWORD=pacs
-    ARCHIVE_HOST=<arc-node>
-    AUTH_SERVER_URL=https://<arc-node>:8843
-    ```
-    you have to replace `<arc-node>` by the hostname of the Archive node, which must be resolvable by your DNS server.
-
-3. ##### Deploy all 8 services to the swarm by invoking
+2. ##### Deploy all 9 services to the swarm by invoking
     ```console
     $ docker stack deploy -c docker-compose.yml dcm4chee
     Creating network dcm4chee_default
@@ -1040,15 +1128,16 @@ Note :
     Creating service dcm4chee_kibana
     Creating service dcm4chee_logstash
     Creating service dcm4chee_ldap
+    Creating service dcm4chee_mariadb
     Creating service dcm4chee_keycloak
     Creating service dcm4chee_oauth2-proxy
     Creating service dcm4chee_db
     Creating service dcm4chee_arc
     ```
 
-    in the directory containing docker-compose.yml and docker-compose.env.
+    in the directory containing `docker-compose.yml`.
 
-4. ##### List services and containers
+3. ##### List services and containers
     ```console
     $ docker stack services dcm4chee
     ID                  NAME                           MODE                REPLICAS            IMAGE                                                    PORTS
@@ -1057,6 +1146,7 @@ Note :
     7xqwpuddf36m        dcm4chee_keycloak              replicated          1/1                 dcm4che/keycloak:21.0.2                                  *:8843->8843/tcp
     a308pzkzyeut        dcm4chee_arc                   replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.30.0-secure                  *:2575->2575/tcp,*:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:9993->9993/tcp,*:11112->11112/tcp
     d59jgiu9ummi        dcm4chee_ldap                  replicated          1/1                 dcm4che/slapd-dcm4chee:2.6.3-30.0                        *:389->389/tcp
+    3dgkrowsdekr        dcm4chee_mariadb               replicated          1/1                 dcm4che/mariadb:10.11.4                                  *:3306->3306/tcp
     lxh9h2oaoe9a        dcm4chee_logstash              replicated          1/1                 dcm4che/logstash-dcm4chee:8.4.2-15                       *:8514->8514/udp,*:8514->8514/tcp,*:12201->12201/udp
     o5m1k5jn5od9        dcm4chee_kibana                replicated          1/1                 docker.elastic.co/kibana/kibana:8.4.2                    *:5601->5601/tcp
     vu5ufiv4cixx        dcm4chee_db                    replicated          1/1                 dcm4che/postgres-dcm4chee:15.2-30                        *:5432->5432/tcp
@@ -1068,6 +1158,7 @@ Note :
     lq3sahd5akg0        dcm4chee_oauth2-proxy.1          dcm4che/oauth2-proxy:7.3.0                            arc-node            Running             Running 6 minutes ago                       
     6w9sacdo2ik7        dcm4chee_keycloak.1              dcm4che/keycloak:21.0.2                               arc-node            Running             Running 3 minutes ago                       
     wzuwieytbjjt        dcm4chee_ldap.1                  dcm4che/slapd-dcm4chee:2.6.3-30.0                     db-node             Running             Running 3 minutes ago                       
+    szeuvfjruttl        dcm4chee_mariadb.1               dcm4che/mariadb:10.11.4                               db-node             Running             Running 3 minutes ago                       
     odxv7xanq173        dcm4chee_logstash.1              dcm4che/logstash-dcm4chee:8.4.2-15                    elk-node            Running             Running 6 minutes ago                       
     x6mphxjcp6fd        dcm4chee_kibana.1                docker.elastic.co/kibana/kibana:8.4.2                 elk-node            Running             Running 6 minutes ago                       
     bx5wr396bvhh        dcm4chee_elasticsearch.1         docker.elastic.co/elasticsearch/elasticsearch:8.4.2   elk-node            Running             Running 6 minutes ago                       
@@ -1091,11 +1182,12 @@ Note :
     Updating service dcm4chee_kibana (id: sa2ora66tyzvpzzfzucc0kwwg)
     Updating service dcm4chee_logstash (id: v90zk4kouotqnxt2o2bpl5hma)
     Updating service dcm4chee_ldap (id: t5e2fe622zvbizfdjy6so3j90)
+    Updating service dcm4chee_mariadb (id: 2zvbizfdjy6st5e2fe62o3j90)
     Updating service dcm4chee_keycloak (id: s9729xyqozqjrru6qz2izbbfi)
     Updating service dcm4chee_oauth2-proxy (id: 21mgvpigzi51l4w8wwv215yqj)
     Updating service dcm4chee_db (id: 06ug78g6se1mpqpkr28vggtqs)
     ```
-    in the directory containing `docker-compose.yml` and `docker-compose.env` again.
+    in the directory containing `docker-compose.yml` again.
 
 8. ##### You may stop services as described [above](#you-may-stop-services-by).
 
@@ -1108,6 +1200,7 @@ Note :
     Removing service dcm4chee_elasticsearch
     Removing service dcm4chee_logstash
     Removing service dcm4chee_keycloak
+    Removing service dcm4chee_mariadb
     Removing service dcm4chee_ldap
     Removing service dcm4chee_oauth2-proxy
     Removing network dcm4chee_default

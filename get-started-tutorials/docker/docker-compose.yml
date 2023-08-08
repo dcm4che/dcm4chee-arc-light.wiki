@@ -2,14 +2,14 @@ version: "3.5"
 services:
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.4.2
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
     environment:
       ES_JAVA_OPTS: -Xms1024m -Xmx1024m
       discovery.type: single-node
       xpack.security.enabled: "false"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
     ports:
       - target: 9200
         published: 9200
@@ -84,10 +84,36 @@ services:
         published: 389
         protocol: tcp
         mode: host
-    env_file: docker-compose.env
+    environment:
+      SYSLOG_HOST: logstash
+      SYSLOG_PORT: 8514
+      SYSLOG_PROTOCOL: TLS
+      STORAGE_DIR: /storage/fs1
     volumes:
       - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
       - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
+    deploy:
+      endpoint_mode: dnsrr
+      placement:
+        constraints: [node.hostname == db-node]
+  mariadb:
+    image: mariadb:10.11.4
+    logging:
+      driver: gelf
+      options:
+        gelf-address: "udp://elk-node:12201"
+        tag: mariadb
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: keycloak
+      MYSQL_USER: keycloak
+      MYSQL_PASSWORD: keycloak
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
     deploy:
       endpoint_mode: dnsrr
       placement:
@@ -104,18 +130,24 @@ services:
         published: 8843
         protocol: tcp
         mode: host
-    env_file: docker-compose.env
     environment:
       KC_HTTPS_PORT: 8843
       KC_HOSTNAME: arc-node
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: changeit
-      KC_LOG: file
+      KC_DB: mariadb
+      KC_DB_URL_DATABASE: keycloak
+      KC_DB_URL_HOST: mariadb
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: keycloak
+      KC_LOG: file,gelf
+      KC_LOG_GELF_HOST: logstash
       KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN: "true"
-      GELF_ENABLED: "true"
-      LOGSTASH_HOST: logstash
-      KIBANA_ROOT_URL: "https://arc-node:8643"
-      KEYCLOAK_WAIT_FOR: ldap:389 logstash:8514
+      ARCHIVE_HOST: arc-node
+      KIBANA_CLIENT_ID: kibana
+      KIBANA_CLIENT_SECRET: <kibana-client-secret>
+      KIBANA_REDIRECT_URL: https://arc-node:8643/oauth2/callback/*
+      KEYCLOAK_WAIT_FOR: ldap:389 mariadb:3306 logstash:8514
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro
@@ -126,11 +158,6 @@ services:
         constraints: [node.hostname == arc-node]
   oauth2-proxy:
     image: dcm4che/oauth2-proxy:7.3.0
-    logging:
-      driver: gelf
-      options:
-        gelf-address: "udp://elk-node:12201"
-        tag: oauth2-proxy
     ports:
       - target: 8643
         published: 8643
@@ -170,7 +197,10 @@ services:
         published: 5432
         protocol: tcp
         mode: host
-    env_file: docker-compose.env
+    environment:
+      POSTGRES_DB: pacsdb
+      POSTGRES_USER: pacs
+      POSTGRES_PASSWORD: pacs
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro
@@ -185,7 +215,7 @@ services:
       driver: gelf
       options:
         gelf-address: "udp://elk-node:12201"
-        tag: wildfly
+        tag: dcm4chee-arc
     ports:
       - target: 8080
         published: 8080
@@ -219,11 +249,15 @@ services:
         published: 12575
         protocol: tcp
         mode: host
-    env_file: docker-compose.env
     environment:
       LOGSTASH_HOST: logstash
-      WILDFLY_CHOWN: /opt/wildfly/standalone /storage
-      WILDFLY_WAIT_FOR: ldap:389 db:5432 logstash:8514
+      POSTGRES_DB: pacsdb
+      POSTGRES_USER: pacs
+      POSTGRES_PASSWORD: pacs
+      AUTH_SERVER_URL: https://keycloak:8843
+      UI_AUTH_SERVER_URL: https://<arc-host>:8843
+      WILDFLY_CHOWN: /storage
+      WILDFLY_WAIT_FOR: ldap:389 mariadb:5432 logstash:8514
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro

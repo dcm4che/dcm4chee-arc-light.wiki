@@ -710,7 +710,7 @@ Note :
     Creating dcm4chee_arc_1                 ... done
     Creating dcm4chee_oauth2-proxy_1        ... done
     ```
-    in the directory containing `docker-compose.yml` and `docker-compose.env`.
+    in the directory containing `docker-compose.yml`.
 
 3. ##### Register the Archive UI as OIDC client in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
 
@@ -735,7 +735,7 @@ Note :
     Recreating dcm4chee_oauth2-proxy_1 ... 
     Recreating dcm4chee_oauth2-proxy_1 ... done
     ```
-    in the directory containing `docker-compose.yml` and `docker-compose.env`.
+    in the directory containing `docker-compose.yml`.
 
 7. ##### You may stop all 9 containers by:
     ```console

@@ -306,9 +306,10 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           driver: json-file
           options:
             max-size: "10m"
-        ports:
-          - "5432:5432"
-        env_file: docker-compose.env
+        environment:
+          POSTGRES_DB: pacsdb
+          POSTGRES_USER: pacs
+          POSTGRES_PASSWORD: pacs
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
@@ -328,9 +329,11 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - "2762:2762"
           - "2575:2575"
           - "12575:12575"
-        env_file: docker-compose.env
         environment:
-          WILDFLY_CHOWN: /opt/wildfly/standalone /storage
+          POSTGRES_DB: pacsdb
+          POSTGRES_USER: pacs
+          POSTGRES_PASSWORD: pacs
+          WILDFLY_CHOWN: /storage
           WILDFLY_WAIT_FOR: ldap:389 db:5432
         depends_on:
           - ldap
@@ -357,20 +360,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
      - seccomp:unconfined
     ````
 
-3. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
-    ```INI
-    STORAGE_DIR=/storage/fs1
-    POSTGRES_DB=pacsdb
-    POSTGRES_USER=pacs
-    POSTGRES_PASSWORD=pacs
-    ```
-   
-    See available environment variables for 
-    - [Slapd container](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/blob/master/README.md#environment-variables)
-    - [PostgreSQL container](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables)
-    - [Archive container](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
-
-4. ##### Create and start the 3 containers by invoking
+3. ##### Create and start the 3 containers by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
     Creating network "dcm4chee_network" with the default driver
@@ -381,9 +371,9 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     Creating dcm4chee_arc_1 ... 
     Creating dcm4chee_arc_1 ... done
     ```
-    in the directory containing `docker-compose.yml` and `docker-compose.env`.
+    in the directory containing `docker-compose.yml`.
 
-5. ##### You may stop all 3 containers by:
+4. ##### You may stop all 3 containers by:
 
     ```console
     $ docker-compose -p dcm4chee stop
@@ -401,7 +391,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     Starting arc  ... done
     ```
 
-6. ##### You may stop and delete all 3 containers by
+5. ##### You may stop and delete all 3 containers by
     ```console
     $ docker-compose -p dcm4chee down
     Stopping dcm4chee_arc_1  ... done

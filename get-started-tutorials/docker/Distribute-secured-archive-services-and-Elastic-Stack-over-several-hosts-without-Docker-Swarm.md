@@ -476,7 +476,11 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
             tag: slapd
         ports:
           - "389:389"
-        env_file: docker-compose.env
+        environment:
+          SYSLOG_HOST: <elk-node>
+          SYSLOG_PORT: 8514
+          SYSLOG_PROTOCOL: TLS
+          STORAGE_DIR: /storage/fs1
         volumes:
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
@@ -549,7 +553,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           KEYCLOAK_ADMIN_PASSWORD: changeit
           KC_DB: mariadb
           KC_DB_URL_DATABASE: keycloak
-          KC_DB_URL_HOST: mariadb
+          KC_DB_URL_HOST: <db-node>
           KC_DB_USERNAME: keycloak
           KC_DB_PASSWORD: keycloak
           KC_LOG: file,gelf
@@ -602,9 +606,14 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - "2762:2762"
           - "2575:2575"
           - "12575:12575"
-        env_file: docker-compose.env
         environment:
-          WILDFLY_CHOWN: /opt/wildfly/standalone /storage
+          LOGSTASH_HOST: logstash
+          POSTGRES_DB: pacsdb
+          POSTGRES_USER: pacs
+          POSTGRES_PASSWORD: pacs
+          AUTH_SERVER_URL: https://keycloak:8843
+          UI_AUTH_SERVER_URL: https://<arc-host>:8843
+          WILDFLY_CHOWN: /storage
           WILDFLY_WAIT_FOR: <db-node>:389 <db-node>:5432 <elk-node>:8514
         depends_on:
           - keycloak
@@ -623,21 +632,7 @@ Note :
 - If lower versions of Keycloak are used **or** if [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
   is set to `/auth` for Keycloak v18.0+, then `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/auth/realms/dcm4che"`
 
-2. ##### Specify the environment variables in the referenced file `docker-compose.env`, e.g:
-    ```INI
-    SYSLOG_HOST=<elk-node>
-    SYSLOG_PORT=8514
-    SYSLOG_PROTOCOL=TLS
-    STORAGE_DIR=/storage/fs1
-    POSTGRES_DB=pacsdb
-    POSTGRES_USER=pacs
-    POSTGRES_PASSWORD=pacs
-    AUTH_SERVER_URL=https://<arc-node>:8843
-    ```
-    you have to replace _\<arc-node>_ and _\<elk-node>_ by the hostnames of the Archive and Elastic Stack node, which
-    must be resolvable by your DNS server.
-
-3. ##### Create and start the 2 containers by invoking
+2. ##### Create and start the 2 containers by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
     Creating network "dcm4chee_default" with the default driver
@@ -645,15 +640,15 @@ Note :
     Creating dcm4chee_arc_1 ... done
     Creating dcm4chee_oauth2-proxy_1 ... done
     ```
-    in the directory containing `docker-compose.yml` and `docker-compose.env`.
+    in the directory containing `docker-compose.yml`.
 
-4. ##### Verify OIDC client for Archive UI in Keycloak as described [above](#verify-oidc-client-for-archive-ui-in-keycloak).
+3. ##### Verify OIDC client for Archive UI in Keycloak as described [above](#verify-oidc-client-for-archive-ui-in-keycloak).
 
-5. ##### Verify OIDC client for Wildfly Administration Console in Keycloak as described [above](#verify-oidc-client-for-wildfly-administration-console-in-keycloak).
+4. ##### Verify OIDC client for Wildfly Administration Console in Keycloak as described [above](#verify-oidc-client-for-wildfly-administration-console-in-keycloak).
 
-6. ##### Verify OIDC client for OAuth2 Proxy in Keycloak as described [above](#verify-oidc-client-for-oauth2-proxy-in-keycloak).
+5. ##### Verify OIDC client for OAuth2 Proxy in Keycloak as described [above](#verify-oidc-client-for-oauth2-proxy-in-keycloak).
 
-7. ##### (Conditional) Recreate and start the container running OAuth2 Proxy with adjusted Client Secret
+6. ##### (Conditional) Recreate and start the container running OAuth2 Proxy with adjusted Client Secret
     If you configured the OIDC client for OAuth2 Proxy with `Access Type: confidential`, you have to adjust the
     value for the environment variable `OAUTH2_PROXY_CLIENT_SECRET` of the `oauth2-proxy` service in
     `docker-compose.yml` to match with the actual value from the `Credentials` tab for the OIDC client in the Realm
@@ -665,4 +660,4 @@ Note :
     Recreating dcm4chee_oauth2-proxy_1 ... 
     Recreating dcm4chee_oauth2-proxy_1 ... done
     ```
-    in the directory containing `docker-compose.yml` and `docker-compose.env`.
+    in the directory containing `docker-compose.yml`.
