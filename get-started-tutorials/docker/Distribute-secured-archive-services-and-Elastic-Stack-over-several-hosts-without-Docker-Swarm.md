@@ -138,6 +138,27 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-postgresql-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` - you have to replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
 
+4. ##### Start MariaDB Server used by Keycloak Authentication Server
+
+    Launch a container providing Maria DB server into the created network, e.g:
+    ```
+    $ docker run --network=dcm4chee_network --name mariadb \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<elk-host>:12201 \
+               --log-opt tag=mariadb \
+               -p 3306:3306 \
+               -e MYSQL_ROOT_PASSWORD=secret \
+               -e MYSQL_DATABASE=keycloak \
+               -e MYSQL_USER=keycloak \
+               -e MYSQL_PASSWORD=keycloak \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
+               -v /var/local/dcm4chee-arc/mysql:/var/lib/mysql \
+               -d mariadb:10.11.4
+    ```
+    which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-mariadb-server-used-by-keycloak-authentication-server)
+    by `--log-opt gelf-address=udp://<elk-node>:12201` - you have to replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
+
 #### On the Archive Node
 
 1. ##### Create an user-defined bridge network
@@ -159,15 +180,19 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e KC_HOSTNAME=<arc-node> \
                -e KEYCLOAK_ADMIN=admin \
                -e KEYCLOAK_ADMIN_PASSWORD=changeit \
-               -e KC_LOG=file \
+               -e KC_DB=mariadb \
+               -e KC_DB_URL_DATABASE=keycloak \
+               -e KC_DB_URL_HOST=<db-node> \
+               -e KC_DB_USERNAME=keycloak \
+               -e KC_DB_PASSWORD=keycloak \
+               -e KC_LOG=file,gelf \
+               -e KC_LOG_GELF_HOST=<elk-node> \
                -e KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN=true \
                -e ARCHIVE_HOST=<arc-node> \
-               -e GELF_ENABLED=true \
-               -e LOGSTASH_HOST=<elk-node> \
                -e KIBANA_CLIENT_ID=kibana \
-               -e KIBANA_CLIENT_SECRET=changeit \
-               -e KIBANA_ROOT_URL=https://<elk-node>:8643 \
-               -e KEYCLOAK_WAIT_FOR="<db-node>:389 <elk-node>:8514" \
+               -e KIBANA_CLIENT_SECRET=<kibana-client-secret> \
+               -e KIBANA_REDIRECT_URL=https://<arc-node>:8643/oauth2/callback/* \
+               -e KEYCLOAK_WAIT_FOR=<db-node>:389 <db-node>:3306 <elk-node>:8514 \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
@@ -177,11 +202,13 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     by
     - `--log-opt gelf-address=udp://<elk-node>:12201`
     - `-e KC_HOSTNAME=<arc-node>`
+    - `-e KC_DB_URL_HOST=<db-node>`
+    - `-e KC_LOG=file,gelf`
+    - `-e KC_LOG_GELF_HOST=<elk-node>`
     - `-e ARCHIVE_HOST=<arc-node>`
-    - `-e GELF_ENABLED=true`
     - `-e LOGSTASH_HOST=<elk-node>`
-    - `-e KIBANA_ROOT_URL=https://<elk-node>:8643`
-    - `-e KEYCLOAK_WAIT_FOR='<db-node>:389 <elk-node>:8514'`
+    - `-e KIBANA_REDIRECT_URL=https://<arc-node>:8643/oauth2/callback/*`
+    - `-e KEYCLOAK_WAIT_FOR='<db-node>:389 <db-node>:3306 <elk-node>:8514'`
       (you have to replace _\<arc-node>_, _\<db-node>_ and _\<elk-node>_  by the hostnames of the Archive, Database and Elastic Stack node).
 
 3. ##### Start Wildfly with deployed dcm4che Archive 5 application
@@ -190,22 +217,23 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     $ docker run --network=dcm4chee_default --name arc \
                --log-driver gelf \
-               --log-opt gelf-address=udp://<elk-host>:12201 \
+               --log-opt gelf-address=udp://<elk-node>:12201 \
                --log-opt tag=dcm4chee-arc \
                -p 8080:8080 \
                -p 8443:8443 \
                -p 9990:9990 \
                -p 9993:9993 \
-               -p 11112:11112 \
                -p 2762:2762 \
                -p 2575:2575 \
                -p 12575:12575 \
+               -p 11112:11112 \
+               -e LOGSTASH_HOST=<elk-node> \
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
-               -e LOGSTASH_HOST=<elk-node> \
-               -e WILDFLY_WAIT_FOR='<db-node>:389 <db-node>:5432 <elk-node>:8514' \
                -e AUTH_SERVER_URL=https://<arc-node>:8843 \
+               -e UI_AUTH_SERVER_URL=https://<arc-node>:8843 \
+               -e WILDFLY_WAIT_FOR="<db-node>:389 <db-node>:5432 <arc-node>:8843 <elk-node>:8514" \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
@@ -215,8 +243,9 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     by
     - `--log-opt gelf-address=udp://<elk-node>:12201`
     - `-e LOGSTASH_HOST=<elk-node>`
-    - `-e WILDFLY_WAIT_FOR='<db-node>:389 <db-node>:5432 <elk-node>:8514'`
     - `-e AUTH_SERVER_URL=https://<arc-node>:8843`
+    - `-e UI_AUTH_SERVER_URL=https://<arc-node>:8843`
+    - `-e WILDFLY_WAIT_FOR="<db-node>:389 <db-node>:5432 <arc-node>:8843 <elk-node>:8514"`
     (you have to replace _\<arc-node>_, _\<db-node>_ and _\<elk-node>_  by the hostnames of the Archive, Database and Elastic Stack node).
 
 4. ##### Verify OIDC client for Archive UI in Keycloak
@@ -293,9 +322,9 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e OAUTH2_PROXY_HTTPS_ADDRESS=0.0.0.0:8643 \
                -e OAUTH2_PROXY_PROVIDER=keycloak-oidc \
                -e OAUTH2_PROXY_SKIP_PROVIDER_BUTTON="true" \
-               -e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601 \
-               -e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/realms/dcm4che \
-               -e OAUTH2_PROXY_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback \
+               -e OAUTH2_PROXY_UPSTREAMS=http://<elk-node>:5601 \
+               -e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<arc-node>:8843/realms/dcm4che \
+               -e OAUTH2_PROXY_REDIRECT_URL=https://<arc-node>:8643/oauth2/callback \
                -e OAUTH2_PROXY_ALLOWED_ROLES=auditlog \
                -e OAUTH2_PROXY_CLIENT_ID=kibana \
                -e OAUTH2_PROXY_CLIENT_SECRET=<kibana-client-secret> \
@@ -309,6 +338,12 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR=/templates \
                -d dcm4che/oauth2-proxy:7.3.0 \
     ```
+   which differs from [Run secured archive services and Elastic Stack on a single host](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-oauth2-proxy-securing-kibana)
+   by
+   - `-e OAUTH2_PROXY_UPSTREAMS=http://<elk-node>:5601`
+   - `-e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<arc-node>:8843/realms/dcm4che`
+   - `-e OAUTH2_PROXY_REDIRECT_URL=https://<arc-node>:8643/oauth2/callback`
+
 Note :
 - `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/realms/dcm4che"` applies **only for** Keycloak v18.0+
   **and if** default [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
@@ -322,11 +357,11 @@ Note :
     - `-e OAUTH2_PROXY_PROVIDER=kibana-oidc` - specifies the OAuth provider.
     - `-e OAUTH2_PROXY_SKIP_PROVIDER_BUTTON` is optional. If set to `true`, it will skip sign-in-page specifying
       `Sign-on with Keycloak` and directly show the Keycloak login page.
-    - `-e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601` - specifies Kibana https URL as upstream endpoint
-    - `-e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/realms/dcm4che` - specifies OpenID Connect issuer URL,
+    - `-e OAUTH2_PROXY_UPSTREAMS=http://<elk-node>:5601` - specifies Kibana https URL as upstream endpoint
+    - `-e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<arc-node>:8843/realms/dcm4che` - specifies OpenID Connect issuer URL,
       wherein (`8843`) port refers `KC_HTTPS_PORT` used on Keycloak container startup
-    - `-e OAUTH2_PROXY_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback` - the redirection URL for the Keycloak Authentication
-      Server callback URL - you have to replace _\<docker-host>_ by the hostname of the docker host, which must be
+    - `-e OAUTH2_PROXY_REDIRECT_URL=https://<arc-node>:8643/oauth2/callback` - the redirection URL for the Keycloak Authentication
+      Server callback URL - you have to replace _\<arc-node>_ by the hostname of the Archive Node, which must be
       resolvable by your DNS server.
     - `-e OAUTH2_PROXY_ALLOWED_ROLES=auditlog` - (keycloak-oidc) restrict logins to members of these roles (may be given multiple times)
     - `-e OAUTH2_PROXY_CLIENT_ID=kibana` - specifies the Client ID used to authenticate to the Keycloak Server,
@@ -416,28 +451,15 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/logstash/filter-hashtree:/usr/share/logstash/data/filter-hashtree
      ```
 
-2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
-    ```INI
-    ARCHIVE_HOST=<arc-node>
-    SYSLOG_HOST=<elk-node>
-    SYSLOG_PORT=8514
-    SYSLOG_PROTOCOL=TLS
-    STORAGE_DIR=/storage/fs1
-    POSTGRES_DB=pacsdb
-    POSTGRES_USER=pacs
-    POSTGRES_PASSWORD=pacs
-    ```
-    You have to replace _\<arc-node>_ and _\<elk-node>_  by the hostnames of the Archive and Elastic Stack node.
-
-3. ##### Create and start the 4 containers by invoking
+2. ##### Create and start the 3 containers by invoking
     ```console
-    $ docker-compose -p dcm4chee up -d logstash kibana
+    $ docker-compose -p dcm4chee up -d
     Creating network "dcm4chee_default" with the default driver
     Creating dcm4chee_elasticsearch_1 ... done
     Creating dcm4chee_logstash_1 ... done
     Creating dcm4chee_kibana_1 ... done
     ```
-    in the directory containing `docker-compose.yml` and `docker-compose.env`.
+    in the directory containing `docker-compose.yml`.
 
 #### On the Database Node
 
@@ -467,24 +489,43 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
             tag: postgres
         ports:
           - "5432:5432"
-        env_file: docker-compose.env
+        environment:
+          POSTGRES_DB: pacsdb
+          POSTGRES_USER: pacs
+          POSTGRES_PASSWORD: pacs
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
+      mariadb:
+        image: mariadb:10.11.4
+        logging:
+          driver: gelf
+          options:
+            gelf-address: "udp://<elk-node>:12201"
+            tag: mariadb
+        ports:
+          - "3306:3306"
+        environment:
+          MYSQL_ROOT_PASSWORD: secret
+          MYSQL_DATABASE: keycloak
+          MYSQL_USER: keycloak
+          MYSQL_PASSWORD: keycloak
+        volumes:
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
+          - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
     ```
     You have to replace _\<elk-node>_  by the hostname of theElastic Stack node.
 
-2. ##### Specify the environment variables in the referenced file `docker-compose.env` as [above](#specify-the-environment-variables-in-the-referenced-file-docker-composeenv-eg).
-
-3. ##### Create and start the 2 containers by invoking
+2. ##### Create and start the 3 containers by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
-    Creating network "dcm4chee_default" with the default driver
-    Creating dcm4chee_ldap_1 ... done 
-    Creating dcm4chee_db_1 ... done
+    Creating dcm4chee_ldap_1          ... done
+    Creating dcm4chee_db_1            ... done
+    Creating dcm4chee_mariadb_1       ... done
     ```
-    in the directory containing `docker-compose.yml` and `docker-compose.env`.
+    in the directory containing `docker-compose.yml`.
 
 #### On the Archive Node
 
@@ -501,20 +542,24 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
             tag: keycloak
         ports:
           - "8843:8843"
-        env_file: docker-compose.env
         environment:
           KC_HTTPS_PORT: 8843
           KC_HOSTNAME: <arc-node>
           KEYCLOAK_ADMIN: admin
           KEYCLOAK_ADMIN_PASSWORD: changeit
-          KC_LOG: file
+          KC_DB: mariadb
+          KC_DB_URL_DATABASE: keycloak
+          KC_DB_URL_HOST: mariadb
+          KC_DB_USERNAME: keycloak
+          KC_DB_PASSWORD: keycloak
+          KC_LOG: file,gelf
+          KC_LOG_GELF_HOST: logstash
           KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN: "true"
-          GELF_ENABLED: "true"
-          LOGSTASH_HOST: logstash
+          ARCHIVE_HOST: <arc-node>
           KIBANA_CLIENT_ID: kibana
-          KIBANA_CLIENT_SECRET: changeit
-          KIBANA_REDIRECT_URL: "https://<docker-host>:8643/oauth2/callback/*"
-          KEYCLOAK_WAIT_FOR: <db-node>:389 <elk-node>:8514
+          KIBANA_CLIENT_SECRET: <kibana-client-secret>
+          KIBANA_REDIRECT_URL: https://<arc-node>:8643/oauth2/callback/*
+          KEYCLOAK_WAIT_FOR: <db-node>:389 <db-node>:3306 <elk-node>:8514
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
@@ -527,9 +572,9 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           OAUTH2_PROXY_HTTPS_ADDRESS: 0.0.0.0:8643
           OAUTH2_PROXY_PROVIDER: keycloak-oidc
           OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
-          OAUTH2_PROXY_UPSTREAMS: "http://kibana:5601"
-          OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/realms/dcm4che"
-          OAUTH2_PROXY_REDIRECT_URL: "https://<docker-host>:8643/oauth2/callback"
+          OAUTH2_PROXY_UPSTREAMS: "http://<elk-node>:5601"
+          OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<arc-node>:8843/realms/dcm4che"
+          OAUTH2_PROXY_REDIRECT_URL: "https://<arc-node>:8643/oauth2/callback"
           OAUTH2_PROXY_ALLOWED_ROLES: auditlog
           OAUTH2_PROXY_CLIENT_ID: kibana
           OAUTH2_PROXY_CLIENT_SECRET: changeit

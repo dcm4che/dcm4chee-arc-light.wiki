@@ -9,6 +9,7 @@ node "Archive Node" {
 node "Database Node" {
 [PostgreSQL]
 [OpenLDAP]
+[MariaDB]
 }
 
 node "Elastic Stack Node" {
@@ -19,17 +20,18 @@ node "Elastic Stack Node" {
 
 Archive --> PostgreSQL
 Archive --> OpenLDAP
-Archive <-> Keycloak
+Archive -> Keycloak
 Archive --> Logstash
+Keycloak --> MariaDB
 Keycloak --> OpenLDAP
 Keycloak --> Logstash
-Keycloak <-> [OAuth2\nProxy]
-[OAuth2\nProxy] -> Kibana
+[OAuth2\nProxy] -> Keycloak
+[OAuth2\nProxy] --> Kibana
 Logstash --> Elasticsearch
 Kibana --> Elasticsearch
 
 () "HTTP(s)" as HTTP1
-() "HTTP(s)" as HTTP2
+() "HTTPS" as HTTP2
 () "HTTP(s)" as HTTP3
 HL7 -- Archive
 DICOM -- Archive

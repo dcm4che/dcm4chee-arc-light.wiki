@@ -233,15 +233,19 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e KC_HOSTNAME=<docker-host> \
                -e KEYCLOAK_ADMIN=admin \
                -e KEYCLOAK_ADMIN_PASSWORD=changeit \
-               -e KC_DB: mariadb
-               -e KC_DB_URL_DATABASE: keycloak
-               -e KC_DB_URL_HOST: mariadb
-               -e KC_DB_USERNAME: keycloak
-               -e KC_DB_PASSWORD: keycloak
-               -e KC_LOG=file \
+               -e KC_DB=mariadb \
+               -e KC_DB_URL_DATABASE=keycloak \
+               -e KC_DB_URL_HOST=mariadb \
+               -e KC_DB_USERNAME=keycloak \
+               -e KC_DB_PASSWORD=keycloak \
+               -e KC_LOG=file,gelf \
+               -e KC_LOG_GELF_HOST=logstash \
                -e KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN=true \
                -e ARCHIVE_HOST=<docker-host> \
-               -e KEYCLOAK_WAIT_FOR=ldap:389 mariadb:3306 \
+               -e KIBANA_CLIENT_ID=kibana \
+               -e KIBANA_CLIENT_SECRET=<kibana-client-secret> \
+               -e KIBANA_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback/* \
+               -e KEYCLOAK_WAIT_FOR=ldap:389 mariadb:3306 logstash:8514 \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
@@ -251,15 +255,14 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     by
     - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201` , `--log-opt tag=keycloak` -
       configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
-    - `-e GELF_ENABLED=true` and `-e LOGSTASH_HOST=logstash` - enables the [Quarkus GELF Logger](https://quarkus.io/guides/centralized-log-management)
+    - `-e KC_LOG=file,gelf` and `-e KC_LOG_GELF_HOST=logstash` - enables the [Quarkus GELF Logger](https://quarkus.io/guides/centralized-log-management)
       to emit System logs to Logstash.
     - `-e KIBANA_CLIENT_ID=kibana` - specifies Keycloak client ID for securing the UI of Kibana.
-    - `-e KIBANA_CLIENT_SECRET=changeit` - specifies Secret for Keycloak client for securing the UI of Kibana.
-    - `-e KIBANA_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback/*` - specifies the Redirect URL of Keycloak client for securing the UI of Kibana.
-    - `-e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514"` - delays the start of Keycloak until OpenLDAP **and Logstash**
-      are listening on the specified ports.
-    - `-e KIBANA_CLIENT_SECRET=<kibana-client-secret>` - specifies client secret for _Confidential_ type _kibana_ client. 
+    - `-e KIBANA_CLIENT_SECRET=<kibana-client-secret>` - specifies client secret for _Confidential_ type _kibana_ client.
       The same value shall be used in _oauth2-proxy_ container startup explained below.
+    - `-e KIBANA_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback/*` - specifies the Redirect URL of Keycloak client for securing the UI of Kibana.
+    - `-e KEYCLOAK_WAIT_FOR="ldap:389 mariadb:3306 logstash:8514"` - delays the start of Keycloak until OpenLDAP, MariaDB
+      **and Logstash** are listening on the specified ports.
 
    See further [environment variables of Keycloak](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
 
@@ -569,9 +572,13 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           KC_DB_URL_HOST: mariadb
           KC_DB_USERNAME: keycloak
           KC_DB_PASSWORD: keycloak
-          KC_LOG: file
+          KC_LOG: file,gelf
+          KC_LOG_GELF_HOST: logstash
           KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN: "true"
           ARCHIVE_HOST: <docker-host>
+          KIBANA_CLIENT_ID: kibana
+          KIBANA_CLIENT_SECRET: <kibana-client-secret>
+          KIBANA_REDIRECT_URL: https://<docker-host>:8643/oauth2/callback/*
           KEYCLOAK_WAIT_FOR: ldap:389 mariadb:3306 logstash:8514
         depends_on:
           - ldap
@@ -594,7 +601,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           OAUTH2_PROXY_REDIRECT_URL: "https://<docker-host>:8643/oauth2/callback"
           OAUTH2_PROXY_ALLOWED_ROLES: auditlog
           OAUTH2_PROXY_CLIENT_ID: kibana
-          OAUTH2_PROXY_CLIENT_SECRET: changeit
+          OAUTH2_PROXY_CLIENT_SECRET: <kibana-client-secret>
           OAUTH2_PROXY_EMAIL_DOMAINS: "*"
           OAUTH2_PROXY_OIDC_EMAIL_CLAIM: "sub"
           OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL: "true"
@@ -614,7 +621,10 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
             tag: postgres
         ports:
           - "5432:5432"
-        env_file: docker-compose.env
+        environment:
+          POSTGRES_DB: pacsdb
+          POSTGRES_USER: pacs
+          POSTGRES_PASSWORD: pacs
         depends_on:
           - logstash
         volumes:
