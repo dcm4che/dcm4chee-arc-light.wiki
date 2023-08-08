@@ -115,7 +115,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-openldap-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e SYSLOG_HOST=<elk-node>` - you have to replace
-    _\<arc-node>_and _\<elk-node>_ by the hostnames of the Archive and the Elastic Stack Node.
+    _\<arc-node> _and _\<elk-node>_ by the hostnames of the Archive and the Elastic Stack Node.
 
 3. ##### Start PostgreSQL Server
 
