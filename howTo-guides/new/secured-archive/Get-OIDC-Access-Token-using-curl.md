@@ -74,7 +74,7 @@ Replace `<docker-host>` below with the hostname of the docker host.
 
 ```bash
 $ TOKEN=`echo $RESULT | sed 's/.*access_token":"\([^"]*\).*/\1/'`
-$ curl -H "Authorization: Bearer $TOKEN" http://<docker-host>:8880/dcm4chee-arc/aets/DCM4CHEE/rs/studies/count
+$ curl -H "Authorization: Bearer $TOKEN" http://<docker-host>:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/count
 {"count":0}
 ```
 
