@@ -21,6 +21,7 @@ you still have to open an [issue in dcm4chee-arc-light](https://github.com/dcm4c
 | **Language** | **Locale** |
 | --- | --- |
 | English (default) | en |
+| Spanish | es |
 | Chinese | zh |
 | German | de |
 | Hindi | hi |
