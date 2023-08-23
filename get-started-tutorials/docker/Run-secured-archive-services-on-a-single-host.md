@@ -83,13 +83,12 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e KC_DB_USERNAME: keycloak
                -e KC_DB_PASSWORD: keycloak
                -e KC_LOG=file \
-               -e KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN=true \
                -e ARCHIVE_HOST=<docker-host> \
                -e KEYCLOAK_WAIT_FOR=ldap:389 mariadb:3306 \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
-               -d dcm4che/keycloak:21.0.2
+               -d dcm4che/keycloak:21.1.2
     ```
 
     ```
@@ -134,11 +133,6 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     KC_LOG=file
     ```
     enables logging to file `/opt/keycloak/data/keycloak.log`, instead of logging to the standard output.
-
-    ```
-    KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN=true
-    ```
-    enables legacy `redirect_uri` query parameter for logout - required for logout by UI of current archive version (5.30.0).
 
     If you set the environment variables `LDAP_BASE_DN`, `LDAP_ROOTPASS` for the LDAP server container, you have to set
     that environment variables also for the Keycloak container. Otherwise Keycloak will fail to connect to the LDAP
@@ -216,7 +210,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.30.0-secure
+               -d dcm4che/dcm4chee-arc-psql:5.31.0-secure
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     only by
@@ -224,9 +218,9 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
       the bridge network using the right port, specified by keycloak container `-e KC_HTTPS_PORT=8843`,
     - `-e UI_AUTH_SERVER_URL=https://<docker-host>:8843` - you have to replace _\<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
-    - `-d dcm4che/dcm4chee-arc-psql:5.30.0-secure` - to select the Docker image for the Archive with secured UI and
+    - `-d dcm4che/dcm4chee-arc-psql:5.31.0-secure` - to select the Docker image for the Archive with secured UI and
       secured RESTful services. If you want to secure the Archive UI without securing the RESTful services use
-      `-d dcm4che/dcm4chee-arc-psql:5.30.0-secure-ui` instead.
+      `-d dcm4che/dcm4chee-arc-psql:5.31.0-secure-ui` instead.
 
     If you set the environment variables `REALM_NAME` or `SSL_REQUIRED` for the Keycloak server container, you have to
     set that environment variables also for the Archive container. Otherwise the background out of band REST invocation
@@ -246,7 +240,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
    - If you changed the default realm name `dcm4che` by environment variable [REALM_NAME](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#realm_name)
      for Keycloak and Archive Containers, replace `dcm4che` by that value in the URL.
 
-    Keycloak docker image `dcm4che/keycloak:21.0.2` and newer creates an OIDC client for the Archive UI on first
+    Keycloak docker image `dcm4che/keycloak:21.1.2` and newer creates an OIDC client for the Archive UI on first
     startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables) :
     - [`UI_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#ui_client_id)
     - [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host)
@@ -276,7 +270,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     Access to the [Wildfly Administration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting%20Wildfly%20Adminstration%20Console%20With%20Keycloak.html).
 
-    Keycloak docker image `dcm4che/keycloak:21.0.2` and newer creates also another OIDC client for the Wildfly Administration
+    Keycloak docker image `dcm4che/keycloak:21.1.2` and newer creates also another OIDC client for the Wildfly Administration
     Console on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
     [`WILDFLY_CONSOLE`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#wildfly_console),
     [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host) and
@@ -411,7 +405,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.3-30.0
+        image: dcm4che/slapd-dcm4chee:2.6.5-31.0
         logging:
           driver: json-file
           options:
@@ -442,7 +436,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:21.0.2
+        image: dcm4che/keycloak:21.1.2
         logging:
           driver: json-file
           options:
@@ -460,7 +454,6 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           KC_DB_USERNAME: keycloak
           KC_DB_PASSWORD: keycloak
           KC_LOG: file
-          KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN: "true"
           ARCHIVE_HOST: <docker-host>
           KEYCLOAK_WAIT_FOR: ldap:389 mariadb:3306
         depends_on:
@@ -471,7 +464,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       db:
-        image: dcm4che/postgres-dcm4chee:15.2-30
+        image: dcm4che/postgres-dcm4chee:15.3-31
         logging:
           driver: json-file
           options:
@@ -487,7 +480,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.30.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.31.0-secure
         ports:
           - "8080:8080"
           - "8443:8443"

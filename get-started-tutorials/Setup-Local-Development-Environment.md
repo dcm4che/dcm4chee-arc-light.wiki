@@ -124,7 +124,7 @@ you can proceed with deploying your archive in Wildfly following either :
   - Start the `arc` container
   
   Note : 
-  - Replace `x.x` with your current built version number f.e. `5.29.2`
+  - Replace `x.x` with your current built version number f.e. `5.31.0`
   - `{db}` by default would be `psql`, else replace with the DB backend you used for installing / building your archive application.
   - Likewise `{secure}` is applicable only if you have installed / built secured (UI / REST) versions of the archive. 
 

@@ -73,7 +73,7 @@ services:
       placement:
         constraints: [node.hostname == elk-node]
   ldap:
-    image: dcm4che/slapd-dcm4chee:2.6.3-30.0
+    image: dcm4che/slapd-dcm4chee:2.6.5-31.0
     logging:
       driver: gelf
       options:
@@ -119,7 +119,7 @@ services:
       placement:
         constraints: [node.hostname == db-node]
   keycloak:
-    image: dcm4che/keycloak:21.0.2
+    image: dcm4che/keycloak:21.1.2
     logging:
       driver: gelf
       options:
@@ -142,7 +142,6 @@ services:
       KC_DB_PASSWORD: keycloak
       KC_LOG: file,gelf
       KC_LOG_GELF_HOST: logstash
-      KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN: "true"
       ARCHIVE_HOST: arc-node
       KIBANA_CLIENT_ID: kibana
       KIBANA_CLIENT_SECRET: <kibana-client-secret>
@@ -186,7 +185,7 @@ services:
       placement:
         constraints: [node.hostname == arc-node]
   db:
-    image: dcm4che/postgres-dcm4chee:15.2-30
+    image: dcm4che/postgres-dcm4chee:15.3-31
     logging:
       driver: gelf
       options:
@@ -210,7 +209,7 @@ services:
       placement:
         constraints: [node.hostname == db-node]
   arc:
-    image: dcm4che/dcm4chee-arc-psql:5.30.0-secure
+    image: dcm4che/dcm4chee-arc-psql:5.31.0-secure
     logging:
       driver: gelf
       options:

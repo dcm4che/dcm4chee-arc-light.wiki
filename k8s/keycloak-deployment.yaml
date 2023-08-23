@@ -19,7 +19,7 @@ spec:
         kubernetes.io/hostname: gunter-nb
       containers:
         - name: keycloak
-          image: dcm4che/keycloak:20.0.2
+          image: dcm4che/keycloak:21.1.2
           env:
             - name: ARCHIVE_HOST
               value: "gunter-nb"
@@ -48,8 +48,6 @@ spec:
                 secretKeyRef:
                   name: mariadb-secret
                   key: MYSQL_PASSWORD
-            - name: KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_SUPPRESS_LOGOUT_CONFIRMATION_SCREEN
-              value: "true"
             - name: KC_LOG
               value: file
             - name: GELF_ENABLED
