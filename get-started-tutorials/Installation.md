@@ -27,7 +27,7 @@ Content
 Requirements
 ------------
 - Java SE 11 or later - tested with [OpenJDK](http://openjdk.java.net)
-- [Wildfly 26.1.2](https://github.com/wildfly/wildfly/releases/download/26.1.2.Final/wildfly-26.1.2.Final.zip) - DCM4CHEE Archive 5.29.1+ **can't** be deployed to Wildfly 27.x!
+- [Wildfly 29.0.1](https://github.com/wildfly/wildfly/releases/download/29.0.1.Final/wildfly-29.0.1.Final.zip)
 - Supported SQL Database:
   - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
   - [PostgreSQL 14.3](http://www.postgresql.org/download)
