@@ -1,6 +1,6 @@
 For older releases go [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-older-releases)
 
-**Latest released archive version is 5.31.0**
+**Latest released archive version is 5.31.1**
 
 Install DCM4CHEE Archive 5.x
 ============================
@@ -736,8 +736,8 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
 18. Version 5.23.3 onwards, archive UI and archive backend are independent of each other and shall be deployed separately. 
     Deploy DCM4CHEE Archive Backend 5.x and DCM4CHEE Archive UI 5.x using JBoss CLI, e.g.:
 
-        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.31.0-psql.ear
-        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.31.0.war
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.31.1-psql.ear
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.31.1.war
 
     Verify that DCM4CHEE Archive Backend and UI was deployed and started successfully, e.g.:
 
@@ -758,8 +758,8 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
 
     Undeploy DCM4CHEE Archive Backend and UI at any time using JBoss CLI, e.g.:
 
-        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.31.0-psql.ear
-        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ui2-5.31.0.war
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.31.1-psql.ear
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ui2-5.31.1.war
 
         15:03:27,295 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 121) WFLYUT0022: Unregistered web context: '/dcm4chee-arc' from server 'default-server'
         15:03:27,296 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 118) WFLYUT0022: Unregistered web context: '/dcm4chee-arc/xsl' from server 'default-server'
