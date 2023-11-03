@@ -19,7 +19,7 @@ spec:
         kubernetes.io/hostname: gunter-nb
       containers:
         - name: keycloak
-          image: dcm4che/keycloak:21.1.2
+          image: dcm4che/keycloak:22.0.4
           env:
             - name: ARCHIVE_HOST
               value: "gunter-nb"

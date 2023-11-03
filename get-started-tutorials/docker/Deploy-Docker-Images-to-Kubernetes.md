@@ -465,7 +465,7 @@ spec:
         kubernetes.io/hostname: <db-node>
       containers:
         - name: ldap
-          image: dcm4che/slapd-dcm4chee:2.6.5-31.0
+          image: dcm4che/slapd-dcm4chee:2.6.5-31.1
           env:
             - name: LDAP_URLS
               value: ldap:/// ldaps:///
@@ -564,7 +564,7 @@ spec:
         kubernetes.io/hostname: `<db-node>`
       containers:
         - name: db
-          image: dcm4che/postgres-dcm4chee:15.3-31
+          image: dcm4che/postgres-dcm4chee:15.4-31
           envFrom:
             - secretRef:
                 name: postgres-secret
@@ -733,7 +733,7 @@ spec:
         kubernetes.io/hostname: <arc-node>
       containers:
         - name: keycloak
-          image: dcm4che/keycloak:19.0.1
+          image: dcm4che/keycloak:22.0.4
           env:
             - name: LDAP_URL
               value: "ldap://ldap:389"
@@ -1220,9 +1220,9 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     elasticsearch       1/1     1            1           133m    elasticsearch       elasticsearch:8.4.2                       app=elasticsearch
     logstash            1/1     1            1           130m    logstash            dcm4che/logstash-dcm4chee:8.4.2-15        app=logstash
     kibana              1/1     1            1           129m    kibana              kibana:8.4.2                              app=kibana
-    ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.5-31.0         app=ldap
-    db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:15.3-31         app=db
-    keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:21.1.2                   app=keycloak
+    ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.5-31.1         app=ldap
+    db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:15.4-31         app=db
+    keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:22.0.4                   app=keycloak
     mariadb             1/1     1            1           54m     mariadb             mariadb:10.7.3                            app=mariadb
     kibana-oauth2proxy  1/1     1            1           9m56s   kibana-oauth2proxy  dcm4che/oauth2-proxy:7.3.0                app=kibana-oauth2proxy
     arc                 1/1     1            1           6m25s   arc                 dcm4che/dcm4chee-arc-psql:5.27.0-secure   app=arc
