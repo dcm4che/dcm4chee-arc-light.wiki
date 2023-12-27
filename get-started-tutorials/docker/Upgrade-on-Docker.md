@@ -341,7 +341,7 @@ $ docker exec slapd-container-name assign-role-to-user auth admin
 and unassign previous `user` role from all users - except from regular user `user` - by
 ```console
 $ docker exec slapd-container-name unassign-role-to-user auth root
-$ docker exec slapd-container-name assign-role-to-user auth admin
+$ docker exec slapd-container-name unassign-role-to-user auth admin
 ```
 
 ## Upgrading PostgreSQL major version
