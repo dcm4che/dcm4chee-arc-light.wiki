@@ -323,8 +323,7 @@ $ docker exec slapd-container-name init-ui-config
 ```
 
 In v5.31.2, the [user role required for authentification by OIDC was separated from user roles associated with permissions](https://github.com/dcm4che/dcm4chee-arc-light/issues/4318)
-which implied a change of the default value of [`AUTH_USER_ROLE`](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#auth_user_role)
-from `user` to `auth` and of assigned roles of pre-configured users:
+which implied a change of assigned roles of pre-configured users:
 
 Name | Password | Role(s)
 --- | --- | --- 
