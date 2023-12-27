@@ -3,13 +3,13 @@ For older releases go [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/
 ## Docker images
 Repository | Tag(s)                                                   | Description
 --- |----------------------------------------------------------| ---
-[dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.6.5-31.1`                                             | OpenLDAP server (slapd) with schemas and default configuration for dcm4che Archive 5
+[dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.6.5-31.2`                                             | OpenLDAP server (slapd) with schemas and default configuration for dcm4che Archive 5
 [dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `15.4-31`, `14.9-31`, `13.12-31`, `12.16-31`, `11.21-31` | PostgreSQL 15/14/13/12/11 for dcm4che Archive 5
-[dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.31.1`, `5.31.1-secure`, `5.31.1-secure-ui`            | Wildfly 24.0.1 with deployed dcm4che Archive 5 for use with PostgreSQL as DB
-[dcm4che/keycloak](https://hub.docker.com/r/dcm4che/keycloak) | `22.0.4`                                                 | Keycloak 22.0.4
+[dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.31.2`, `5.31.2-secure`, `5.31.2-secure-ui`            | Wildfly 30.0.1 with deployed dcm4che Archive 5 for use with PostgreSQL as DB
+[dcm4che/keycloak](https://hub.docker.com/r/dcm4che/keycloak) | `23.0.3`                                                 | Keycloak 23.0.3
 [dcm4che/oauth2-proxy](https://hub.docker.com/r/dcm4che/oauth2-proxy) | `7.3.0`                                                  | OAuth2 Proxy 7.3.0 for securing access to System and Audit Logs via [Kibana](https://www.elastic.co/products/kibana)
 [dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `8.4.2-15`                                               | Logstash 8.4.2 for dcm4che Archive 5.x
-[dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) | `5.31.1`                                                 | dcm4che Library and Tools 
+[dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) | `5.31.2`                                                 | dcm4che Library and Tools 
 
 
 ##### Notes:
@@ -18,7 +18,7 @@ OpenLDAP server (slapd) and `Y.Y` the minor and patch version number of the incl
 which have to match with the version of the used Archive docker image.
 
 2. `dcm4che/postgres-dcm4chee` tag is of the form `X.X-Y` where `X.X` is the version of the included PostgreSQL and
-`Y` the minor version number of the Archive docker image which match with the intialized datebase schema by this
+`Y` the minor version number of the Archive docker image which match with the initialized database schema by this
 PostgreSQL docker image.
 
 ## Docker Installation
