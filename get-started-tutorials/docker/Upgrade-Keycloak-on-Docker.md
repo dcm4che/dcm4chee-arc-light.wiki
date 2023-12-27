@@ -13,7 +13,7 @@ environment variables](https://github.com/dcm4che/dcm4chee-arc-light/issues/3658
 new Keycloak image can be found [here](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
 
 Upgrade steps differ slightly depending upon which LDAP version one is upgrading from, as well as the type of DB backend 
-used for Keycloak. Ensure to upgrade to latest Keycloak (_dcm4che/keycloak:21.0.2_) and LDAP (_dcm4che/slapd-dcm4chee:2.6.3-30.0_)
+used for Keycloak. Ensure to upgrade to latest Keycloak (_dcm4che/keycloak:23.0.3_) and LDAP (_dcm4che/slapd-dcm4chee:2.6.5-30.1_)
 images.
 **Note: These upgrade steps are effective only for Keycloak setups with LDAP User Federation**
 

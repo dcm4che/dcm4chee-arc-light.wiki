@@ -465,8 +465,8 @@ Creating dcm4cheearc_arc_1  ... done
 
 ## (Optional) purge docker images of previous version
 ```console
-$ docker rmi dcm4che/slapd-dcm4chee:2.6.3-31.1 dcm4che/dcm4chee-arc-psql:5.31.1
-Untagged: dcm4che/slapd-dcm4chee:2.6.3-31.1
+$ docker rmi dcm4che/slapd-dcm4chee:2.6.5-31.1 dcm4che/dcm4chee-arc-psql:5.31.1
+Untagged: dcm4che/slapd-dcm4chee:2.6.5-31.1
 Untagged: dcm4che/slapd-dcm4chee@sha256:3cb9b594b1c8c348ffd37d16a416268dbf3cb3106e603d6531d529a31bb49a82
 Deleted: sha256:42c3b1a33513018b48c906d9e6d92a5f3a3c7ce97e2e94dd82fb71ade62449be
 Deleted: sha256:9ad20c64f2ef48d44c1739fcb1654c2770b49738c567020eb5c1a4cde8c62085
