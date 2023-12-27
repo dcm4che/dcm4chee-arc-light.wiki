@@ -6,7 +6,7 @@
     - [How to install Multipass on Linux](https://multipass.run/docs/installing-on-linux)
     - [How to install Multipass on macOS](https://multipass.run/docs/installing-on-macos)
     - [How to install Multipass on Windows](https://multipass.run/docs/installing-on-windows)
-2. Prepare a [Cloud-init](https://cloud-init.io/) YAML file [`docker-cloud-config.yml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/docker-cloud-config.yml):
+2. Prepare a [Cloud-init](https://cloud-init.io/) YAML file [`docker-cloud-config.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/get-started-tutorials/docker/docker-cloud-config.yaml):
     ```yaml
     #cloud-config
     
