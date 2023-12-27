@@ -30,7 +30,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host1-ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.5-31.1
+        image: dcm4che/slapd-dcm4chee:2.6.5-31.2
         logging:
           driver: json-file
           options:
@@ -69,7 +69,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:22.0.4
+        image: dcm4che/keycloak:23.0.3
         logging:
           driver: json-file
           options:
@@ -114,7 +114,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.31.1-secure
+        image: dcm4che/dcm4chee-arc-psql:5.31.2-secure
         logging:
           driver: json-file
           options:
@@ -152,7 +152,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host2-ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.5-31.1
+        image: dcm4che/slapd-dcm4chee:2.6.5-31.2
         logging:
           driver: json-file
           options:
@@ -192,7 +192,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:22.0.4
+        image: dcm4che/keycloak:23.0.3
         logging:
           driver: json-file
           options:
@@ -232,7 +232,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.31.1-secure
+        image: dcm4che/dcm4chee-arc-psql:5.31.2-secure
         ports:
           - "8080:8080"
           - "8443:8443"

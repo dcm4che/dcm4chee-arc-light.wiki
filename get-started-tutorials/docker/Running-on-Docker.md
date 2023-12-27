@@ -39,9 +39,9 @@ you have to install Docker on each of the hosts.
 
   Name | Password | Role(s)
   --- | --- | --- 
-  `root` | `changeit` | `user`<br/> `root`<br/> `auditlog`<br/> `ADMINISTRATOR`<br/> all roles specified by client `realm-management`
-  `admin` | `changeit` | `user`<br/> `admin`
-  `user` | `changeit`| `user`
+  `root` | `changeit` | `auth`<br/> `root`<br/> `auditlog`<br/> `ADMINISTRATOR`<br/> all roles specified by client `realm-management`
+  `admin` | `changeit` | `auth`<br/> `admin`
+  `user` | `changeit`| `auth`<br/> `user`
 - Wildfly Administration Console: `http://<docker-host>:9990`, login with Username: `root`, Password: `changeit`.
 - DICOM QIDO-RS Base URL: `http://<docker-host>:8080/dcm4chee-arc/aets/DCM4CHEE/rs`
 - DICOM STOW-RS Base URL: `http://<docker-host>:8080/dcm4chee-arc/aets/DCM4CHEE/rs`

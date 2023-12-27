@@ -95,7 +95,7 @@ $ docker run --network=default --name ldap \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.6.5-31.1
+           -d dcm4che/slapd-dcm4chee:2.6.5-31.2
            
 $ docker run --network=default --name keycloak \
            -p 8880:8880 \
@@ -116,7 +116,7 @@ $ docker run --network=default --name keycloak \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/keycloak/data:/opt/keycloak/data \
            -v /var/local/dcm4chee-arc/keycloak/themes:/opt/keycloak/themes \
-           -d dcm4che/keycloak:22.0.4
+           -d dcm4che/keycloak:23.0.3
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images in `docker-compose.yaml` 
 and environment variables accordingly,
@@ -125,7 +125,7 @@ and environment variables accordingly,
 version: "3"
 services:
   ldap:
-    image: dcm4che/slapd-dcm4chee:2.6.5-31.1
+    image: dcm4che/slapd-dcm4chee:2.6.5-31.2
     logging:
       driver: json-file
       options:
@@ -138,7 +138,7 @@ services:
       - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
       - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
   keycloak:
-    image: dcm4che/keycloak:22.0.4
+    image: dcm4che/keycloak:23.0.3
     logging:
       driver: json-file
       options:
