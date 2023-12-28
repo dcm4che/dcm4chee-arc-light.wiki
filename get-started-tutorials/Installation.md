@@ -433,7 +433,7 @@ Import default configuration into LDAP Server
        IOCM_WRONG_MWL
        ````
    - If one or more of the above default application entities are changed, ensure to also update the associated `AE Title` 
-    and AET value in `Web Service Path` in the corresponding [[Web Application(s)]]  
+    and AET value in `Web Service Path` in the corresponding [[Web Application]]  
        ````
        AS_RECEIVED
        AS_RECEIVED-WADO

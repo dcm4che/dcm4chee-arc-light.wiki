@@ -14,7 +14,7 @@ of `Archive Network AE`. As per one's application needs, enter values in field `
 if required and `Save`.
 
 By default `DCM4CHEE` AE has a web application configured and associated to it, to enable querying for studies using 
-DICOM Web Services (QIDO). If a different AE has been created, ensure that [[Web Application(s)]] is also configured for the 
+DICOM Web Services (QIDO). If a different AE has been created, ensure that [[Web Application]] is also configured for the 
 same.
 
 ### Using LDAP
