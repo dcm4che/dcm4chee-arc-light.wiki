@@ -59,6 +59,9 @@
     - `-d 10G` - allocating 10 GB diskspace for the created VM (default: 5G) 
     - `-m 4G` - allocating 4 GB of memory for the created VM (default: 1G)
     
+    On Linux, `docker-cloud-config.yaml` have to be located in the user's home directory to be accessible
+    by the multipass snap application.
+    
     See
     ```console
     $ multipass launch -h
