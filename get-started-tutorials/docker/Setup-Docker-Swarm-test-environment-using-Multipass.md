@@ -42,7 +42,11 @@
         groups: [docker]
     ```
     to facilitate installation of Docker Engine on launching a new VM.
-3. Create and start a new VM with installed Docker Engine for each node (e.g.):
+    
+    On Linux, `docker-cloud-config.yaml` have to be located in the user's home directory to be accessible
+    by the Multipass Snap application.
+    
+4. Create and start a new VM with installed Docker Engine for each node (e.g.):
     ```console
     $ multipass launch -n arc-node -d 10G -m 4G --cloud-init docker-cloud-config.yaml
     Launched: arc-node
@@ -58,9 +62,6 @@
     with
     - `-d 10G` - allocating 10 GB diskspace for the created VM (default: 5G) 
     - `-m 4G` - allocating 4 GB of memory for the created VM (default: 1G)
-    
-    On Linux, `docker-cloud-config.yaml` have to be located in the user's home directory to be accessible
-    by the multipass snap application.
     
     See
     ```console
