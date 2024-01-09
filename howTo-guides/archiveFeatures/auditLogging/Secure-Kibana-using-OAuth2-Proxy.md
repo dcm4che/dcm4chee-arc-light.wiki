@@ -37,7 +37,7 @@ configuration.
 version: "3"
 services:
   kibana-oauth:
-    image: dcm4che/oauth2-proxy:7.3.0
+    image: dcm4che/oauth2-proxy:7.5.1
     ports:
       - "8643:8643"
     restart: on-failure

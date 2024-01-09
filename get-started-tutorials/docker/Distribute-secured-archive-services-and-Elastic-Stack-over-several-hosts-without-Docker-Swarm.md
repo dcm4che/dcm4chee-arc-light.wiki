@@ -335,7 +335,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e OAUTH2_PROXY_TLS_CERT_FILE=/etc/certs/cert.pem \
                -e OAUTH2_PROXY_TLS_KEY_FILE=/etc/certs/key.pem \
                -e OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR=/templates \
-               -d dcm4che/oauth2-proxy:7.3.0 \
+               -d dcm4che/oauth2-proxy:7.5.1 \
     ```
    which differs from [Run secured archive services and Elastic Stack on a single host](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-oauth2-proxy-securing-kibana)
    by
@@ -387,7 +387,7 @@ Note :
       `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` to refer their paths inside of the container.
 
     ```
-    $ docker run --rm dcm4che/oauth2-proxy:7.3.0 help
+    $ docker run --rm dcm4che/oauth2-proxy:7.5.1 help
     ```
    will show all available environment variables and command options. See also [OAuth2 Proxy](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/overview/)
    as well as [Keycloak OIDC Auth Provider](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/oauth_provider#keycloak-oidc-auth-provider) of
@@ -567,7 +567,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       oauth2-proxy:
-        image: dcm4che/oauth2-proxy:7.3.0
+        image: dcm4che/oauth2-proxy:7.5.1
         ports:
           - "8643:8643"
         environment:

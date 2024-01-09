@@ -924,7 +924,7 @@ spec:
         kubernetes.io/hostname: <arc-node>
       containers:
         - name: kibana-oauth2proxy
-          image: dcm4che/oauth2-proxy:7.3.0
+          image: dcm4che/oauth2-proxy:7.5.1
           env:
             - name: OAUTH2_PROXY_CLIENT_ID
               valueFrom:
@@ -1224,7 +1224,7 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:15.4-31         app=db
     keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:23.0.3                   app=keycloak
     mariadb             1/1     1            1           54m     mariadb             mariadb:10.7.3                            app=mariadb
-    kibana-oauth2proxy  1/1     1            1           9m56s   kibana-oauth2proxy  dcm4che/oauth2-proxy:7.3.0                app=kibana-oauth2proxy
+    kibana-oauth2proxy  1/1     1            1           9m56s   kibana-oauth2proxy  dcm4che/oauth2-proxy:7.5.1                app=kibana-oauth2proxy
     arc                 1/1     1            1           6m25s   arc                 dcm4che/dcm4chee-arc-psql:5.27.0-secure   app=arc
     ```
 

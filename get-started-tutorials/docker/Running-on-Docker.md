@@ -7,7 +7,7 @@ Repository | Tag(s)                                                   | Descript
 [dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `15.4-31`, `14.9-31`, `13.12-31`, `12.16-31`, `11.21-31` | PostgreSQL 15/14/13/12/11 for dcm4che Archive 5
 [dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.31.2`, `5.31.2-secure`, `5.31.2-secure-ui`            | Wildfly 30.0.1 with deployed dcm4che Archive 5 for use with PostgreSQL as DB
 [dcm4che/keycloak](https://hub.docker.com/r/dcm4che/keycloak) | `23.0.3`                                                 | Keycloak 23.0.3
-[dcm4che/oauth2-proxy](https://hub.docker.com/r/dcm4che/oauth2-proxy) | `7.3.0`                                                  | OAuth2 Proxy 7.3.0 for securing access to System and Audit Logs via [Kibana](https://www.elastic.co/products/kibana)
+[dcm4che/oauth2-proxy](https://hub.docker.com/r/dcm4che/oauth2-proxy) | `7.5.1`                                                  | OAuth2 Proxy 7.5.1 for securing access to System and Audit Logs via [Kibana](https://www.elastic.co/products/kibana)
 [dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `8.4.2-15`                                               | Logstash 8.4.2 for dcm4che Archive 5.x
 [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) | `5.31.2`                                                 | dcm4che Library and Tools 
 

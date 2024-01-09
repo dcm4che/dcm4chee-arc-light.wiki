@@ -718,7 +718,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
            -e OAUTH2_PROXY_TLS_CERT_FILE=/etc/certs/cert.pem \
            -e OAUTH2_PROXY_TLS_KEY_FILE=/etc/certs/key.pem \
            -e OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR=/templates \
-           -d dcm4che/oauth2-proxy:7.3.0
+           -d dcm4che/oauth2-proxy:7.5.1
        ```
 
 Note :
@@ -764,7 +764,7 @@ Note :
        `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` to refer their paths inside of the container.
 
        ```
-       $ docker run --rm dcm4che/oauth2-proxy:7.3.0 help
+       $ docker run --rm dcm4che/oauth2-proxy:7.5.1 help
        ```
    will show all available environment variables and command options. See also [OAuth2 Proxy](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/overview/)
    as well as [Keycloak OIDC Auth Provider](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/oauth_provider#keycloak-oidc-auth-provider) of
@@ -778,7 +778,7 @@ Note :
    26xg4sn0vb0q        arc                      replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.31.2-secure               *:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:11112->11112/tcp,*:2575->2575/tcp
    dtksw5sv18xt        keycloak                 replicated          1/1                 dcm4che/keycloak:23.0.3                               *:8843->8843/tcp
    jt50ort8c7qw        ldap                     replicated          1/1                 dcm4che/slapd-dcm4chee:2.6.5-31.2                     *:389->389/tcp
-   ku6wx87ap9y9        oauth2-proxy             replicated          1/1                 dcm4che/oauth2-proxy:7.3.0                            *:8643->8643/tcp
+   ku6wx87ap9y9        oauth2-proxy             replicated          1/1                 dcm4che/oauth2-proxy:7.5.1                            *:8643->8643/tcp
    pkkqh4zvvop0        logstash                 replicated          1/1                 dcm4che/logstash-dcm4chee:8.4.2-15                    *:12201->12201/udp,*:8514->8514/udp,*:8514->8514/tcp
    rn7n79g36u30        db                       replicated          1/1                 dcm4che/postgres-dcm4chee:15.4-31                     *:5432->5432/tcp
    v991z4viy2cn        elasticsearch            replicated          1/1                 docker.elastic.co/elasticsearch/elasticsearch:8.4.2   *:9200->9200/tcp,*:9300->9300/tcp
@@ -791,7 +791,7 @@ Note :
    76janjrnoca8        elasticsearch.1            docker.elastic.co/elasticsearch/elasticsearch:8.4.2   elk-node            Running             Running 4 minutes ago                                
    nqfj2jw1zosw        arc.1                      dcm4che/dcm4chee-arc-psql:5.31.2-secure               arc-node            Running             Running 4 minutes ago                                       
    9w2osm5k7dqy        db.1                       dcm4che/postgres-dcm4chee:15.4-31                     db-node             Running             Running about a minute ago                                  
-   829g3b2jtm5m        oauth2-proxy.1             dcm4che/oauth2-proxy:7.3.0                            arc-node            Running             Running about a minute ago                                  
+   829g3b2jtm5m        oauth2-proxy.1             dcm4che/oauth2-proxy:7.5.1                            arc-node            Running             Running about a minute ago                                  
    117jw1w92pjr        keycloak.1                 dcm4che/keycloak:23.0.3                               arc-node            Running             Running 4 minutes ago                                       
    x0f08a5i4x4q        ldap.1                     dcm4che/slapd-dcm4chee:2.6.5-31.2                     db-node             Running             Running about a minute ago                                  
    mxbin0wv2h7s        logstash.1                 dcm4che/logstash-dcm4chee:8.4.2-15                    elk-node            Running             Running about a minute ago                                  
@@ -996,7 +996,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           placement:
             constraints: [node.hostname == <arc-node>]
       oauth2-proxy:
-        image: dcm4che/oauth2-proxy:7.3.0
+        image: dcm4che/oauth2-proxy:7.5.1
         ports:
           - target: 8643
             published: 8643
@@ -1139,7 +1139,7 @@ Note :
     ```console
     $ docker stack services dcm4chee
     ID                  NAME                           MODE                REPLICAS            IMAGE                                                    PORTS
-    0nlodmc3exg4        dcm4chee_oauth2-proxy          replicated          1/1                 dcm4che/oauth2-proxy:7.3.0                               *:8643->8643/tcp
+    0nlodmc3exg4        dcm4chee_oauth2-proxy          replicated          1/1                 dcm4che/oauth2-proxy:7.5.1                               *:8643->8643/tcp
     7jr7svjz7vur        dcm4chee_elasticsearch         replicated          1/1                 docker.elastic.co/elasticsearch/elasticsearch:8.4.2      *:9200->9200/tcp,*:9300->9300/tcp
     7xqwpuddf36m        dcm4chee_keycloak              replicated          1/1                 dcm4che/keycloak:23.0.3                                  *:8843->8843/tcp
     a308pzkzyeut        dcm4chee_arc                   replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.31.2-secure                  *:2575->2575/tcp,*:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:9993->9993/tcp,*:11112->11112/tcp
@@ -1153,7 +1153,7 @@ Note :
     ```console
     $ docker stack ps dcm4chee
     ID                  NAME                             IMAGE                                                 NODE                DESIRED STATE       CURRENT STATE           ERROR               PORTS
-    lq3sahd5akg0        dcm4chee_oauth2-proxy.1          dcm4che/oauth2-proxy:7.3.0                            arc-node            Running             Running 6 minutes ago                       
+    lq3sahd5akg0        dcm4chee_oauth2-proxy.1          dcm4che/oauth2-proxy:7.5.1                            arc-node            Running             Running 6 minutes ago                       
     6w9sacdo2ik7        dcm4chee_keycloak.1              dcm4che/keycloak:23.0.3                               arc-node            Running             Running 3 minutes ago                       
     wzuwieytbjjt        dcm4chee_ldap.1                  dcm4che/slapd-dcm4chee:2.6.5-31.2                     db-node             Running             Running 3 minutes ago                       
     szeuvfjruttl        dcm4chee_mariadb.1               dcm4che/mariadb:10.11.4                               db-node             Running             Running 3 minutes ago                       
