@@ -95,5 +95,5 @@ shown below :
 ![instance_purge_state.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/instance_purge_state.png) 
 
 Note : If the archive is already containing millions of studies and one wants to accumulate the metadata and purge the 
-instance records from DB then one may update the `series.metadata_update_time` and `series.inst_purge_time` table columns 
+instance records from DB then one may set the `series.metadata_update_time` and `series.inst_purge_time` table columns to current date time 
 for the above feature to take effect.
