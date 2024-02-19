@@ -306,6 +306,8 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           driver: json-file
           options:
             max-size: "10m"
+        ports:
+         - "5432:5432"
         environment:
           POSTGRES_DB: pacsdb
           POSTGRES_USER: pacs
