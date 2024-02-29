@@ -104,8 +104,8 @@ If export rule is configured, studies shall be exported to nearline storage on r
 - Verify export tasks creation in _Monitoring_ page _Export_ tab.
 Alternatively, choose to manually export the studies to nearline storage
 - Go to Navigation page Studies tab and search for required studies using one or more specific query filters.
-- Choose to export single study / series / object to nearline storage. Alternatively, export all studies present in the 
-  list using _Export Matching Studies_ from _More Functions_ dropdown.
+- Choose to export single study / series / object to nearline storage. Alternatively, export studies matching the   
+  specified query filters using _Export Matching Studies_ from _More Functions_ dropdown.
 - Verify export tasks creation in _Monitoring_ page _Export_ tab.
 
 Once [Task Polling Interval](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#dcmtaskpollinginterval) 
