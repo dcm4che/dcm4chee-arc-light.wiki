@@ -34,6 +34,7 @@ Configurations you can do on [Device Extension](https://dcm4chee-arc-cs.readthed
 - [[UI Permission Configuration]]
 - [[User Role Access to Viewer]]
 - [[UI Appearance Customization]]
+  - [[UI Page Title]] 
 
 ## Archive Device (extension to `Device Extension`)
 
