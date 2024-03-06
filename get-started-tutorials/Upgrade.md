@@ -462,6 +462,18 @@ and `Export10`by default to enable greater configurability for processing tasks 
 
 19. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](Upgrade-Secured#wildfly-configuration)
 
+20. If upgrading to archive versions 5.31.1+, underlying Wildfly is 29.0.1 Final. Archive server log may contain several 
+    occurrences INFO messages from underlying Wildfly cached connection manager. 
+    ````
+    14:09:59,341 INFO  [org.jboss.jca.core.connectionmanager.listener.TxConnectionListener] (default task-4) IJ000311: Throwable from unregister connection: java.lang.IllegalStateException: IJ000152: Trying to return an unknown connection: org.jboss.jca.adapters.jdbc.jdk8.WrappedConnectionJDK8@617cc86c
+            at org.jboss.ironjacamar.impl@3.0.3.Final//org.jboss.jca.core.connectionmanager.ccm.CachedConnectionManagerImpl.unregisterConnection(CachedConnectionManagerImpl.java:408)
+            at org.jboss.ironjacamar.impl@3.0.3.Final//org.jboss.jca.core.connectionmanager.listener.TxConnectionListener.connectionClosed(TxConnectionListener.java:645)
+            .........
+    ````
+    Optionally disable these by
+
+        [standalone@localhost:9990 /] /subsystem=datasources/data-source=pacsds:write-attribute(name=use-ccm,value=false)
+
 Refer [Secured Archive Upgrade](Upgrade-Secured), for : 
 - Use / test of [secured DICOM Upper Layer services](https://github.com/dcm4che/dcm4chee-arc-light/issues/2703), optionally 
 using [dcm4che tools](https://github.com/dcm4che/dcm4che/issues/768).
