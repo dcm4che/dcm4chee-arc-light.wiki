@@ -20,6 +20,8 @@ manual procedures.
 - [[Background Explanations]] : Clarification and discussions of key topics of DCM4CHEE Archive 5 oriented towards 
 understanding the workings of the archive.
 
+- [Archive Releases](https://github.com/dcm4che/dcm4chee-arc-light/releases)
+
 Additional Resources :
 - [[Integration with 3rd Party Softwares]] : Guides to integrate DCM4CHEE Archive 5 with other open source software products.
 
