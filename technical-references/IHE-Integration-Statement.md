@@ -11,8 +11,8 @@
     <tr>
         <td>dcm4che.org</td>
         <td>dcm4chee-arc-light</td>
-        <td>V5.31.0</td>
-        <td>Aug 2023</td>
+        <td>V5.32.0</td>
+        <td>Mar 2024</td>
     </tr>
     <tr>
         <th>Integration Profiles Implemented</th>
@@ -243,6 +243,11 @@
         <td><a href="https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_Suppl_AIR.pdf">Artificial Intelligence Results (AIR)</a></td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2">Responder (R)</td>
+    </tr>
+    <tr>
+        <td><a href="https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_Suppl_AIR.pdf">AI Workflow for Imaging (AIW-I)</a></td>
+        <td>Procedure Reporter</td>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td rowspan="2"><a href="https://wiki.ihe.net/index.php/Access_to_Radiology_Information">Access to Radiology Information (ARI)</a></td>
