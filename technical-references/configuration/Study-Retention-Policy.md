@@ -50,15 +50,14 @@ One may either create a LDIF file (e.g.):
         dcmProperty: SendingApplicationEntityTitle=STORESCU
         dcmProperty: SliceThickness=0.75
         objectClass: dcmStudyRetentionPolicy
-        dcmRulePriority: 1
+        dcmRulePriority: 2
         cn: THIN_SLICE
         
         dn: cn=THICK_SLICE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         dcmRetentionPeriod: P4D
         dcmProperty: SendingApplicationEntityTitle=STORESCU
-        dcmProperty: SliceThickness=1.5
         objectClass: dcmStudyRetentionPolicy
-        dcmRulePriority: 2
+        dcmRulePriority: 1
         cn: THICK_SLICE        
 		
 - To configure on Archive AE extension level,
@@ -79,15 +78,14 @@ One may either create a LDIF file (e.g.):
         dcmProperty: SendingApplicationEntityTitle=STORESCU
         dcmProperty: SliceThickness=0.75
         objectClass: dcmStudyRetentionPolicy
-        dcmRulePriority: 1
+        dcmRulePriority: 2
         cn: THIN_SLICE
         
         dn: cn=THICK_SLICE,dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         dcmRetentionPeriod: P4D
         dcmProperty: SendingApplicationEntityTitle=STORESCU
-        dcmProperty: SliceThickness=1.5
         objectClass: dcmStudyRetentionPolicy
-        dcmRulePriority: 2
+        dcmRulePriority: 1
         cn: THICK_SLICE         
 
    and import it to the LDAP Server by using the _ldapadd_ command line utility or the _LDIF Import..._ function of
