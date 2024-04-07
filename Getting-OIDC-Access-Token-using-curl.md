@@ -11,3 +11,4 @@ Copy the client secret
 
 # Request to post
 ![image](https://github.com/dcm4che/dcm4chee-arc-light/assets/32879391/456b8cde-6ff3-4357-9d2a-57983351cc17)
+![image](https://github.com/dcm4che/dcm4chee-arc-light/assets/32879391/5dcf12a6-2733-4048-9135-bf251ebe1be3)
