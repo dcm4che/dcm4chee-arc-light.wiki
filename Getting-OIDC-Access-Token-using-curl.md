@@ -4,8 +4,8 @@
 ## Create a new client call "curl"
 ![image](https://github.com/dcm4che/dcm4chee-arc-light/assets/32879391/d5bdc24c-365c-4302-8c96-4d27d4f782f3)
 
-## Allow to Authorization
-![image](https://github.com/dcm4che/dcm4chee-arc-light/assets/32879391/8527d83f-a7cb-433c-b8b2-d8149593e3ca)
+## Allow Client authentication
+![image](https://github.com/dcm4che/dcm4chee-arc-light/assets/32879391/e3d1efcc-6b1f-424f-8b56-4a9c497c869a)
 
 ## Copy the client secret
 ![image](https://github.com/dcm4che/dcm4chee-arc-light/assets/32879391/4b285503-2eb1-4fdf-b21b-00d480ab32c5)
