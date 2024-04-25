@@ -43,7 +43,7 @@ $ docker run --name prev-ldap --rm -d \
    -e LDAP_CONFIGPASS=secret \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \ # Note 1
    -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.6.5-31.2
+   dcm4che/slapd-dcm4chee:2.6.5-32.0
 $ docker exec prev-ldap export-data > /tmp/backup/data.ldif
 $ docker exec prev-ldap export-users > /tmp/backup/users.ldif
 $ docker exec prev-ldap export-realm-management > /tmp/backup/realm-management.ldif # Note 2
@@ -82,7 +82,7 @@ $ docker run --rm \
    -v /tmp/backup:/backup \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.6.5-31.2
+   dcm4che/slapd-dcm4chee:2.6.5-32.0
 62a9d986.01beefec 0x7f3fbc703b48 @(#) $OpenLDAP: slapd 2.6.2 (May  8 2022 09:18:01) $
         openldap
 62a9d986.033a9a70 0x7f3fbc703b48 slapd starting
@@ -109,7 +109,7 @@ $ docker run --network=dcm4chee_default --name ldap \
            -e ARCHIVE_HOST=<archive-host> \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.6.5-31.2
+           -d dcm4che/slapd-dcm4chee:2.6.5-32.0
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
@@ -132,40 +132,29 @@ modifying entry "cn={7}dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive Devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.30.0 to 5.31.2,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.31.0 to 5.32.0,
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec slapd-container-name update-data 5.31.0
 $ docker exec slapd-container-name update-data 5.31.1
+$ docker exec slapd-container-name update-data 5.31.2
 ```
 before one can update the LDAP configuration to the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.31.2
+$ docker exec slapd-container-name update-data 5.32.0
 adding entry "cn=dicom-tls,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
 
 If you have added additional Network Application Entities to the Archive Device, you have to additionally apply
 ```
-$ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.31.0
 $ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.31.1
 $ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.31.2
+$ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.32.0
 ```
 for each added Network Application Entity of the Archive Device.
 
 If you have added additional Archive Devices, you have to additionally apply
 ```
-$ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
-              -e ARCHIVE_AET=<aet-of-additional-archive> \
-              -e ARCHIVE_HOST=<host-of-additional-archive> \
-              -e AE_TITLE_IOCM_REGULAR_USE=<iocm-regular-use-aet-of-additional-archive> \
-              -e AE_TITLE_IOCM_QUALITY=<iocm-quality-aet-of-additional-archive> \
-              -e AE_TITLE_IOCM_PAT_SAFETY=<iocm-pat-safety-aet-of-additional-archive> \
-              -e AE_TITLE_IOCM_WRONG_MWL=<iocm-wrong-mwl-aet-of-additional-archive> \
-              -e AE_TITLE_IOCM_EXPIRED=<iocm-expired-aet-of-additional-archive> \
-              -e AE_TITLE_AS_RECEIVED=<as-received-aet-of-additional-archive> \
-              -e AE_TITLE_WORKLIST=<worklist-aet-of-additional-archive> \
-              slapd-container-name update-data 5.31.0
 $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e ARCHIVE_AET=<aet-of-additional-archive> \
               -e ARCHIVE_HOST=<host-of-additional-archive> \
@@ -188,6 +177,17 @@ $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e AE_TITLE_AS_RECEIVED=<as-received-aet-of-additional-archive> \
               -e AE_TITLE_WORKLIST=<worklist-aet-of-additional-archive> \
               slapd-container-name update-data 5.31.2
+$ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
+              -e ARCHIVE_AET=<aet-of-additional-archive> \
+              -e ARCHIVE_HOST=<host-of-additional-archive> \
+              -e AE_TITLE_IOCM_REGULAR_USE=<iocm-regular-use-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_QUALITY=<iocm-quality-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_PAT_SAFETY=<iocm-pat-safety-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_WRONG_MWL=<iocm-wrong-mwl-aet-of-additional-archive> \
+              -e AE_TITLE_IOCM_EXPIRED=<iocm-expired-aet-of-additional-archive> \
+              -e AE_TITLE_AS_RECEIVED=<as-received-aet-of-additional-archive> \
+              -e AE_TITLE_WORKLIST=<worklist-aet-of-additional-archive> \
+              slapd-container-name update-data 5.32.0
 ```
 for each added Archive Device.
 
@@ -195,13 +195,13 @@ And if you have added additional Network Application Entities to the additional 
 ```
 $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e ARCHIVE_AET=<additional-aet-of-additional-archive> \
-              slapd-container-name update-comp DCM4CHEE 5.31.0
-$ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
-              -e ARCHIVE_AET=<additional-aet-of-additional-archive> \
               slapd-container-name update-comp DCM4CHEE 5.31.1
 $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e ARCHIVE_AET=<additional-aet-of-additional-archive> \
               slapd-container-name update-comp DCM4CHEE 5.31.2
+$ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
+              -e ARCHIVE_AET=<additional-aet-of-additional-archive> \
+              slapd-container-name update-comp DCM4CHEE 5.32.0
 ```
 for each added Network Application Entity of the additional Archive Device.
 
@@ -344,7 +344,7 @@ $ docker exec slapd-container-name unassign-role-to-user auth admin
 ```
 
 ## Upgrading PostgreSQL major version
-Not needed for upgrading from a PostgreSQL version with equal major version, e.g. from `15.2-30` to `15.4-31`.
+Not needed for upgrading from a PostgreSQL version with equal major version, e.g. from `15.4-31` to `15.6-32`.
 s. [PostgreSQL Documentation, Upgrading a PostgreSQL Cluster](https://www.postgresql.org/docs/15/upgrading.html)
 
 ## Run new version of PostgreSQL Server
@@ -359,7 +359,7 @@ $ docker run --network=dcm4chee_default --name db \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:15.4-31
+           -d dcm4che/postgres-dcm4chee:16.2-32
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the PostgreSQL Server by
@@ -370,7 +370,7 @@ Creating dcm4cheearc_db_1   ... done
 ```
 
 ## Update PostgreSQL
-Generally not needed for upgrading from a version which differs only in the third component of the version number (e.g. from 5.25.1 to 5.25.2).
+Generally not needed for upgrading from a version which differs only in the third component of the version number (e.g. from 5.31.1 to 5.31.2).
 The only exception is for upgrading 5.31.0 to 5.31.1, for which you should [create a missing index](https://github.com/dcm4che/dcm4chee-arc-light/issues/4203) by
 ```
 $ docker exec postgres-container-name update-schema 5.31.1
@@ -381,15 +381,15 @@ Optionally backup database into a text file, by
 ```
 $ docker exec postgres-container-name dump > db_backup.sql
 ```
-To update from an older version than the most-recent previous version, e.g. from 5.28.x to 5.31.x, one has to
+To update from an older version than the most-recent previous version, e.g. from 5.29.x to 5.32.x, one has to
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec postgres-container-name update-schema 5.29
 $ docker exec postgres-container-name update-schema 5.30
+$ docker exec postgres-container-name update-schema 5.31
 ```
 before one can update PostgreSQL to the current version by:
 ```
-$ docker exec postgres-container-name update-schema 5.31
+$ docker exec postgres-container-name update-schema 5.32
 ALTER TABLE
 :
 ```
@@ -398,18 +398,18 @@ You can minimize the downtime of the archive for the DB update, by performing th
 
 The first:
 ```
-$ docker exec postgres-container-name update-schema 5-31-1
+$ docker exec postgres-container-name update-schema 5-32-1
 ```
 can be already be applied on the running previous archive version.
 
 You have to stop the archive, before applying the second step:
 ```
-$ docker exec postgres-container-name update-schema 5-31-2
+$ docker exec postgres-container-name update-schema 5-32-2
 ```
 
 You can already start the new version of the archive, before applying the third step:
 ```
-$ docker exec postgres-container-name update-schema 5-31-3
+$ docker exec postgres-container-name update-schema 5-32-3
 ```
 As long you did not applied the third step, you may fallback to the previous version of the archive,
 without reverting the update of the DB schema by the first and second step.
@@ -452,7 +452,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.31.2
+           -d dcm4che/dcm4chee-arc-psql:5.32.0
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
@@ -464,17 +464,20 @@ Creating dcm4cheearc_arc_1  ... done
 
 ## (Optional) purge docker images of previous version
 ```console
-$ docker rmi dcm4che/slapd-dcm4chee:2.6.5-31.1 dcm4che/dcm4chee-arc-psql:5.31.1
-Untagged: dcm4che/slapd-dcm4chee:2.6.5-31.1
-Untagged: dcm4che/slapd-dcm4chee@sha256:3cb9b594b1c8c348ffd37d16a416268dbf3cb3106e603d6531d529a31bb49a82
-Deleted: sha256:42c3b1a33513018b48c906d9e6d92a5f3a3c7ce97e2e94dd82fb71ade62449be
-Deleted: sha256:9ad20c64f2ef48d44c1739fcb1654c2770b49738c567020eb5c1a4cde8c62085
-Deleted: sha256:a6fd7c3725395ea85267469599737300aaea62958286649f3221efd10ff3bc5e
-Deleted: sha256:d8e29b6e9fb83023261c3a4209b4eeb5262b33c64f14e71b25070556d0a86bbf
-Untagged: dcm4che/dcm4chee-arc-psql:5.31.1
-Untagged: dcm4che/dcm4chee-arc-psql@sha256:5bb8b1f243ed8c41631fc7c84a67b7b295423a44b82b76a75f8e168a9e9e03a8
-Deleted: sha256:d251bf767125a139db2316c2ae629bd58be2c872783e145e046102e6644d03e4
-Deleted: sha256:f994502464dd69672983e3600356deb74268f2fc6ef906dae5c316c514e5e14a
-Deleted: sha256:942ba33f2a3037ae6b5f8a5cf5093b922694dcf731bc00cc24c58d63cfded58d
-Deleted: sha256:c45a9d0d19d57c5d2217fdd7e5538a044a52e3c9971363d75e892770e0ad4a39
+$ docker rmi dcm4che/slapd-dcm4chee:2.6.5-31.2 dcm4che/dcm4chee-arc-psql:5.31.2 dcm4che/postgres-dcm4chee:15.4-31
+Untagged: dcm4che/slapd-dcm4chee:2.6.5-31.2
+Untagged: dcm4che/slapd-dcm4chee@sha256:ef2514eaae10483945b46edd57cbddca33ddf7a769061d8dc3eae3b4485a7f4f
+Deleted: sha256:282728d2b62553a09e48c6bfecabc0d54a1a3df9aa78529595ce13702d960bf0
+Deleted: sha256:be6a6f2ba5d2e850a01fcdb1970633e85aeb839607542fe1c5decd381998be85
+Deleted: sha256:0fff813cee7b5053f6061163e63d978f06bd55a1f507242a32fa04d43e4730a5
+Deleted: sha256:cd179b3a486c1ed80a8b0ed3612d80a2af164ab59baf4159e79a4b48696eff79
+Untagged: dcm4che/dcm4chee-arc-psql:5.31.2
+Untagged: dcm4che/dcm4chee-arc-psql@sha256:0abd2492d9743ccbce3290e52fb085688bf4d2a287899bad14454e15336abc0d
+Deleted: sha256:46f2197ece8c90a0e132a733f2c29b02b016440e43e7a9f2374c74b7aadcfcd6
+Deleted: sha256:76c81f28fde414697d19df8c5756d5afc4a8b35802227ebab06309e584b328b3
+Deleted: sha256:37c741e5d626b05eca5ed07764583a7fb992f191d63826f82fb30f1d490f5168
+Deleted: sha256:f6ec5c7fa34b674e40dc1c3a2ff5c3fd890f81a915ad4312b845ac3ce6de5932
+Untagged: dcm4che/postgres-dcm4chee:15.4-31
+Untagged: dcm4che/postgres-dcm4chee@sha256:7e37a57e3fe6a65d30b4b63f7c3d6ab058bbdd6e42e4b69d8828acb7d59e1727
+Deleted: sha256:afe32d070ccb3a75768c717bae3dd0bd214869d35359f0351cd1297d3d11d68d
 ```

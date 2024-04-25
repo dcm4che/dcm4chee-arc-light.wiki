@@ -1,16 +1,15 @@
 For older releases go [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Running-on-Docker-older-releases)
 
 ## Docker images
-Repository | Tag(s)                                                   | Description
---- |----------------------------------------------------------| ---
-[dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.6.5-31.2`                                             | OpenLDAP server (slapd) with schemas and default configuration for dcm4che Archive 5
-[dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `15.4-31`, `14.9-31`, `13.12-31`, `12.16-31`, `11.21-31` | PostgreSQL 15/14/13/12/11 for dcm4che Archive 5
-[dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.31.2`, `5.31.2-secure`, `5.31.2-secure-ui`            | Wildfly 30.0.1 with deployed dcm4che Archive 5 for use with PostgreSQL as DB
-[dcm4che/keycloak](https://hub.docker.com/r/dcm4che/keycloak) | `23.0.3`                                                 | Keycloak 23.0.3
-[dcm4che/oauth2-proxy](https://hub.docker.com/r/dcm4che/oauth2-proxy) | `7.5.1`                                                  | OAuth2 Proxy 7.5.1 for securing access to System and Audit Logs via [Kibana](https://www.elastic.co/products/kibana)
-[dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `8.4.2-15`                                               | Logstash 8.4.2 for dcm4che Archive 5.x
-[dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) | `5.31.2`                                                 | dcm4che Library and Tools 
-
+| Repository                                                                      | Tag(s)                                                   | Description                                                                                                          |
+|---------------------------------------------------------------------------------|----------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
+| [dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee)       | `2.6.5-32.0`                                             | OpenLDAP server (slapd) with schemas and default configuration for dcm4che Archive 5                                 |
+| [dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `16.2-32`, `15.6-32`, `14.11-32`, `13.14-32`, `12.18-32` | PostgreSQL 16/15/14/13/12 for dcm4che Archive 5                                                                      |
+| [dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.32.0`, `5.32.0-secure`, `5.32.0-secure-ui`            | Wildfly 30.0.1 with deployed dcm4che Archive 5 for use with PostgreSQL as DB                                         |
+| [dcm4che/keycloak](https://hub.docker.com/r/dcm4che/keycloak)                   | `24.0.3`                                                 | Keycloak 24.0.3                                                                                                      |
+| [dcm4che/oauth2-proxy](https://hub.docker.com/r/dcm4che/oauth2-proxy)           | `7.5.1`                                                  | OAuth2 Proxy 7.5.1 for securing access to System and Audit Logs via [Kibana](https://www.elastic.co/products/kibana) |
+| [dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `8.13.0-16`                                              | Logstash 8.13.0 for dcm4che Archive 5.x                                                                              |
+| [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)   | `5.32.0`                                                 | dcm4che Library and Tools                                                                                            |
 
 ##### Notes:
 1. `dcm4che/slapd-dcm4chee` tag is of the form `X.X.X-Y.Y` where `X.X.X` is the version of the included

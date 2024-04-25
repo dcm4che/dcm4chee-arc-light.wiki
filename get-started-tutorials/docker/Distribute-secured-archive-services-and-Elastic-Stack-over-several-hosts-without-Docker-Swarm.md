@@ -111,7 +111,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e SYSLOG_PROTOCOL=TLS \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.6.5-31.2
+               -d dcm4che/slapd-dcm4chee:2.6.5-32.0
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-openldap-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e SYSLOG_HOST=<elk-node>` - you have to replace
@@ -132,7 +132,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-               -d dcm4che/postgres-dcm4chee:15.4-31
+               -d dcm4che/postgres-dcm4chee:16.2-32
     ```
 
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-postgresql-server)
@@ -195,7 +195,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
-               -d dcm4che/keycloak:23.0.3
+               -d dcm4che/keycloak:24.0.3
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-keycloak-authentication-server)
     by
@@ -236,7 +236,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.31.2-secure
+               -d dcm4che/dcm4chee-arc-psql:5.32.0-secure
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
@@ -405,7 +405,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch:8.4.2
+        image: docker.elastic.co/elasticsearch/elasticsearch:8.13.0
         environment:
           ES_JAVA_OPTS: -Xms1024m -Xmx1024m
           discovery.type: single-node
@@ -422,7 +422,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/esdatadir:/usr/share/elasticsearch/data
       kibana:
-        image: docker.elastic.co/kibana/kibana:8.4.2
+        image: docker.elastic.co/kibana/kibana:8.13.0
         logging:
           driver: json-file
           options:
@@ -433,7 +433,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       logstash:
-        image: dcm4che/logstash-dcm4chee:8.4.2-15
+        image: dcm4che/logstash-dcm4chee:8.13.0-16
         logging:
           driver: json-file
           options:
@@ -467,7 +467,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.5-31.2
+        image: dcm4che/slapd-dcm4chee:2.6.5-32.0
         logging:
           driver: gelf
           options:
@@ -484,7 +484,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
       db:
-        image: dcm4che/postgres-dcm4chee:15.4-31
+        image: dcm4che/postgres-dcm4chee:16.2-32
         logging:
           driver: gelf
           options:
@@ -537,7 +537,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       keycloak:
-        image: dcm4che/keycloak:23.0.3
+        image: dcm4che/keycloak:24.0.3
         logging:
           driver: gelf
           options:
@@ -589,7 +589,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
           OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /templates
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.31.2-secure
+        image: dcm4che/dcm4chee-arc-psql:5.32.0-secure
         logging:
           driver: gelf
           options:
