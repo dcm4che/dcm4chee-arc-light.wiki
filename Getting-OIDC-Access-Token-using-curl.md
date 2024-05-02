@@ -16,8 +16,9 @@
 
 ## Conclusion
 ***We have got an acces token***
+{myToken}
 
 ## Acces rs service to download of the zipped study, 
-Use the following link :
-... /dcm4chee-arc/aets/DCM4CHEE/rs/studies/{StudyInstanceUID}??accept=application/zip;transfer-syntax=*&access_token=myToken
+The following link :
+{host}/dcm4chee-arc/aets/DCM4CHEE/rs/studies/{StudyInstanceUID}??accept=application/zip;transfer-syntax=*&access_token={myToken}
 
