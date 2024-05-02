@@ -1,4 +1,4 @@
-# Under Construction .... do not use
+# Under Construction .... to validate
 
 # Get token
 ## Create a new client call "curl"
