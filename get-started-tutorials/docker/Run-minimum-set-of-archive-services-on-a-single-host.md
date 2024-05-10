@@ -44,7 +44,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -p 389:389 \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.6.5-32.0
+               -d dcm4che/slapd-dcm4chee:2.6.6-32.0
     ```
     
     Publishing ldap port `389` from the container to the host by `-p 389:389` enables to access the LDAP server also by
