@@ -69,7 +69,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:24.0.3
+        image: dcm4che/keycloak:24.0.4
         logging:
           driver: json-file
           options:
@@ -192,7 +192,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:24.0.3
+        image: dcm4che/keycloak:24.0.4
         logging:
           driver: json-file
           options:

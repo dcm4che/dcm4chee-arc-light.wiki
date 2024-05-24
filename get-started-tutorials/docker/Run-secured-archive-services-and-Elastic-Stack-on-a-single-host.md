@@ -248,7 +248,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
-               -d dcm4che/keycloak:24.0.3
+               -d dcm4che/keycloak:24.0.4
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-keycloak-authentication-server)
     by
@@ -341,7 +341,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
     the URL.
 
-    Keycloak docker image `dcm4che/keycloak:24.0.3` and newer creates an OIDC client for OAuth2-Proxy for
+    Keycloak docker image `dcm4che/keycloak:24.0.4` and newer creates an OIDC client for OAuth2-Proxy for
     securing Kibana on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
     [`KIBANA_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_client_id),
     [`KIBANA_CLIENT_SECRET`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_client_secret) and
@@ -553,7 +553,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:24.0.3
+        image: dcm4che/keycloak:24.0.4
         logging:
           driver: gelf
           options:

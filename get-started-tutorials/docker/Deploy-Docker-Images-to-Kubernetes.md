@@ -733,7 +733,7 @@ spec:
         kubernetes.io/hostname: <arc-node>
       containers:
         - name: keycloak
-          image: dcm4che/keycloak:24.0.3
+          image: dcm4che/keycloak:24.0.4
           env:
             - name: LDAP_URL
               value: "ldap://ldap:389"
@@ -1222,7 +1222,7 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     kibana              1/1     1            1           129m    kibana              kibana:8.13.0                             app=kibana
     ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.5-32.0         app=ldap
     db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:16.2-32         app=db
-    keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:24.0.3                   app=keycloak
+    keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:24.0.4                   app=keycloak
     mariadb             1/1     1            1           54m     mariadb             mariadb:10.7.3                            app=mariadb
     kibana-oauth2proxy  1/1     1            1           9m56s   kibana-oauth2proxy  dcm4che/oauth2-proxy:7.5.1                app=kibana-oauth2proxy
     arc                 1/1     1            1           6m25s   arc                 dcm4che/dcm4chee-arc-psql:5.27.0-secure   app=arc
