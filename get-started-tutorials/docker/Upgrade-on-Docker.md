@@ -43,7 +43,7 @@ $ docker run --name prev-ldap --rm -d \
    -e LDAP_CONFIGPASS=secret \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \ # Note 1
    -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.6.5-32.0
+   dcm4che/slapd-dcm4chee:2.6.6-32.0
 $ docker exec prev-ldap export-data > /tmp/backup/data.ldif
 $ docker exec prev-ldap export-users > /tmp/backup/users.ldif
 $ docker exec prev-ldap export-realm-management > /tmp/backup/realm-management.ldif # Note 2
@@ -82,7 +82,7 @@ $ docker run --rm \
    -v /tmp/backup:/backup \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.6.5-32.0
+   dcm4che/slapd-dcm4chee:2.6.6-32.0
 62a9d986.01beefec 0x7f3fbc703b48 @(#) $OpenLDAP: slapd 2.6.2 (May  8 2022 09:18:01) $
         openldap
 62a9d986.033a9a70 0x7f3fbc703b48 slapd starting
@@ -109,7 +109,7 @@ $ docker run --network=dcm4chee_default --name ldap \
            -e ARCHIVE_HOST=<archive-host> \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.6.5-32.0
+           -d dcm4che/slapd-dcm4chee:2.6.6-32.0
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by

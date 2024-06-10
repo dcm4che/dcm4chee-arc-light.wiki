@@ -465,7 +465,7 @@ spec:
         kubernetes.io/hostname: <db-node>
       containers:
         - name: ldap
-          image: dcm4che/slapd-dcm4chee:2.6.5-32.0
+          image: dcm4che/slapd-dcm4chee:2.6.6-32.0
           env:
             - name: LDAP_URLS
               value: ldap:/// ldaps:///
@@ -1220,7 +1220,7 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     elasticsearch       1/1     1            1           133m    elasticsearch       elasticsearch:8.13.0                      app=elasticsearch
     logstash            1/1     1            1           130m    logstash            dcm4che/logstash-dcm4chee:8.13.0-16       app=logstash
     kibana              1/1     1            1           129m    kibana              kibana:8.13.0                             app=kibana
-    ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.5-32.0         app=ldap
+    ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.6-32.0         app=ldap
     db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:16.2-32         app=db
     keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:24.0.4                   app=keycloak
     mariadb             1/1     1            1           54m     mariadb             mariadb:10.7.3                            app=mariadb

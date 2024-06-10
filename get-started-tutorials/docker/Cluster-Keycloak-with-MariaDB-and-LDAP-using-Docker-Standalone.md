@@ -30,7 +30,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host1-ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.5-32.0
+        image: dcm4che/slapd-dcm4chee:2.6.6-32.0
         logging:
           driver: json-file
           options:
@@ -152,7 +152,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host2-ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.5-32.0
+        image: dcm4che/slapd-dcm4chee:2.6.6-32.0
         logging:
           driver: json-file
           options:

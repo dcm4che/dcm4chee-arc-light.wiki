@@ -405,7 +405,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.5-32.0
+        image: dcm4che/slapd-dcm4chee:2.6.6-32.0
         logging:
           driver: json-file
           options:

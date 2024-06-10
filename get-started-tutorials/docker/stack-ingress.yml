@@ -1,0 +1,97 @@
+version: "3.5"
+services:
+  ldap:
+    image: dcm4che/slapd-dcm4chee:2.6.6-32.0
+    ports:
+      - target: 389
+        published: 389
+        protocol: tcp
+        mode: host
+    environment:
+      SYSLOG_HOST: logstash
+      SYSLOG_PORT: 8514
+      SYSLOG_PROTOCOL: TLS
+      STORAGE_DIR: /storage/fs1
+    volumes:
+      - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
+      - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
+    deploy:
+      endpoint_mode: dnsrr
+      placement:
+        constraints: [node.hostname == db-node]
+  db:
+    image: dcm4che/postgres-dcm4chee:16.2-32
+    ports:
+      - target: 5432
+        published: 5432
+        protocol: tcp
+        mode: host
+    environment:
+      POSTGRES_DB: pacsdb
+      POSTGRES_USER: pacs
+      POSTGRES_PASSWORD: pacs
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
+    deploy:
+      endpoint_mode: dnsrr
+      placement:
+        constraints: [node.hostname == db-node]
+  arc:
+    image: dcm4che/dcm4chee-arc-psql:5.32.0
+    ports:
+      - target: 8080
+        published: 8080
+        protocol: tcp
+        mode: ingress
+      - target: 8443
+        published: 8443
+        protocol: tcp
+        mode: ingress
+      - target: 9990
+        published: 9990
+        protocol: tcp
+        mode: ingress
+      - target: 9993
+        published: 9993
+        protocol: tcp
+        mode: ingress
+      - target: 11112
+        published: 11112
+        protocol: tcp
+        mode: ingress
+      - target: 2762
+        published: 2762
+        protocol: tcp
+        mode: ingress
+      - target: 2575
+        published: 2575
+        protocol: tcp
+        mode: ingress
+      - target: 12575
+        published: 12575
+        protocol: tcp
+        mode: ingress
+    environment:
+      POSTGRES_DB: pacsdb
+      POSTGRES_USER: pacs
+      POSTGRES_PASSWORD: pacs
+      WILDFLY_WAIT_FOR: ldap:389
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
+      - arc-data:/storage
+    deploy:
+      replicas: 2
+      endpoint_mode: vip
+      placement:
+        constraints: [node.hostname != db-node]
+volumes:
+  arc-data:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: nfsvers=4,addr=test-ng,rw
+      device: ":/srv/sdc1"
