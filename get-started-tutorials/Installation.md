@@ -431,6 +431,7 @@ Import default configuration into LDAP Server
        IOCM_QUALITY
        IOCM_PAT_SAFETY
        IOCM_WRONG_MWL
+       WORKLIST 
        ````
    - If one or more of the above default application entities are changed, ensure to also update the associated `AE Title` 
     and AET value in `Web Service Path` in the corresponding [[Web Application]]  
@@ -449,6 +450,7 @@ Import default configuration into LDAP Server
        IOCM_PAT_SAFETY-WADO
        IOCM_WRONG_MWL
        IOCM_WRONG_MWL-WADO
+       WORKLIST
        ````
    - Change the default [Storage Directory](Generic-Storage)
    - Configure [AE Title(s) of external DICOM Applications](Remote-Application-Entity) to which the Archive shall be able 

@@ -1,0 +1,4 @@
+version: 1
+
+dn: cn=coerce-c-store-rq - vna2all - supplementMissingAttrsFromDev2,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+changetype: delete

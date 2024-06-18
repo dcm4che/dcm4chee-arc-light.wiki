@@ -1,0 +1,102 @@
+@startuml
+actor "PATIENT"
+box "HOSPITAL_A"
+boundary "RIS_DSS_A"
+boundary "MODALITY_A"
+control "PACS_A"
+end box
+box "J4C_VNA"
+boundary "VNA_I"
+boundary "ATS"
+control "SMOOTH_VIEWER"
+end box
+PATIENT -> RIS_DSS_A: Patient registered at HOSPITAL_A. \nOrder scheduled for patient
+RIS_DSS_A -> PACS_A: Send order messages \n(HL7 ORM) for patient to PACS_A
+RIS_DSS_A -> VNA_I: Send order messages \n(HL7 ORM) for patient to VNA_I
+opt matching HL7 prefetch rule
+    VNA_I -> VNA_I: (re-)schedule prefetch of prior Studies\nof patient from PACS_B and PACS_C \nafter configured delay
+end
+VNA_I -> VNA_I: Begin prefetching prior \nstudies of patient from PACS_B \nat night
+PACS_B <-> VNA_I: Begin C-STORE association
+loop for each object of Series
+    PACS_B -> VNA_I: C-STORE-RQ(object)
+        opt matching ATS Cache export rule
+            VNA_I -> VNA_I: (re-)schedule export of QIDO/WADO info \nof Series after configured delay to ATS
+        end
+        opt matching export rule to \nforward prior studies to PACS_A
+            VNA_I -> VNA_I: (re-)schedule export of Series \nafter configured delay to PACS_A
+        end
+    PACS_B <-- VNA_I: C-STORE-RSP
+end
+PACS_B <-> VNA_I: Release C-STORE association
+VNA_I -> VNA_I: Finished prefetching prior \nstudies of patient from PACS_B
+...
+VNA_I -> VNA_I: Begin prefetching prior \nstudies of patient from PACS_C \nat night
+PACS_C <-> VNA_I: Begin C-STORE association
+loop for each object of Series
+    PACS_C -> VNA_I: C-STORE-RQ(object)
+        opt matching ATS Cache export rule
+            VNA_I -> VNA_I: (re-)schedule export of QIDO/WADO info \nof Series after configured delay to ATS
+        end
+        opt matching export rule to \nforward prior studies to PACS_A
+            VNA_I -> VNA_I: (re-)schedule export of Series \nafter configured delay to PACS_A
+        end
+    PACS_C <-- VNA_I: C-STORE-RSP
+end
+PACS_C <-> VNA_I: Release C-STORE association
+VNA_I -> VNA_I: Finished prefetching prior \nstudies of patient from PACS_C
+...
+VNA_I -> VNA_I: check for ATS export tasks scheduled for now
+VNA_I -> ATS: Prefetch QIDO/WADO responses of \nSeries stored from PACS_B to ATS
+...
+VNA_I -> VNA_I: check for ATS export tasks scheduled for now
+VNA_I -> ATS: Prefetch QIDO/WADO responses of \nSeries stored from PACS_C to ATS
+...
+VNA_I -> VNA_I: check for export tasks scheduled for now \nto export prefetched prior studies \nfrom PACS_B to PACS_A
+PACS_A <-> VNA_I: Begin C-STORE association
+loop for each object of Series
+    PACS_A <- VNA_I: C-STORE-RQ(object)
+    PACS_A --> VNA_I: C-STORE-RSP
+end
+PACS_A <-> VNA_I: Release C-STORE association
+...
+VNA_I -> VNA_I: check for export tasks scheduled for now \nto export prefetched prior studies \nfrom PACS_C to PACS_A
+PACS_A <-> VNA_I: Begin C-STORE association
+loop for each object of Series
+    PACS_A <- VNA_I: C-STORE-RQ(object)
+    PACS_A --> VNA_I: C-STORE-RSP
+end
+PACS_A <-> VNA_I: Release C-STORE association
+...
+PATIENT -> MODALITY_A: Patient arrives on scheduled date \nfor examination at MODALITY_A
+MODALITY_A -> RIS_DSS_A: Query Modality Worklist of patient
+RIS_DSS_A -> MODALITY_A: Modality Worklist response
+MODALITY_A -> MODALITY_A: Perform examination on patient
+MODALITY_A -> MODALITY_A: Start storing study of patient to PACS_A
+MODALITY_A <-> PACS_A: Begin C-STORE association
+loop for each object of Series
+    MODALITY_A -> PACS_A: C-STORE-RQ(object)
+    MODALITY_A <-- PACS_A: C-STORE-RSP
+end
+MODALITY_A <-> PACS_A: Release C-STORE association
+PACS_A -> PACS_A: Start storing study \nof patient to VNA_I
+PACS_A <-> VNA_I: Begin C-STORE association
+loop for each object of Series
+    PACS_A -> VNA_I: C-STORE-RQ(object)
+    opt matching XDS export rule
+        VNA_I -> VNA_I: (re-)schedule export of KOS of Study\nafter configured delay to XDS
+    end
+    opt matching ATS Cache export rule
+        VNA_I -> VNA_I: (re-)schedule export of QIDO/WADO info \nof Seriesafter configured delay to ATS
+    end
+    PACS_A <-- VNA_I: C-STORE-RSP
+end
+PACS_A <-> VNA_I: Release C-STORE association
+...
+VNA_I -> VNA_I: check for XDS export \ntasks scheduled for now
+VNA_I -> XDS: Store KOS of \nstudy stored from PACS_A
+...
+VNA_I -> VNA_I: check for ATS export tasks scheduled for now
+VNA_I -> ATS: Prefetch QIDO/WADO responses of \nSeries stored from PACS_A to ATS
+SMOOTH_VIEWER -> ATS: Query or retrieve data of patient \nto be displayed \non viewer
+@enduml

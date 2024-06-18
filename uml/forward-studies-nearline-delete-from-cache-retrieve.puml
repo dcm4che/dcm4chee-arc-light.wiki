@@ -1,0 +1,33 @@
+@startuml
+WORKSTATION -> VNA: A-ASSOCIATE-RQ(MOVESCU,S3)
+WORKSTATION <-- VNA: A-ASSOCIATE-AC
+WORKSTATION -> VNA: C-MOVE-RQ(study-uid,STORESCP)
+alt study with study-uid on VNA ONLINE \nCACHE fs1 storage
+    WORKSTATION <- VNA: A-ASSOCIATE-RQ(S3,STORESCP)
+    WORKSTATION --> VNA: A-ASSOCIATE-AC
+    loop for each object of study
+        WORKSTATION <- VNA: C-STORE-RQ(object)
+        WORKSTATION --> VNA: C-STORE-RSP
+    end
+    WORKSTATION <- VNA: A-RELEASE-RQ
+    WORKSTATION --> VNA: A-RELEASE-RSP
+else no study with study-uid on VNA ONLINE CACHE fs1 storage
+    VNA -> S3: HTTP-GET-RQ to S3 \nto retrieve objects
+    VNA <- S3: HTTP-GET-RSP from S3 \nwith objects of study
+    loop for each object of study
+        VNA -> VNA: Store objects to \nONLINE CACHE \nrc storage
+        opt first object of study
+            WORKSTATION <- VNA: A-ASSOCIATE-RQ(S3,STORESCP)
+            WORKSTATION --> VNA: A-ASSOCIATE-AC
+        end
+        WORKSTATION <- VNA: C-STORE-RQ(object)
+        WORKSTATION --> VNA: C-STORE-RSP
+    end
+    WORKSTATION <- VNA: A-RELEASE-RQ
+    WORKSTATION --> VNA: A-RELEASE-RSP
+    WORKSTATION <-- VNA: C-MOVE-RSP
+end
+WORKSTATION <-- VNA: C-MOVE-RSP
+WORKSTATION -> VNA: A-RELEASE-RQ
+WORKSTATION <-- VNA: A-RELEASE-RSP
+@enduml

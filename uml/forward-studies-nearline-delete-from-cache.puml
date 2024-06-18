@@ -1,0 +1,27 @@
+@startuml
+MODALITY -> VNA: A-ASSOCIATE-RQ(MODALITY,VNA)
+MODALITY <-- VNA: A-ASSOCIATE-AC
+loop for each object of Series
+    MODALITY -> VNA: C-STORE-RQ(object)
+    opt matching export rule
+        VNA -> VNA: store objects of study \non ONLINE CACHE fs1 storage
+        VNA -> VNA: (re-)schedule export of Series\nafter configured delay
+    end
+    MODALITY <-- VNA: C-STORE-RSP
+end
+MODALITY -> VNA: A-RELEASE-RQ
+MODALITY <-- VNA: A-RELEASE-RP
+...
+VNA -> VNA: check for nearline storage \nexport tasks scheduled for now
+loop for each object of Series
+    S3 <- VNA: Upload files to NEARLINE \nPERMANENT S3 storage
+    VNA -> VNA: Create locations \nfor objects uploaded \nto NEARLINE PERMANENT S3 \nstorage
+    VNA -> VNA: Associate study with \nNEARLINE PERMANENT S3 \nstorage
+end
+VNA -> VNA: check for minimum \nusable space on \nONLINE CACHE fs1 storage of VNA
+    opt is deleter threshold reached \nand objects of study available \non S3
+        VNA -> VNA: start deleting objects of study
+        VNA -> VNA: Delete ONLINE CACHE fs1 \nstorage location for objects \nof study
+        VNA -> VNA: Remove association of study \nwith ONLINE CACHE fs1 storage
+    end
+@enduml
