@@ -27,7 +27,7 @@ Content
 Requirements
 ------------
 - Java SE 11 or later - tested with [OpenJDK](http://openjdk.java.net)
-- [Wildfly 29.0.1](https://github.com/wildfly/wildfly/releases/download/29.0.1.Final/wildfly-29.0.1.Final.zip)
+- [Wildfly 32.0.1](https://github.com/wildfly/wildfly/releases/download/32.0.1.Final/wildfly-32.0.1.Final.zip)
 - Supported SQL Database:
   - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
   - [PostgreSQL 14.3](http://www.postgresql.org/download)
@@ -541,13 +541,23 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
 
     ````
     =========================================================================
-    
+
+    JBoss Bootstrap Environment
+
+    JBOSS_HOME: /home/vrinda/work/archive/wildfly-32.0.1.Final
+
+    JAVA: java
+
+    JAVA_OPTS:  -Djdk.serialFilter="maxbytes=10485760;maxdepth=128;maxarray=100000;maxrefs=300000" -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n  --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.url.ldap=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.url.ldaps=ALL-UNNAMED --add-exports=jdk.naming.dns/com.sun.jndi.dns=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED -Djava.security.manager=allow
+
+    =========================================================================
+
     Listening for transport dt_socket at address: 8787
-    14:45:54,575 INFO  [org.jboss.modules] (main) JBoss Modules version 2.1.0.Final
-    14:45:55,277 INFO  [org.jboss.msc] (main) JBoss MSC version 1.5.1.Final
-    14:45:55,286 INFO  [org.jboss.threads] (main) JBoss Threads version 2.4.0.Final
-    14:45:55,417 INFO  [org.jboss.as] (MSC service thread 1-2) WFLYSRV0049: WildFly Full 29.0.1.Final (WildFly Core 21.1.1.Final) starting
-    14:45:56,239 INFO  [org.wildfly.security] (ServerService Thread Pool -- 28) ELY00001: WildFly Elytron version 2.2.1.Final
+    17:22:44,614 INFO  [org.jboss.modules] (main) JBoss Modules version 2.1.5.Final
+    17:22:45,143 INFO  [org.jboss.msc] (main) JBoss MSC version 1.5.4.Final
+    17:22:45,149 INFO  [org.jboss.threads] (main) JBoss Threads version 2.4.0.Final
+    17:22:45,243 INFO  [org.jboss.as] (MSC service thread 1-1) WFLYSRV0049: WildFly Full 32.0.1.Final (WildFly Core 24.0.1.Final) starting
+    17:22:46,109 INFO  [org.wildfly.security] (Controller Boot Thread) ELY00001: WildFly Elytron version 2.4.2.Final
     :
     :
     2023-09-13 14:46:07,735 INFO  [org.jboss.as.webservices] (MSC service thread 1-1) WFLYWS0003: Starting service jboss.ws.endpoint."dcm4chee-arc-ear-5.32.0-psql.ear"."dcm4chee-arc-retrieve-xdsi-5.32.0.war"."org.dcm4chee.arc.retrieve.xdsi.ImageDocumentSource"
@@ -776,8 +786,7 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
         15:02:39,996 INFO  [org.jboss.as.repository] (management-handler-thread - 1) WFLYDR0002: Content removed from location /home/vrinda/work/archive/wildfly-29.0.1.Final/standalone/data/content/1e/e4d1fc5c7677f3b1472cd5f09bf5be48627aaf/content
         15:02:39,996 INFO  [org.jboss.as.server] (management-handler-thread - 1) WFLYSRV0009: Undeployed "dcm4chee-arc-ui2-5.32.0.war" (runtime-name: "dcm4chee-arc-ui2-5.32.0.war")
 
-19. Starting with Wildfly 29.0.1, archive server log may contain several occurrences INFO messages from underlying
-    Wildfly cached connection manager
+19. Starting with Wildfly 29.0.1, archive server log may contain several occurrences INFO messages from underlying Wildfly cached connection manager
     ````
     14:09:59,341 INFO  [org.jboss.jca.core.connectionmanager.listener.TxConnectionListener] (default task-4) IJ000311: Throwable from unregister connection: java.lang.IllegalStateException: IJ000152: Trying to return an unknown connection: org.jboss.jca.adapters.jdbc.jdk8.WrappedConnectionJDK8@617cc86c
             at org.jboss.ironjacamar.impl@3.0.3.Final//org.jboss.jca.core.connectionmanager.ccm.CachedConnectionManagerImpl.unregisterConnection(CachedConnectionManagerImpl.java:408)
@@ -789,6 +798,6 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
         [standalone@localhost:9990 /] /subsystem=datasources/data-source=pacsds:write-attribute(name=use-ccm,value=false)
 
 Refer [Secured Archive Installation](Secure-Archive-UI-and-RESTful-Services-using-Keycloak), for : 
-- Use / test of [secured DICOM Upper Layer services](https://github.com/dcm4che/dcm4chee-arc-light/issues/2703), optionally 
+- use / test of [secured DICOM Upper Layer services](https://github.com/dcm4che/dcm4chee-arc-light/issues/2703), optionally 
 using [dcm4che tools](https://github.com/dcm4che/dcm4che/issues/768).
-- Using secured version of archive.
+- using secured version of archive.
