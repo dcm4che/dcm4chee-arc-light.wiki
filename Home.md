@@ -19,7 +19,7 @@ Refer following list of resources to start working with DCM4CHEE Archive 5 :
 - [Archive Releases](https://github.com/dcm4che/dcm4chee-arc-light/releases) : Access to the latest releases on GitHub.
 
 Additional Resources :
-- [[Integration with 3rd Party Software]] : Guides to integrate DCM4CHEE Archive 5 with other open source software products.
+- [[Integration with 3rd Party Softwares]] : Guides to integrate DCM4CHEE Archive 5 with other open source software products.
 
 Released versions of DCM4CHE Libraries and DCM4CHEE Archive 5 till date :
 - [DCM4CHE Library Releases](https://github.com/dcm4che/dcm4che/releases)
