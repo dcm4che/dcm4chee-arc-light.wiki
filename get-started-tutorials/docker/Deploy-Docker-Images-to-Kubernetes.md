@@ -141,7 +141,7 @@ spec:
         kubernetes.io/hostname: <elk-node>
       containers:
         - name: elasticsearch
-          image: elasticsearch:8.13.0
+          image: elasticsearch:8.15.1
           env:
             - name: ES_JAVA_OPTS
               value: -Xms1024m -Xmx1024m
@@ -261,7 +261,7 @@ spec:
         kubernetes.io/hostname: <elk-node>
       containers:
         - name: logstash
-          image: dcm4che/logstash-dcm4chee:8.13.0-16
+          image: dcm4che/logstash-dcm4chee:8.15.1-17
           ports:
             - containerPort: 12201
               protocol: UDP
@@ -388,7 +388,7 @@ spec:
         kubernetes.io/hostname: <elk-node>
       containers:
         - name: kibana
-          image: kibana:8.13.0
+          image: kibana:8.15.1
           ports:
             - containerPort: 5601
           volumeMounts:
@@ -465,7 +465,7 @@ spec:
         kubernetes.io/hostname: <db-node>
       containers:
         - name: ldap
-          image: dcm4che/slapd-dcm4chee:2.6.6-32.0
+          image: dcm4che/slapd-dcm4chee:2.6.7-33.0
           env:
             - name: LDAP_URLS
               value: ldap:/// ldaps:///
@@ -564,7 +564,7 @@ spec:
         kubernetes.io/hostname: `<db-node>`
       containers:
         - name: db
-          image: dcm4che/postgres-dcm4chee:16.2-32
+          image: dcm4che/postgres-dcm4chee:16.4-33
           envFrom:
             - secretRef:
                 name: postgres-secret
@@ -733,14 +733,16 @@ spec:
         kubernetes.io/hostname: <arc-node>
       containers:
         - name: keycloak
-          image: dcm4che/keycloak:24.0.4
+          image: dcm4che/keycloak:25.0.5
           env:
             - name: LDAP_URL
               value: "ldap://ldap:389"
             - name: ARCHIVE_HOST
               value: "<arc-node>"
             - name: KC_HOSTNAME
-              value: "<arc-node>"
+              value: "https://<arc-node>:8843"
+            - name: KC_HOSTNAME_BACKCHANNEL_DYNAMIC
+              value: 'true'
             - name: KC_HTTPS_PORT
               value: "8843"
             - name: KC_DB
@@ -924,7 +926,7 @@ spec:
         kubernetes.io/hostname: <arc-node>
       containers:
         - name: kibana-oauth2proxy
-          image: dcm4che/oauth2-proxy:7.5.1
+          image: dcm4che/oauth2-proxy:7.6.1
           env:
             - name: OAUTH2_PROXY_CLIENT_ID
               valueFrom:
@@ -1029,7 +1031,7 @@ spec:
         kubernetes.io/hostname: <arc-node>
       containers:
         - name: arc
-          image: dcm4che/dcm4chee-arc-psql:5.27.0-secure
+          image: dcm4che/dcm4chee-arc-psql:5.33.0-secure
           env:
             - name: HTTP_PORT
               value: "8080"
@@ -1217,15 +1219,15 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     ```
     ```
     NAME                READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS          IMAGES                                    SELECTOR
-    elasticsearch       1/1     1            1           133m    elasticsearch       elasticsearch:8.13.0                      app=elasticsearch
-    logstash            1/1     1            1           130m    logstash            dcm4che/logstash-dcm4chee:8.13.0-16       app=logstash
-    kibana              1/1     1            1           129m    kibana              kibana:8.13.0                             app=kibana
-    ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.6-32.0         app=ldap
-    db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:16.2-32         app=db
-    keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:24.0.4                   app=keycloak
+    elasticsearch       1/1     1            1           133m    elasticsearch       elasticsearch:8.15.1                      app=elasticsearch
+    logstash            1/1     1            1           130m    logstash            dcm4che/logstash-dcm4chee:8.15.1-17       app=logstash
+    kibana              1/1     1            1           129m    kibana              kibana:8.15.1                             app=kibana
+    ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.7-33.0         app=ldap
+    db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:16.4-33         app=db
+    keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:25.0.5                   app=keycloak
     mariadb             1/1     1            1           54m     mariadb             mariadb:10.7.3                            app=mariadb
-    kibana-oauth2proxy  1/1     1            1           9m56s   kibana-oauth2proxy  dcm4che/oauth2-proxy:7.5.1                app=kibana-oauth2proxy
-    arc                 1/1     1            1           6m25s   arc                 dcm4che/dcm4chee-arc-psql:5.27.0-secure   app=arc
+    kibana-oauth2proxy  1/1     1            1           9m56s   kibana-oauth2proxy  dcm4che/oauth2-proxy:7.6.1                app=kibana-oauth2proxy
+    arc                 1/1     1            1           6m25s   arc                 dcm4che/dcm4chee-arc-psql:5.33.0-secure   app=arc
     ```
 
 - List all deployed Pods

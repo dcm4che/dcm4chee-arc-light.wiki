@@ -78,7 +78,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/esdatadir:/usr/share/elasticsearch/data \
-               -d docker.elastic.co/elasticsearch/elasticsearch:8.13.0
+               -d docker.elastic.co/elasticsearch/elasticsearch:8.15.1
     ```
 
     `-e ES_JAVA_OPTS="-Xms1024m -Xmx1024m"` - sets the [JVM heap size used by Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/master/heap-size.html).
@@ -117,7 +117,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     $ docker run --network=dcm4chee_default --name kibana \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
-               -d docker.elastic.co/kibana/kibana:8.13.0
+               -d docker.elastic.co/kibana/kibana:8.15.1
     ```
 
     You may enable accessing Kibana from any web browser without user authentication publishing the http port of Kibana
@@ -144,7 +144,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/logstash/filter-hashtree:/usr/share/logstash/data/filter-hashtree \
-               -d dcm4che/logstash-dcm4chee:8.13.0-16
+               -d dcm4che/logstash-dcm4chee:8.15.1-17
     ```
 
     ```
@@ -185,7 +185,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e SYSLOG_PROTOCOL=TLS \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.6.6-32.0
+               -d dcm4che/slapd-dcm4chee:2.6.7-33.0
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server)
     by 
@@ -230,7 +230,8 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                --log-opt tag=keycloak \
                -p 8843:8843 \
                -e KC_HTTPS_PORT=8843 \
-               -e KC_HOSTNAME=<docker-host> \
+               -e KC_HOSTNAME=https://<docker-host>:8843 \
+               -e KC_HOSTNAME_BACKCHANNEL_DYNAMIC=true \
                -e KEYCLOAK_ADMIN=admin \
                -e KEYCLOAK_ADMIN_PASSWORD=changeit \
                -e KC_DB=mariadb \
@@ -248,7 +249,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
-               -d dcm4che/keycloak:24.0.4
+               -d dcm4che/keycloak:25.0.5
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-keycloak-authentication-server)
     by
@@ -280,7 +281,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-               -d dcm4che/postgres-dcm4chee:16.2-32
+               -d dcm4che/postgres-dcm4chee:16.4-33
     ```
 
     which differs from [Run secured archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server)
@@ -316,7 +317,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.32.0-secure
+               -d dcm4che/dcm4chee-arc-psql:5.33.0-secure
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
@@ -341,7 +342,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
     the URL.
 
-    Keycloak docker image `dcm4che/keycloak:24.0.4` and newer creates an OIDC client for OAuth2-Proxy for
+    Keycloak docker image `dcm4che/keycloak:25.0.5` and newer creates an OIDC client for OAuth2-Proxy for
     securing Kibana on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
     [`KIBANA_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_client_id),
     [`KIBANA_CLIENT_SECRET`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_client_secret) and
@@ -386,7 +387,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e OAUTH2_PROXY_TLS_CERT_FILE=/etc/certs/cert.pem \
                -e OAUTH2_PROXY_TLS_KEY_FILE=/etc/certs/key.pem \
                -e OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR=/templates \
-               -d dcm4che/oauth2-proxy:7.5.1 \
+               -d dcm4che/oauth2-proxy:7.6.1 \
     ```
 
 Note :
@@ -433,7 +434,7 @@ Note :
        `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` to refer their paths inside of the container.
 
     ```
-    $ docker run --rm dcm4che/oauth2-proxy:7.5.1 help
+    $ docker run --rm dcm4che/oauth2-proxy:7.6.1 help
     ```
     will show all available environment variables and command options. See also [OAuth2 Proxy](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/overview/)
     as well as [Keycloak OIDC Auth Provider](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/oauth_provider#keycloak-oidc-auth-provider) of
@@ -473,7 +474,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch:8.13.0
+        image: docker.elastic.co/elasticsearch/elasticsearch:8.15.1
         environment:
           ES_JAVA_OPTS: -Xms1024m -Xmx1024m
           discovery.type: single-node
@@ -490,7 +491,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/esdatadir:/usr/share/elasticsearch/data
       kibana:
-        image: docker.elastic.co/kibana/kibana:8.13.0
+        image: docker.elastic.co/kibana/kibana:8.15.1
         logging:
           driver: json-file
           options:
@@ -501,7 +502,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       logstash:
-        image: dcm4che/logstash-dcm4chee:8.13.0-16
+        image: dcm4che/logstash-dcm4chee:8.15.1-17
         logging:
           driver: json-file
           options:
@@ -517,7 +518,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/logstash/filter-hashtree:/usr/share/logstash/data/filter-hashtree
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.6-32.0
+        image: dcm4che/slapd-dcm4chee:2.6.7-33.0
         logging:
           driver: gelf
           options:
@@ -553,7 +554,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:24.0.4
+        image: dcm4che/keycloak:25.0.5
         logging:
           driver: gelf
           options:
@@ -563,7 +564,8 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - "8843:8843"
         environment:
           KC_HTTPS_PORT: 8843
-          KC_HOSTNAME: <docker-host>
+          KC_HOSTNAME: https://<docker-host>:8843
+          KC_HOSTNAME_BACKCHANNEL_DYNAMIC: 'true'
           KEYCLOAK_ADMIN: admin
           KEYCLOAK_ADMIN_PASSWORD: changeit
           KC_DB: mariadb
@@ -586,7 +588,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       oauth2-proxy:
-        image: dcm4che/oauth2-proxy:7.5.1
+        image: dcm4che/oauth2-proxy:7.6.1
         ports:
           - "8643:8643"
         restart: on-failure
@@ -611,7 +613,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
         depends_on:
           - keycloak
       db:
-        image: dcm4che/postgres-dcm4chee:16.2-32
+        image: dcm4che/postgres-dcm4chee:16.4-33
         logging:
           driver: gelf
           options:
@@ -630,7 +632,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.32.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.33.0-secure
         logging:
           driver: gelf
           options:

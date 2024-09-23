@@ -30,7 +30,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host1-ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.6-32.0
+        image: dcm4che/slapd-dcm4chee:2.6.7-33.0
         logging:
           driver: json-file
           options:
@@ -69,7 +69,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:24.0.4
+        image: dcm4che/keycloak:25.0.5
         logging:
           driver: json-file
           options:
@@ -84,7 +84,8 @@ shall be used by archive containers for its configurations and by the Keycloak c
           JGROUPS_DISCOVERY_PROTOCOL: TCPPING
           JGROUPS_DISCOVERY_INITIAL_HOSTS: "host2[7600],host1[7600]"
           KC_HTTPS_PORT: 8843
-          KC_HOSTNAME: host1-IP-addr
+          KC_HOSTNAME: https://host1-IP-addr:8843
+          KC_HOSTNAME_BACKCHANNEL_DYNAMIC: 'true'
           KEYCLOAK_ADMIN: admin
           KEYCLOAK_ADMIN_PASSWORD: changeit
           KC_LOG: file
@@ -101,7 +102,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       db:
-        image: dcm4che/postgres-dcm4chee:16.2-32
+        image: dcm4che/postgres-dcm4chee:16.4-33
         logging:
           driver: json-file
           options:
@@ -114,7 +115,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.32.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.33.0-secure
         logging:
           driver: json-file
           options:
@@ -152,7 +153,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host2-ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.6-32.0
+        image: dcm4che/slapd-dcm4chee:2.6.7-33.0
         logging:
           driver: json-file
           options:
@@ -192,7 +193,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:24.0.4
+        image: dcm4che/keycloak:25.0.5
         logging:
           driver: json-file
           options:
@@ -223,7 +224,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       db:
-        image: dcm4che/postgres-dcm4chee:16.2-32
+        image: dcm4che/postgres-dcm4chee:16.4-33
         ports:
           - "5432:5432"
         env_file: docker-compose.env
@@ -232,7 +233,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.32.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.33.0-secure
         ports:
           - "8080:8080"
           - "8443:8443"

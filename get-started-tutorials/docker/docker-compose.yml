@@ -1,7 +1,7 @@
 version: "3.5"
 services:
   elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.0
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.1
     environment:
       ES_JAVA_OPTS: -Xms1024m -Xmx1024m
       discovery.type: single-node
@@ -28,7 +28,7 @@ services:
       placement:
         constraints: [node.hostname == elk-node]
   kibana:
-    image: docker.elastic.co/kibana/kibana:8.13.0
+    image: docker.elastic.co/kibana/kibana:8.15.1
     logging:
       driver: json-file
       options:
@@ -46,7 +46,7 @@ services:
       placement:
         constraints: [node.hostname == elk-node]
   logstash:
-    image: dcm4che/logstash-dcm4chee:8.13.0-16
+    image: dcm4che/logstash-dcm4chee:8.15.1-17
     logging:
       driver: json-file
       options:
@@ -73,7 +73,7 @@ services:
       placement:
         constraints: [node.hostname == elk-node]
   ldap:
-    image: dcm4che/slapd-dcm4chee:2.6.6-32.0
+    image: dcm4che/slapd-dcm4chee:2.6.7-33.0
     logging:
       driver: gelf
       options:
@@ -119,7 +119,7 @@ services:
       placement:
         constraints: [node.hostname == db-node]
   keycloak:
-    image: dcm4che/keycloak:24.0.4
+    image: dcm4che/keycloak:25.0.5
     logging:
       driver: gelf
       options:
@@ -132,7 +132,8 @@ services:
         mode: host
     environment:
       KC_HTTPS_PORT: 8843
-      KC_HOSTNAME: arc-node
+      KC_HOSTNAME: https://arc-node:8843
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: 'true'
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: changeit
       KC_DB: mariadb
@@ -156,7 +157,7 @@ services:
       placement:
         constraints: [node.hostname == arc-node]
   oauth2-proxy:
-    image: dcm4che/oauth2-proxy:7.5.1
+    image: dcm4che/oauth2-proxy:7.6.1
     ports:
       - target: 8643
         published: 8643
@@ -185,7 +186,7 @@ services:
       placement:
         constraints: [node.hostname == arc-node]
   db:
-    image: dcm4che/postgres-dcm4chee:16.2-32
+    image: dcm4che/postgres-dcm4chee:16.4-33
     logging:
       driver: gelf
       options:
@@ -209,7 +210,7 @@ services:
       placement:
         constraints: [node.hostname == db-node]
   arc:
-    image: dcm4che/dcm4chee-arc-psql:5.32.0-secure
+    image: dcm4che/dcm4chee-arc-psql:5.33.0-secure
     logging:
       driver: gelf
       options:
