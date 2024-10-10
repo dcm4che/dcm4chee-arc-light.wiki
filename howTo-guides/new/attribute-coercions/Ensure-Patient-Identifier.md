@@ -1,3 +1,8 @@
+Content
+- [Overview](#overview)
+- [Coercion using New Archive Attribute Coercion](#coercion-using-new-archive-attribute-coercion)
+- [Coercion using Legacy Archive Attribute Coercion](#coercion-configuration-using-legacy-archive-attribute-coercion)
+
 ## Overview
 
 Patient records in DCM4CHEE 5 are identified by a primary patient identifier. For cases wherein modalities store DICOM 
@@ -15,22 +20,25 @@ Refer
 - [[Archive Coercions Basic Overview]] for general understanding on archive attribute coercions.
 - [[Merge or Nullify Dataset Attributes]] for understanding this coercion type.
 
-This howto provides configuration, test and verification steps for :
+This howto will provide configuration, test and verification steps for :
 - [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html)
+- [Legacy Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html)
 
-See [Important Notes](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Archive-Coercions-Basic-Overview#important-notes).
+although the former is recommended. See [Important Notes](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Archive-Coercions-Basic-Overview#important-notes).
 
 Additionally, refer [Where to configure Archive Attribute Coercion rules](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Archive-Coercions-Basic-Overview#where-to-configure-archive-attribute-coercion-rules)
 
-## Configuration
+## Coercion using New Archive Attribute Coercion
 
-### Using archive UI
+### Configuration
+
+#### Using archive UI
 
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/attribute-coercions/merge-attrs/ensure-pid/ensure-pid-new-coercion.png)
 
-### Using Apache LDAP Directory Studio / ldif scripts
+#### Using Apache LDAP Directory Studio / ldif scripts
 
-Create an LDIF file for following coercion 
+Create an LDIF file for following coercion and [[Import Configuration changes in LDAP]]
 
 ````
 version: 1
@@ -48,13 +56,7 @@ dcmRulePriority: 1
 dcmMergeAttribute: PatientID={PatientName}-{StudyInstanceUID,hash}
 ````
 
-and import it into LDAP using [ldapmodify](https://linux.die.net/man/1/ldapmodify) command line utility
-
-````
-ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f config.ldif
-````
-
-## Test
+### Test
 
 Send test study to archive using [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md) tool.
 
@@ -62,7 +64,7 @@ Send test study to archive using [storescu](https://github.com/dcm4che/dcm4che/b
 storescu -b ENSURE_PID_NEW -s "PatientID=" -c DCM4CHEE@localhost:11112 ~/work/testdata/DICOM/modality/US/US2
 ````
 
-## Verification
+### Verification
 
 In archive server log at `$WILDFLY_HOME/standalone/log/server.log`
 
@@ -94,3 +96,71 @@ In archive server log at `$WILDFLY_HOME/standalone/log/server.log`
 In archive UI
 
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/attribute-coercions/merge-attrs/ensure-pid/merge-pid-new-coercion.png)
+
+## Coercion Configuration using Legacy Archive Attribute Coercion
+
+#### Using archive UI
+
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/attribute-coercions/merge-attrs/ensure-pid/ensure-pid-legacy-coercion.png)
+
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/attribute-coercions/merge-attrs/ensure-pid/ensure-pid-legacy-coercion-continued.png)
+
+#### Using Apache LDAP Directory Studio / ldif scripts
+
+Create an LDIF file for following coercion and [[Import Configuration changes in LDAP]]
+
+````
+version: 1
+
+dn: cn=coerce-c-store-rq - allModalities2vna - ensurePatientID - legacy,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+changetype: add
+objectClass: dcmArchiveAttributeCoercion
+cn: coerce-c-store-rq - allModalities2vna - ensurePatientID - legacy
+dcmDIMSE: C_STORE_RQ
+dicomTransferRole: SCU
+dcmProperty: SendingApplicationEntityTitle=ENSURE_PID_LGCY
+dcmProperty: PatientID!=.+
+dcmRulePriority: 1
+dcmMergeAttribute: PatientID={PatientName}-{StudyInstanceUID,hash}
+````
+
+### Test
+
+Send test study to archive using [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md) tool.
+
+````
+storescu -b ENSURE_PID_LGCY -s "PatientID=" -c DCM4CHEE@localhost:11112 ~/work/testdata/DICOM/modality/CT/CT2
+````
+
+### Verification
+
+In archive server log at `$WILDFLY_HOME/standalone/log/server.log`
+
+````
+17:39:51,943 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Accept connection Socket[addr=/127.0.0.1,port=51577,localport=11112]
+17:39:51,961 INFO  [org.dcm4che3.net.Association] (EE-ManagedExecutorService-default-Thread-10) DCM4CHEE<-ENSURE_PID_LGCY(2) >> A-ASSOCIATE-RQ
+17:39:51,962 INFO  [org.dcm4che3.net.Association] (EE-ManagedExecutorService-default-Thread-10) DCM4CHEE<-ENSURE_PID_LGCY(2) << A-ASSOCIATE-AC
+17:39:51,988 INFO  [org.dcm4che3.net.Dimse] (EE-ManagedExecutorService-default-Thread-10) DCM4CHEE<-ENSURE_PID_LGCY(2) >> 1:C-STORE-RQ[pcid=5, prior=0
+  cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
+  iuid=1.3.12.2.1107.5.8.1.12345678.199508041416590861483 - ?
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+17:39:52,001 INFO  [org.dcm4chee.arc.conf.ArchiveAttributeCoercion] (EE-ManagedExecutorService-default-Thread-10) Merge attributes using coercion [cn=coerce-c-store-rq - allModalities2vna - ensurePatientID - legacy]
+17:39:52,039 INFO  [org.dcm4chee.arc.patient.impl.PatientServiceEJB] (EE-ManagedExecutorService-default-Thread-10) DCM4CHEE<-ENSURE_PID_LGCY(2): Create Patient[pk=178, id=PatientID[pk=177, id=COTTA^ANNA-5E9204E8, issuer=null], name=COTTA^ANNA]
+17:39:52,042 INFO  [org.dcm4chee.arc.store.impl.StoreServiceEJB] (EE-ManagedExecutorService-default-Thread-10) DCM4CHEE<-ENSURE_PID_LGCY(2): Create Study[pk=140, uid=1.3.12.2.1107.5.8.1.12345678.199508041416590859569, id=000001]
+17:39:52,045 INFO  [org.dcm4chee.arc.store.impl.StoreServiceEJB] (EE-ManagedExecutorService-default-Thread-10) DCM4CHEE<-ENSURE_PID_LGCY(2): Create Series[pk=169, uid=1.3.12.2.1107.5.8.1.12345678.199508041416590860429, no=0, mod=CT]
+17:39:52,047 INFO  [org.dcm4chee.arc.store.impl.StoreServiceEJB] (EE-ManagedExecutorService-default-Thread-10) DCM4CHEE<-ENSURE_PID_LGCY(2): Create Instance[pk=351, uid=1.3.12.2.1107.5.8.1.12345678.199508041416590861483, class=1.2.840.10008.5.1.4.1.1.2, no=1]
+17:39:52,048 INFO  [org.dcm4chee.arc.store.impl.StoreServiceEJB] (EE-ManagedExecutorService-default-Thread-10) DCM4CHEE<-ENSURE_PID_LGCY(2): Create Location[pk=604, systemID=fs1, path=2023/04/21/5E9204E8/5E9C00D5/5E9C75E8, tsuid=1.2.840.10008.1.2, size=529502, status=OK, objectType=DICOM_FILE]
+17:39:52,074 INFO  [org.dcm4chee.arc.store.impl.StoreServiceImpl] (EE-ManagedExecutorService-default-Thread-10) DCM4CHEE<-ENSURE_PID_LGCY(2): Updated DB in 72 ms
+17:39:52,078 INFO  [org.dcm4chee.arc.patient.impl.PatientServiceEJB] (EE-ManagedExecutorService-default-Thread-10) No duplicate record with equal Patient ID found Patient[pk=178, id=PatientID[pk=177, id=COTTA^ANNA-5E9204E8, issuer=null], name=COTTA^ANNA]
+17:39:52,080 INFO  [org.dcm4che3.net.Dimse] (EE-ManagedExecutorService-default-Thread-10) DCM4CHEE<-ENSURE_PID_LGCY(2) << 1:C-STORE-RSP[pcid=5, status=0H
+  cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
+  iuid=1.3.12.2.1107.5.8.1.12345678.199508041416590861483 - ?
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+17:39:52,083 INFO  [org.dcm4che3.net.Association] (EE-ManagedExecutorService-default-Thread-10) DCM4CHEE<-ENSURE_PID_LGCY(2) >> A-RELEASE-RQ
+17:39:52,083 INFO  [org.dcm4che3.net.Association] (EE-ManagedExecutorService-default-Thread-10) DCM4CHEE<-ENSURE_PID_LGCY(2) << A-RELEASE-RP
+17:39:52,134 INFO  [org.dcm4che3.net.Association] (EE-ManagedScheduledExecutorService-default-Thread-7) DCM4CHEE<-ENSURE_PID_LGCY(2): close Socket[addr=view-localhost/127.0.0.1,port=51577,localport=11112]
+````
+
+In archive UI
+
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/attribute-coercions/merge-attrs/ensure-pid/merge-pid-legacy-coercion.png)

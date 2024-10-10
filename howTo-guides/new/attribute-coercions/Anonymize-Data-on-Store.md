@@ -1,3 +1,7 @@
+Content
+- [Overview](#overview)
+- [Coercion using New Archive Attribute Coercion](#coercion-using-new-archive-attribute-coercion)
+
 ## Overview
 
 Depending on your application requirements, anonymize DICOM dataset attribute values based on 
@@ -7,8 +11,15 @@ when DICOM objects are stored to the archive from external systems.
 **The anonymized values of attributes in DICOM dataset is only present in the database. It is not coerced in the DICOM 
 files stored on the storage system.**
 
+Refer
+- [[Archive Coercions Basic Overview]] for general understanding on archive attribute coercions.
+- [[Anonymize or Deidentify Data]] for understanding this coercion type.
+
 This howto will provide configuration, test and verification steps for :
 - [New Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html)
+
+as anonymizing data in DICOM objects on storage is available only using new archive attribute coercion rules. See 
+[Anonymize or Deidentify Data - Applicability using Archive Attribute Coercion rules](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Anonymize-or-Deidentify-Data#applicability-using-archive-attribute-coercion-rules)
 
 Additionally, refer 
 - [Important Notes](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Archive-Coercions-Basic-Overview#important-notes).
@@ -24,7 +35,7 @@ Additionally, refer
 
 #### Using Apache LDAP Directory Studio / ldif scripts
 
-Create an LDIF file for following coercion 
+Create an LDIF file for following coercion and [[Import Configuration changes in LDAP]]
 
 ````
 version: 1
@@ -38,12 +49,6 @@ dcmURI: deidentify:RetainDeviceIdentityOption,RetainUIDsOption
 dicomTransferRole: SCU
 dcmProperty: SendingApplicationEntityTitle=DEIDENT_NEW
 dcmRulePriority: 1
-````
-
-and import it into LDAP using [ldapmodify](https://linux.die.net/man/1/ldapmodify) command line utility
-
-````
-ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f config.ldif
 ````
 
 ### Test
