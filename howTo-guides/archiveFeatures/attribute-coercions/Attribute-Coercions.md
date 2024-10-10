@@ -27,4 +27,4 @@ Applicable for studies sent (using DICOM C-STORE or WADO) from archive to extern
 
 - Coerce attributes as per Leading Archive
   - [[Proxy query requests to another Archive]]
-  - [[Proxy query retrieve requests to another Archive]] 
+  - [[Proxy retrieve requests to another Archive]] 
