@@ -1,5 +1,4 @@
 Content
-- [Audit Records](#audit-records)
 - [Archive Features](#archive-features)
   - [Attribute Coercions](#attribute-coercions)
   - [General Features](#general-features)
@@ -13,37 +12,16 @@ Content
   - [RESTful Services Specific Features](#restful-services-specific-features)
   - [Scheduler Triggered Features](#scheduler-triggered-features)
   - [Unified Procedure Step (UPS) Processing Specific Features](#unified-procedure-step-ups-processing-specific-features)
+- [Audit Records](#audit-records)
 - [Secured Archive](#secured-archive) 
 - [Tests](#tests)
 - [Troubleshooting](#troubleshooting)
 - [Miscellaneous](#miscellaneous)
 
-Additional newer [_HowTos_](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HowTo-Guides-new)
-
-## Audit Records
-- [[Emission of Audit Messages]]
-  - [[Supported Audit Messages and Events]]
-  - [Supported Audit Trail Profiles](https://dcm4chee-arc-cs.readthedocs.io/en/latest/security/profiles.html#audit-trail-profiles)
-  - [[View Audit Messages in Kibana]]
-    - [[Secure Kibana using OAuth2 Proxy]]
-- [[Unknown Patient IDs and Study Instance UIDs in Audit messages]]
-- [[Suppress Audit Messages]]
-
 ## Archive Features
-### Attribute Coercions
-- [[Archive Coercions Basic Overview]]
-  - [[Legacy Archive Attribute Coercion - Application of multiple coercions using one coercion rule]]
-  - [[New Archive Attribute Coercion - Application of multiple coercions for one use case using multiple rules]]
-- [[Trim ISO 2022 Character Sets using Coercions]]
-- Use Cases
-  - [[Anonymize objects on Retrieve]]
-  - [[Coerce attributes as per Leading Archive]]
-  - [[Coerce Issuer of Patient ID]]
-  - [[Coerce received DICOM objects attributes by XSLT]]
-  - [[Supplement Dataset Attributes from Device]]
-
 ### General Features
 - [[Access control based on Archive AEs]]
+- [[Attribute Coercions]]
 - [[Comparing Archives]]
 - [[Compression of received images]]
 - [[Export previous entity of replaced instances]]
@@ -147,10 +125,22 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Double Reading UPS]]
 - [[UPS Template Workitem]]
 
+## Audit Records
+- [[Emission of Audit Messages]]
+  - [[Supported Audit Messages and Events]]
+  - [Supported Audit Trail Profiles](https://dcm4chee-arc-cs.readthedocs.io/en/latest/security/profiles.html#audit-trail-profiles)
+  - [[View Audit Messages in Kibana]]
+    - [[Secure Kibana using OAuth2 Proxy]]
+- [[Unknown Patient IDs and Study Instance UIDs in Audit messages]]
+- [[Suppress Audit Messages]]
+
 ## Secured Archive
 - [[Keycloak Realm Management]]
 - [[Secure Archive UI and RESTful Services using Keycloak]]
 - [[Upgrade Secured]]
+- [[Enable SSL HTTPS for the Keycloak Server]]
+- [[Forward Authorization Requests]]
+- [[Get OIDC Access Token using curl]]
 
 ## Tests
 - [[Archive UI Testplan]]
@@ -173,7 +163,8 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Cluster Keycloak with MariaDB and LDAP using Docker Standalone]]
 - [[Compare Studies in Archive with CSV Entries]]
 - [[Master-to-Master Replication between two MariaDB Servers]]
+- [[Predict size of database growth]]
 - [[Running ApacheDS on Docker]]
+- [[Update Vendor Data]]
 - [[Use Custom Keystore with Archive]]
-
 
