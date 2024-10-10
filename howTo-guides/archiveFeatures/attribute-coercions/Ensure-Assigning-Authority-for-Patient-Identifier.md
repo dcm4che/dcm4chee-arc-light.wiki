@@ -1,18 +1,9 @@
-Content
-- [Overview](#overview)
-- [Default configured Coercion](#default-configured-coercion)
-
 ## Overview
 
 Patient records in DCM4CHEE 5 are identified by a unique primary patient identifier. For cases wherein modalities store DICOM 
 objects to the archive without any assigning authority i.e. `Issuer of Patient ID (0010,0021)` and / or `Issuer of Patient ID Qualifiers Sequence (0010,0024)` 
 DICOM attributes in it, archive supplements the issuer by default, using the default configured coercion explained below.
 It uses a prefix _DCM4CHEE_ and appends hash values of _Patient Name_ and _Patient Birth Date_.
-
-Depending on the application requirements, users can coerce issuer either using the default configured coercion explained 
-below or by using any of the following use cases : 
-- [[Supplement DICOM Object Attributes]]
-- [[Merge Attributes from MWL]]
 
 **The Issuer of Patient ID / Issuer of Patient ID Qualifiers Sequence coerced in the dataset are only present in the 
 database. It is not coerced in the DICOM files stored on the storage system.**
@@ -40,7 +31,7 @@ Additionally, refer
 
 #### Using Apache LDAP Directory Studio / ldif scripts
 
-Create an LDIF file for following coercion and [[Import Configuration changes in LDAP]]
+Create an LDIF file for following coercion 
 
 ````
 version: 1
@@ -55,6 +46,12 @@ dcmProperty: SendingApplicationEntityTitle=ENSURE_ISS_PID
 objectClass: dcmArchiveAttributeCoercion2
 dcmURI: merge-attrs:
 cn: SupplementIssuerOfPatientID
+````
+
+and import it into LDAP using [ldapmodify](https://linux.die.net/man/1/ldapmodify) command line utility
+
+````
+ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f config.ldif
 ````
 
 ### Test
