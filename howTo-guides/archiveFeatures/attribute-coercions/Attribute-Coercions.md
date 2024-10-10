@@ -9,7 +9,6 @@ Applicable for studies sent (using DICOM C-STORE or STOW) from external systems 
 - [[Ensure Accession Number]]
 - [[Anonymize Data on Store]]
 - [[Supplement DICOM Object Attributes]]
-- [[Coerce Issuer of Patient ID]]
 - [[Coerce received DICOM objects attributes by XSLT]]
 - [[Supplement Dataset Attributes from Device]]
 
