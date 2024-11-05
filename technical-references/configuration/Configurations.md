@@ -74,3 +74,4 @@ Configurations you can do on an [Archive Device Extension](https://dcm4chee-arc-
 
 - [[Attribute Update Policy]]
 - [[Conditions]]
+- [[HL7 Referred Merged Patient Policy]]
