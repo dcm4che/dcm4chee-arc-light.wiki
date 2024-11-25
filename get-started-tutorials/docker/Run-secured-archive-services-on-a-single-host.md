@@ -78,14 +78,14 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e KC_HOSTNAME_BACKCHANNEL_DYNAMIC=true \
                -e KEYCLOAK_ADMIN=admin \
                -e KEYCLOAK_ADMIN_PASSWORD=changeit \
-               -e KC_DB: mariadb
-               -e KC_DB_URL_DATABASE: keycloak
-               -e KC_DB_URL_HOST: mariadb
-               -e KC_DB_USERNAME: keycloak
-               -e KC_DB_PASSWORD: keycloak
+               -e KC_DB=mariadb \
+               -e KC_DB_URL_DATABASE=keycloak \
+               -e KC_DB_URL_HOST=mariadb \
+               -e KC_DB_USERNAME=keycloak \
+               -e KC_DB_PASSWORD=keycloak \
                -e KC_LOG=file \
                -e ARCHIVE_HOST=<docker-host> \
-               -e KEYCLOAK_WAIT_FOR=ldap:389 mariadb:3306 \
+               -e KEYCLOAK_WAIT_FOR="ldap:389 mariadb:3306" \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
