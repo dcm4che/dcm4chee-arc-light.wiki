@@ -30,12 +30,6 @@ number in not the previous number, one has to first update the database schema t
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version. 
 
-Note : Archive version 5.24.0 onwards, JMS messaging subsystem of Wildfly is no longer used for queue messages and tasks processing. 
-While upgrading from an older archive version (i.e. any version upto 5.23.0) to archive versions 5.24.0 or higher, ensure 
-that any existing queue messages and / or export tasks and / or retrieve tasks are fully processed before the following 
-DB scripts are executed as the `queue_msg` and individual task tables (i.e. `export_task`, `retrieve_task`, `stgver_task` and
-`diff_task` / `diff_task_attrs` tables) are deleted as part of the 5.24.0 database scripts.
-
 ### H2
 One has to start Wildfly before updating the tables using the H2 console. Access the console at
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
