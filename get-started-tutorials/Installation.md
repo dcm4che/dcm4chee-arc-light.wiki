@@ -25,10 +25,10 @@ Content
 Requirements
 ------------
 - Java SE 11 or later - tested with [OpenJDK](http://openjdk.java.net)
-- [Wildfly 32.0.1](https://github.com/wildfly/wildfly/releases/download/32.0.1.Final/wildfly-32.0.1.Final.zip)
+- [Wildfly 34.0.1](https://github.com/wildfly/wildfly/releases/download/34.0.1.Final/wildfly-34.0.1.Final.zip)
 - Supported SQL Database:
   - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
-  - [PostgreSQL 14.3](http://www.postgresql.org/download)
+  - [PostgreSQL 17.2](http://www.postgresql.org/download)
   - [MariaDB 10.6.8](https://downloads.mariadb.org)
   - [MySQL 8.0.29](http://dev.mysql.com/downloads/mysql)
   - [Firebird 3.0.10](http://www.firebirdsql.org/en/firebird-3-0-10/)
@@ -37,7 +37,7 @@ Requirements
   - [MS SQL Server](https://go.microsoft.com/fwlink/?linkid=866662)
     (not yet tested!)
 - Supported LDAP Servers:
-  - [OpenLDAP 2.5.11](http://www.openldap.org/software/download)
+  - [OpenLDAP 2.6.7](http://www.openldap.org/software/download)
   - [OpenDJ 2.6.0](https://backstage.forgerock.com/#/downloads/enterprise/OpenDJ)
   - [Apache DS 2.0.0-M20](http://directory.apache.org/apacheds/downloads.html)
 - LDAP Browser: [Apache Directory Studio 2.0.0-M17](https://tracker.iplocation.net/ivwz/)
@@ -175,37 +175,10 @@ OpenLDAP binary distributions are available for most Linux distributions as well
 
 Alternatively, configure OpenLDAP by
 
-- [slapd.conf configuration file](http://www.openldap.org/doc/admin24/slapdconfig.html)
 - [dynamic runtime configuration](http://www.openldap.org/doc/admin24/slapdconf2.html)
+- [slapd.conf configuration file](http://www.openldap.org/doc/admin24/slapdconfig.html)
 
 See also [Converting old style slapd.conf file to cn=config format](http://www.openldap.org/doc/admin24/slapdconf2.html#Converting%20old%20style%20{{slapd.conf}}%285%29%20file%20to%20{{cn=config}}%20format)
-
-#### OpenLDAP with slapd.conf configuration file
-1.  Copy LDAP schema files for OpenLDAP from DCM4CHEE Archive distribution to OpenLDAP schema configuration directory:
-
-        > cp $DCM4CHEE_ARC/ldap/schema/* /etc/openldap/schema/ [UNIX]
-        > copy %DCM4CHEE_ARC%\ldap\schema\* \Program Files\OpenLDAP\schema\ [Windows]
-
-2.  Add references to schema files in `slapd.conf`, e.g.:
-
-        include         /etc/openldap/schema/core.schema
-        include         /etc/openldap/schema/dicom.schema
-        include         /etc/openldap/schema/dcm4che.schema
-        include         /etc/openldap/schema/dcm4chee-archive.schema
-        include         /etc/openldap/schema/dcm4chee-archive-ui.schema
-
-3.  Directory Base DN and Root User DN are specified in `slapd.conf` by
-
-        suffix          "dc=nodomain"
-        rootdn          "cn=admin,dc=nodomain"
-        rootpw          secret
-
-    and may be modified to
-
-        suffix          "dc=dcm4che,dc=org"
-        rootdn          "cn=admin,dc=dcm4che,dc=org"
-        rootpw          secret
-
 
 #### OpenLDAP with dynamic runtime configuration
 1. Import LDAP schema files for OpenLDAP runtime configuration, using OpenLDAP CL utility `ldapadd`, e.g.:
@@ -282,6 +255,32 @@ See also [Converting old style slapd.conf file to cn=config format](http://www.o
     during installation
 
         > ldapmodify -x -W -D cn=admin,dc=dcm4che,dc=org -H ldapi:/// -f slapd_setup_basic.ldif
+
+#### OpenLDAP with slapd.conf configuration file
+1.  Copy LDAP schema files for OpenLDAP from DCM4CHEE Archive distribution to OpenLDAP schema configuration directory:
+
+        > cp $DCM4CHEE_ARC/ldap/schema/* /etc/openldap/schema/ [UNIX]
+        > copy %DCM4CHEE_ARC%\ldap\schema\* \Program Files\OpenLDAP\schema\ [Windows]
+
+2.  Add references to schema files in `slapd.conf`, e.g.:
+
+        include         /etc/openldap/schema/core.schema
+        include         /etc/openldap/schema/dicom.schema
+        include         /etc/openldap/schema/dcm4che.schema
+        include         /etc/openldap/schema/dcm4chee-archive.schema
+        include         /etc/openldap/schema/dcm4chee-archive-ui.schema
+
+3.  Directory Base DN and Root User DN are specified in `slapd.conf` by
+
+        suffix          "dc=nodomain"
+        rootdn          "cn=admin,dc=nodomain"
+        rootpw          secret
+
+    and may be modified to
+
+        suffix          "dc=dcm4che,dc=org"
+        rootdn          "cn=admin,dc=dcm4che,dc=org"
+        rootpw          secret
 
 
 ### OpenDJ
@@ -509,44 +508,27 @@ Setup WildFly
     =========================================================================
 
     JBoss Bootstrap Environment
-    
-    JBOSS_HOME: /home/vrinda/work/archive/wildfly-32.0.1.Final
-    
+
+    JBOSS_HOME: /home/vrinda/work/archive/wildfly-34.0.1.Final
+
     JAVA: java
-    
+
     JAVA_OPTS:  -Djdk.serialFilter="maxbytes=10485760;maxdepth=128;maxarray=100000;maxrefs=300000" -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n  --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.url.ldap=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.url.ldaps=ALL-UNNAMED --add-exports=jdk.naming.dns/com.sun.jndi.dns=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED -Djava.security.manager=allow
-    
+
     =========================================================================
-    
+
     Listening for transport dt_socket at address: 8787
-    10:44:23,888 INFO  [org.jboss.modules] (main) JBoss Modules version 2.1.5.Final
-    10:44:25,653 INFO  [org.jboss.msc] (main) JBoss MSC version 1.5.4.Final
-    10:44:25,675 INFO  [org.jboss.threads] (main) JBoss Threads version 2.4.0.Final
-    10:44:25,992 INFO  [org.jboss.as] (MSC service thread 1-2) WFLYSRV0049: WildFly Full 32.0.1.Final (WildFly Core 24.0.1.Final) starting
-    10:44:29,008 INFO  [org.wildfly.security] (Controller Boot Thread) ELY00001: WildFly Elytron version 2.4.2.Final
+    15:46:11,005 INFO  [org.jboss.modules] (main) JBoss Modules version 2.1.5.Final
+    15:46:11,636 INFO  [org.jboss.msc] (main) JBoss MSC version 1.5.5.Final
+    15:46:11,644 INFO  [org.jboss.threads] (main) JBoss Threads version 2.4.0.Final
+    15:46:11,761 INFO  [org.jboss.as] (MSC service thread 1-2) WFLYSRV0049: WildFly 34.0.1.Final (WildFly Core 26.0.1.Final) starting
+    15:46:11,671 INFO  [org.wildfly.security] (Controller Boot Thread) ELY00001: WildFly Elytron version 2.6.0.Final
     :
     :
-    10:44:59,145 INFO  [org.jboss.as.webservices] (MSC service thread 1-3) WFLYWS0003: Starting service jboss.ws.endpoint."dcm4chee-arc-ear-5.33.0-psql.ear"."dcm4chee-arc-retrieve-xdsi-5.33.0.war"."org.dcm4chee.arc.retrieve.xdsi.ImageDocumentSource"
-    10:45:14,527 INFO  [io.undertow.websockets.jsr] (ServerService Thread Pool -- 96) UT026003: Adding annotated server endpoint class org.dcm4chee.arc.ups.rs.EventReportSender for path /aets/{AETitle}/ws/subscribers/{SubscriberAET}
-    10:45:14,536 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 83) WFLYUT0021: Registered web context: '/dcm4chee-arc/xsl' for server 'default-server'
-    10:45:14,555 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 96) WFLYUT0021: Registered web context: '/dcm4chee-arc' for server 'default-server'
-    10:45:14,574 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 83) WFLYUT0021: Registered web context: '/dcm4chee-arc/xdsi' for server 'default-server'
-    10:45:14,575 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 108) WFLYUT0021: Registered web context: '/dcm4chee-proxy' for server 'default-server'
-    10:45:16,019 WARN  [org.dcm4chee.arc.impl.ArchiveDeviceProducer] (ServerService Thread Pool -- 85) UnzipVendorDataToURI=${jboss.server.temp.url}/dcm4chee-arc, but no Vendor Data
-    10:45:16,311 INFO  [org.dcm4chee.arc.impl.ArchiveServiceImpl] (ServerService Thread Pool -- 85) Update Software Version in LDAP to: [5.33.0, e21dc62, 2024-10-24]
-    10:45:17,908 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Start TCP Listener on /0.0.0.0:2575
-    10:45:17,908 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-2) Start TCP Listener on /0.0.0.0:11112
-    10:45:18,653 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Start TCP Listener on /0.0.0.0:12575
-    10:45:18,653 INFO  [org.dcm4che3.net.Connection] (ServerService Thread Pool -- 85) No TCP Protocol Handler for protocol HTTP
-    10:45:18,653 INFO  [org.dcm4che3.net.Connection] (ServerService Thread Pool -- 85) No TCP Protocol Handler for protocol HTTP
-    10:45:18,654 INFO  [org.dcm4che3.net.Connection] (ServerService Thread Pool -- 85) No TCP Protocol Handler for protocol HTTP
-    10:45:18,655 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Start TCP Listener on /0.0.0.0:2762
-    10:45:19,304 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.33.0-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.33.0-psql.ear")
-    10:45:19,305 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0010: Deployed "dcm4chee-arc-ui2-5.33.0.war" (runtime-name : "dcm4chee-arc-ui2-5.33.0.war")
-    10:45:19,406 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0212: Resuming server
-    10:45:19,422 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0060: Http management interface listening on http://127.0.0.1:9990/management
-    10:45:19,422 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0051: Admin console listening on http://127.0.0.1:9990
-    10:45:19,436 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 32.0.1.Final (WildFly Core 24.0.1.Final) started in 56640ms - Started 3436 of 3636 services (431 services are lazy, passive or on-demand) - Server configuration file in use: dcm4chee-arc.xml
+    15:46:15,957 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0212: Resuming server
+    15:46:15,965 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0060: Http management interface listening on http://127.0.0.1:9990/management
+    15:46:15,965 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0051: Admin console listening on http://127.0.0.1:9990
+    15:46:15,970 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly 34.0.1.Final (WildFly Core 26.0.1.Final) started in 4955ms - Started 429 of 643 services (345 services are lazy, passive or on-demand) - Server configuration file in use: dcm4chee-arc.xml - Minimum feature stability level: community
     ````
 
     Running JBoss in domain mode should work, but was not yet tested.
