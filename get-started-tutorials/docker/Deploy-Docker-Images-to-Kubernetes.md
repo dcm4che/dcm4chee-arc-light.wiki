@@ -86,8 +86,8 @@ microk8s join 192.168.2.145:25000/e27a206f7347358adb9719b1588694b8
 - Keycloak, e.g.:
   ```
   microk8s kubectl create secret generic keycloak-secret \
-    --from-literal=KEYCLOAK_ADMIN=admin \
-    --from-literal=KEYCLOAK_ADMIN_PASSWORD=changeit \
+    --from-literal=KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+    --from-literal=KC_BOOTSTRAP_ADMIN_PASSWORD=changeit \
     --from-literal=KIBANA_CLIENT_ID=kibana \
     --from-literal=KIBANA_CLIENT_SECRET=changeit
   ```
@@ -465,7 +465,7 @@ spec:
         kubernetes.io/hostname: <db-node>
       containers:
         - name: ldap
-          image: dcm4che/slapd-dcm4chee:2.6.7-33.0
+          image: dcm4che/slapd-dcm4chee:2.6.7-33.1
           env:
             - name: LDAP_URLS
               value: ldap:/// ldaps:///
@@ -564,7 +564,7 @@ spec:
         kubernetes.io/hostname: `<db-node>`
       containers:
         - name: db
-          image: dcm4che/postgres-dcm4chee:16.4-33
+          image: dcm4che/postgres-dcm4chee:17.1-33
           envFrom:
             - secretRef:
                 name: postgres-secret
@@ -733,7 +733,7 @@ spec:
         kubernetes.io/hostname: <arc-node>
       containers:
         - name: keycloak
-          image: dcm4che/keycloak:25.0.5
+          image: dcm4che/keycloak:26.0.6
           env:
             - name: LDAP_URL
               value: "ldap://ldap:389"
@@ -926,7 +926,7 @@ spec:
         kubernetes.io/hostname: <arc-node>
       containers:
         - name: kibana-oauth2proxy
-          image: dcm4che/oauth2-proxy:7.6.1
+          image: dcm4che/oauth2-proxy:7.7.1
           env:
             - name: OAUTH2_PROXY_CLIENT_ID
               valueFrom:
@@ -1031,7 +1031,7 @@ spec:
         kubernetes.io/hostname: <arc-node>
       containers:
         - name: arc
-          image: dcm4che/dcm4chee-arc-psql:5.33.0-secure
+          image: dcm4che/dcm4chee-arc-psql:5.33.1-secure
           env:
             - name: HTTP_PORT
               value: "8080"
@@ -1222,12 +1222,12 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     elasticsearch       1/1     1            1           133m    elasticsearch       elasticsearch:8.15.1                      app=elasticsearch
     logstash            1/1     1            1           130m    logstash            dcm4che/logstash-dcm4chee:8.15.1-17       app=logstash
     kibana              1/1     1            1           129m    kibana              kibana:8.15.1                             app=kibana
-    ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.7-33.0         app=ldap
-    db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:16.4-33         app=db
-    keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:25.0.5                   app=keycloak
+    ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.7-33.1         app=ldap
+    db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:17.1-33         app=db
+    keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:26.0.6                   app=keycloak
     mariadb             1/1     1            1           54m     mariadb             mariadb:10.7.3                            app=mariadb
-    kibana-oauth2proxy  1/1     1            1           9m56s   kibana-oauth2proxy  dcm4che/oauth2-proxy:7.6.1                app=kibana-oauth2proxy
-    arc                 1/1     1            1           6m25s   arc                 dcm4che/dcm4chee-arc-psql:5.33.0-secure   app=arc
+    kibana-oauth2proxy  1/1     1            1           9m56s   kibana-oauth2proxy  dcm4che/oauth2-proxy:7.7.1                app=kibana-oauth2proxy
+    arc                 1/1     1            1           6m25s   arc                 dcm4che/dcm4chee-arc-psql:5.33.1-secure   app=arc
     ```
 
 - List all deployed Pods

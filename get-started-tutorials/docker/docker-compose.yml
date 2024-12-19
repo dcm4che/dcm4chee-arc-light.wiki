@@ -73,7 +73,7 @@ services:
       placement:
         constraints: [node.hostname == elk-node]
   ldap:
-    image: dcm4che/slapd-dcm4chee:2.6.7-33.0
+    image: dcm4che/slapd-dcm4chee:2.6.7-33.1
     logging:
       driver: gelf
       options:
@@ -119,7 +119,7 @@ services:
       placement:
         constraints: [node.hostname == db-node]
   keycloak:
-    image: dcm4che/keycloak:25.0.5
+    image: dcm4che/keycloak:26.0.6
     logging:
       driver: gelf
       options:
@@ -134,8 +134,8 @@ services:
       KC_HTTPS_PORT: 8843
       KC_HOSTNAME: https://arc-node:8843
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: 'true'
-      KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: changeit
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: changeit
       KC_DB: mariadb
       KC_DB_URL_DATABASE: keycloak
       KC_DB_URL_HOST: mariadb
@@ -157,7 +157,7 @@ services:
       placement:
         constraints: [node.hostname == arc-node]
   oauth2-proxy:
-    image: dcm4che/oauth2-proxy:7.6.1
+    image: dcm4che/oauth2-proxy:7.7.1
     ports:
       - target: 8643
         published: 8643
@@ -186,7 +186,7 @@ services:
       placement:
         constraints: [node.hostname == arc-node]
   db:
-    image: dcm4che/postgres-dcm4chee:16.4-33
+    image: dcm4che/postgres-dcm4chee:17.1-33
     logging:
       driver: gelf
       options:
@@ -210,7 +210,7 @@ services:
       placement:
         constraints: [node.hostname == db-node]
   arc:
-    image: dcm4che/dcm4chee-arc-psql:5.33.0-secure
+    image: dcm4che/dcm4chee-arc-psql:5.33.1-secure
     logging:
       driver: gelf
       options:

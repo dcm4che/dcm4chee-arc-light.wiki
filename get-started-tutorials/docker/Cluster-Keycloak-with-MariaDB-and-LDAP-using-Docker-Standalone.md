@@ -30,7 +30,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host1-ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.7-33.0
+        image: dcm4che/slapd-dcm4chee:2.6.7-33.1
         logging:
           driver: json-file
           options:
@@ -69,7 +69,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:25.0.5
+        image: dcm4che/keycloak:26.0.6
         logging:
           driver: json-file
           options:
@@ -86,8 +86,8 @@ shall be used by archive containers for its configurations and by the Keycloak c
           KC_HTTPS_PORT: 8843
           KC_HOSTNAME: https://host1-IP-addr:8843
           KC_HOSTNAME_BACKCHANNEL_DYNAMIC: 'true'
-          KEYCLOAK_ADMIN: admin
-          KEYCLOAK_ADMIN_PASSWORD: changeit
+          KC_BOOTSTRAP_ADMIN_USERNAME: admin
+          KC_BOOTSTRAP_ADMIN_PASSWORD: changeit
           KC_LOG: file
           KEYCLOAK_WAIT_FOR: host1-ldap:389 mariadb:3306
         depends_on:
@@ -102,7 +102,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       db:
-        image: dcm4che/postgres-dcm4chee:16.4-33
+        image: dcm4che/postgres-dcm4chee:17.1-33
         logging:
           driver: json-file
           options:
@@ -115,7 +115,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.33.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.33.1-secure
         logging:
           driver: json-file
           options:
@@ -153,7 +153,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host2-ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.7-33.0
+        image: dcm4che/slapd-dcm4chee:2.6.7-33.1
         logging:
           driver: json-file
           options:
@@ -193,7 +193,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:25.0.5
+        image: dcm4che/keycloak:26.0.6
         logging:
           driver: json-file
           options:
@@ -224,7 +224,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       db:
-        image: dcm4che/postgres-dcm4chee:16.4-33
+        image: dcm4che/postgres-dcm4chee:17.1-33
         ports:
           - "5432:5432"
         env_file: docker-compose.env
@@ -233,7 +233,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.33.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.33.1-secure
         ports:
           - "8080:8080"
           - "8443:8443"
@@ -265,7 +265,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
       are running, which must be resolvable by your DNS server. 
     - In LDAP container configuration, we have used `SKIP_INIT_CONFIG: "true"`. This is to start LDAP without any configuration  
       on second host; on enabling replication as explained in following steps, it shall pull the configuration from first LDAP.
-    - [KEYCLOAK_ADMIN](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#keycloak_admin) / [KEYCLOAK_ADMIN_PASSWORD](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#keycloak_admin_password) 
+    - [KC_BOOTSTRAP_ADMIN_USERNAME](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_bootstrap_admin_username) / [KC_BOOTSTRAP_ADMIN_PASSWORD](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_bootstrap_admin_password) 
       are not required in the keycloak container settings on second node, as the user credentials to authenticate Keycloak's 
       master realm are already setup and initialized by keycloak container settings on first node. 
 
@@ -344,7 +344,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
    Verify the logs of Keycloak on second cluster as explained in previous point.
    ````
    2023-01-20 07:37:34,906 INFO  [org.infinispan.CLUSTER] (keycloak-cache-init) ISPN000094: Received new cluster view for channel ISPN: [1d1ff27e148f-58712|0] (1) [1d1ff27e148f-58712]
-   2023-01-20 07:37:34,909 INFO  [org.infinispan.CLUSTER] (keycloak-cache-init) ISPN000079: Channel `ISPN` local address is `1d1ff27e148f-58712`, physical addresses are `[172.25.0.5:60822]`
+   2023-01-20 07:37:34,909 INFO  [org.infinispan.CLUSTER] (keycloak-cache-init) ISPN000079: Channel `ISPN` local address is `1d1ff27e148f-58712`, physical addresses are `[172.26.0.6:60822]`
    2023-01-20 07:37:35,259 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (main) Node name: 1d1ff27e148f-58712, Site name: null
    2023-01-20 07:37:35,865 INFO  [org.keycloak.services] (main) KC-SERVICES0003: Not importing realm dcm4che from file /opt/keycloak/bin/../data/import/dcm4che-realm.json.  It already exists.
    2023-01-20 07:37:35,878 INFO  [org.keycloak.services] (main) KC-SERVICES0003: Not importing realm dcm4che from file /opt/keycloak/bin/../data/import/dcm4che-realm.json.  It already exists.

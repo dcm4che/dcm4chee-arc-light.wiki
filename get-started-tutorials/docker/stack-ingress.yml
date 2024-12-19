@@ -1,7 +1,7 @@
 version: "3.5"
 services:
   ldap:
-    image: dcm4che/slapd-dcm4chee:2.6.7-33.0
+    image: dcm4che/slapd-dcm4chee:2.6.7-33.1
     ports:
       - target: 389
         published: 389
@@ -20,7 +20,7 @@ services:
       placement:
         constraints: [node.hostname == db-node]
   db:
-    image: dcm4che/postgres-dcm4chee:16.4-33
+    image: dcm4che/postgres-dcm4chee:17.1-33
     ports:
       - target: 5432
         published: 5432
@@ -39,7 +39,7 @@ services:
       placement:
         constraints: [node.hostname == db-node]
   arc:
-    image: dcm4che/dcm4chee-arc-psql:5.33.0
+    image: dcm4che/dcm4chee-arc-psql:5.33.1
     ports:
       - target: 8080
         published: 8080

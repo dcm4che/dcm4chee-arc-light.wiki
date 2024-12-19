@@ -111,7 +111,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e SYSLOG_PROTOCOL=TLS \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.6.7-33.0
+               -d dcm4che/slapd-dcm4chee:2.6.7-33.1
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-openldap-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e SYSLOG_HOST=<elk-node>` - you have to replace
@@ -132,7 +132,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-               -d dcm4che/postgres-dcm4chee:16.4-33
+               -d dcm4che/postgres-dcm4chee:17.1-33
     ```
 
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-postgresql-server)
@@ -179,8 +179,8 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e KC_HTTPS_PORT=8843 \
                -e KC_HOSTNAME=https://<arc-node>:8843 \
                -e KC_HOSTNAME_BACKCHANNEL_DYNAMIC=true \
-               -e KEYCLOAK_ADMIN=admin \
-               -e KEYCLOAK_ADMIN_PASSWORD=changeit \
+               -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+               -e KC_BOOTSTRAP_ADMIN_PASSWORD=changeit \
                -e KC_DB=mariadb \
                -e KC_DB_URL_DATABASE=keycloak \
                -e KC_DB_URL_HOST=<db-node> \
@@ -196,7 +196,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
-               -d dcm4che/keycloak:25.0.5
+               -d dcm4che/keycloak:26.0.6
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-keycloak-authentication-server)
     by
@@ -238,7 +238,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.33.0-secure
+               -d dcm4che/dcm4chee-arc-psql:5.33.1-secure
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
@@ -337,7 +337,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e OAUTH2_PROXY_TLS_CERT_FILE=/etc/certs/cert.pem \
                -e OAUTH2_PROXY_TLS_KEY_FILE=/etc/certs/key.pem \
                -e OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR=/templates \
-               -d dcm4che/oauth2-proxy:7.6.1 \
+               -d dcm4che/oauth2-proxy:7.7.1 \
     ```
    which differs from [Run secured archive services and Elastic Stack on a single host](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-oauth2-proxy-securing-kibana)
    by
@@ -389,7 +389,7 @@ Note :
       `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` to refer their paths inside of the container.
 
     ```
-    $ docker run --rm dcm4che/oauth2-proxy:7.6.1 help
+    $ docker run --rm dcm4che/oauth2-proxy:7.7.1 help
     ```
    will show all available environment variables and command options. See also [OAuth2 Proxy](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/overview/)
    as well as [Keycloak OIDC Auth Provider](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/oauth_provider#keycloak-oidc-auth-provider) of
@@ -469,7 +469,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.7-33.0
+        image: dcm4che/slapd-dcm4chee:2.6.7-33.1
         logging:
           driver: gelf
           options:
@@ -486,7 +486,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
       db:
-        image: dcm4che/postgres-dcm4chee:16.4-33
+        image: dcm4che/postgres-dcm4chee:17.1-33
         logging:
           driver: gelf
           options:
@@ -539,7 +539,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       keycloak:
-        image: dcm4che/keycloak:25.0.5
+        image: dcm4che/keycloak:26.0.6
         logging:
           driver: gelf
           options:
@@ -551,8 +551,8 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           KC_HTTPS_PORT: 8843
           KC_HOSTNAME: https://<arc-node>:8843
           KC_HOSTNAME_BACKCHANNEL_DYNAMIC: 'true'
-          KEYCLOAK_ADMIN: admin
-          KEYCLOAK_ADMIN_PASSWORD: changeit
+          KC_BOOTSTRAP_ADMIN_USERNAME: admin
+          KC_BOOTSTRAP_ADMIN_PASSWORD: changeit
           KC_DB: mariadb
           KC_DB_URL_DATABASE: keycloak
           KC_DB_URL_HOST: <db-node>
@@ -570,7 +570,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       oauth2-proxy:
-        image: dcm4che/oauth2-proxy:7.6.1
+        image: dcm4che/oauth2-proxy:7.7.1
         ports:
           - "8643:8643"
         environment:
@@ -592,7 +592,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
           OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /templates
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.33.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.33.1-secure
         logging:
           driver: gelf
           options:
