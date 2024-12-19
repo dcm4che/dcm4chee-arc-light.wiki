@@ -12,7 +12,31 @@ Starting with Keycloak 18+ versions based on Quarkus distribution, there are [se
 environment variables](https://github.com/dcm4che/dcm4chee-arc-light/issues/3658). Complete list of environment variables 
 new Keycloak image can be found [here](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
 
-Upgrade steps differ slightly depending upon which LDAP version one is upgrading from, as well as the type of DB backend 
+Starting with Keycloak 26+ versions, the customized login theme `j4care` is provided additionally to
+build-in login themes
+- `base`
+- `keycloak`
+- `keycloak.v2`
+
+On upgrading from previous Keycloak versions, you have to select `j4care` as login theme using the Keycloak admin console:
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/get-started-tutorials/upgrade-keycloak-on-docker/select-login-theme.png)
+
+You may also delete the keycloak directory in the host mounted `/opt/keycloak/themes` directory, so it will only contain new:
+```
+/<mounted-host-directory>
+└── j4care
+    └── login
+        ├── resources
+        │   ├── css
+        │   │   └── styles.css
+        │   └── img
+        │       ├── favicon.ico
+        │       ├── j4care-bg.jpg
+        │       └── j4care-logo.png
+        └── theme.properties
+```
+
+Upgrade steps differ slightly depending upon which LDAP version one is upgrading from, as well as the type of DB backend
 used for Keycloak. Ensure to upgrade to latest Keycloak (_dcm4che/keycloak:26.0.6_) and LDAP (_dcm4che/slapd-dcm4chee:2.6.7-33.1_)
 images.
 **Note: These upgrade steps are effective only for Keycloak setups with LDAP User Federation**
