@@ -435,7 +435,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       logstash:
-        image: dcm4che/logstash-dcm4chee:8.15.1-17
+        image: dcm4che/logstash-dcm4chee:8.15.1-18
         logging:
           driver: json-file
           options:

@@ -261,7 +261,7 @@ spec:
         kubernetes.io/hostname: <elk-node>
       containers:
         - name: logstash
-          image: dcm4che/logstash-dcm4chee:8.15.1-17
+          image: dcm4che/logstash-dcm4chee:8.15.1-18
           ports:
             - containerPort: 12201
               protocol: UDP
@@ -1220,7 +1220,7 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     ```
     NAME                READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS          IMAGES                                    SELECTOR
     elasticsearch       1/1     1            1           133m    elasticsearch       elasticsearch:8.15.1                      app=elasticsearch
-    logstash            1/1     1            1           130m    logstash            dcm4che/logstash-dcm4chee:8.15.1-17       app=logstash
+    logstash            1/1     1            1           130m    logstash            dcm4che/logstash-dcm4chee:8.15.1-18       app=logstash
     kibana              1/1     1            1           129m    kibana              kibana:8.15.1                             app=kibana
     ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.7-33.1         app=ldap
     db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:17.1-33         app=db

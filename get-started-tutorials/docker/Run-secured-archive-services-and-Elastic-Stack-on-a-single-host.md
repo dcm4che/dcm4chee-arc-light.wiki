@@ -144,7 +144,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/logstash/filter-hashtree:/usr/share/logstash/data/filter-hashtree \
-               -d dcm4che/logstash-dcm4chee:8.15.1-17
+               -d dcm4che/logstash-dcm4chee:8.15.1-18
     ```
 
     ```
@@ -502,7 +502,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       logstash:
-        image: dcm4che/logstash-dcm4chee:8.15.1-17
+        image: dcm4che/logstash-dcm4chee:8.15.1-18
         logging:
           driver: json-file
           options:
