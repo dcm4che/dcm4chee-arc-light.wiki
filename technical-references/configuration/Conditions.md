@@ -1,6 +1,6 @@
 _Conditions_ may be required in the following configurations of the archive 
-- [Archive Attribute Coercion - Legacy](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Legacy-Archive-Attribute-Coercion---Application-of-multiple-coercions-using-one-coercion-rule)
-- [Archive Attribute Coercion - New](https://github.com/dcm4che/dcm4chee-arc-light/wiki/New-Archive-Attribute-Coercion---Application-of-multiple-coercions-for-one-use-case-using-multiple-rules)
+- [Archive Attribute Coercion - Legacy](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html)
+- [Archive Attribute Coercion - New](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion2.html)
 - [Archive Compression Rule](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveCompressionRule.html)
 - [[Export Rule]]
 - [Export Priors Rule](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportPriorsRule.html)
@@ -37,7 +37,7 @@ A _condition_ can be specified in one of the following formats such as :
 - **_DICOM_** attribute keyword names or tag numbers can be specified in keys.
 - More than one type of format can be specified by configuring multiple conditions for a given use case.
 
-## Examples :
+## Examples
 
   | Example | Meaning |
   | --- | --- |
