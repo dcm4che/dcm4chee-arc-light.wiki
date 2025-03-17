@@ -202,10 +202,10 @@ See also [Converting old style slapd.conf file to cn=config format](http://www.o
         olcRootDN: cn=admin,dc=nodomain
         olcRootPW
 
-    of object `olcDatabase={1}hdb,cn=config` by specifying the new values in a 
+    of object `olcDatabase={1}mdb,cn=config` by specifying the new values in a 
     LDIF file (e.g. `modify-baseDN.ldif`)
 
-        dn: olcDatabase={1}hdb,cn=config
+        dn: olcDatabase={1}mdb,cn=config
         changetype: modify
         replace: olcSuffix
         olcSuffix: dc=dcm4che,dc=org
