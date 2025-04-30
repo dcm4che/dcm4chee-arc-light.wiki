@@ -229,10 +229,10 @@
         <td colspan="2">Merge</td>
     </tr>
     <tr>
-        <th colspan="4"><a href="https://wiki.ihe.net/index.php/Anatomic_Pathology_Workflow">Pathology</a></th>
+        <th colspan="4"><a href="https://www.ihe.net/uploadedFiles/Documents/PaLM/IHE_PaLM_Suppl_DPIA.pdf">Pathology</a></th>
     </tr>
     <tr>
-        <td><a href="https://wiki.ihe.net/index.php/Anatomic_Pathology_Workflow">Anatomic Pathology Workflow (APW)</a></td>
+        <td><a href="https://www.ihe.net/uploadedFiles/Documents/PaLM/IHE_PaLM_Suppl_DPIA.pdf">Digital Pathology Workflow - Image Acquisition (DPIA)</a></td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"></td>
     </tr>
