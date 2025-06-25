@@ -73,7 +73,7 @@ services:
       placement:
         constraints: [node.hostname == elk-node]
   ldap:
-    image: dcm4che/slapd-dcm4chee:2.6.7-33.1
+    image: dcm4che/slapd-dcm4chee:2.6.8-34.0
     logging:
       driver: gelf
       options:
@@ -186,7 +186,7 @@ services:
       placement:
         constraints: [node.hostname == arc-node]
   db:
-    image: dcm4che/postgres-dcm4chee:17.1-33
+    image: dcm4che/postgres-dcm4chee:17.4-34
     logging:
       driver: gelf
       options:
@@ -210,7 +210,7 @@ services:
       placement:
         constraints: [node.hostname == db-node]
   arc:
-    image: dcm4che/dcm4chee-arc-psql:5.33.1-secure
+    image: dcm4che/dcm4chee-arc-psql:5.34.0-secure
     logging:
       driver: gelf
       options:
