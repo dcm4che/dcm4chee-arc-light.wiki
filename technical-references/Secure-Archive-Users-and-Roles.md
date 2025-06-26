@@ -11,27 +11,32 @@ one or more roles mapped to it.
         <th>Notes</th>
     </tr>
     <tr>
-        <td>user (<a href="https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#auth_user">AUTH_USER</a>)</td>
-        <td>user (<a href="https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#auth_user_role">AUTH_USER_ROLE</a>)</td>
-        <td>Enable access to UI and basic RESTful services in archive with limited functionality</td>
-        <td>Eg. View / Count studies / patients etc. Requires [[UI Permission Configuration]] with assignment of <i>user</i> role</td>
+        <td rowspan="2">user (<a href="https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#regular_user">REGULAR_USER</a>)</td>
+        <td>auth (<a href="https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#auth_user_role">AUTH_USER_ROLE</a>)</td>
+        <td rowspan="1">User role required to access the UI and REST APIs of the Archive</td>
+        <td colspan="2">Mandatory - required for login / access</td>
+    </tr>    
+    <tr>
+        <td>user (<a href="https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#regular_user_role">REGULAR_USER_ROLE</a>)</td>
+        <td rowspan="1">Enables access to non-administrative functions of the UI and RESTful services of the Archive</td>
+        <td colspan="2">Eg. View / Count studies / patients etc. Requires [[UI Permission Configuration]] with assignment of <i>user</i> role</td>
     </tr>
     <tr>
         <td rowspan="2">admin (<a href="https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#admin_user">ADMIN_USER</a>)</td>
-        <td>user (<a href="https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#auth_user_role">AUTH_USER_ROLE</a>)</td>
-        <td rowspan="1">Enable access to UI and basic RESTful services in archive</td>
-        <td colspan="2">Eg. View / Count studies / patients etc. Requires [[UI Permission Configuration]] with assignment of <i>user</i> role</td>
+        <td>auth (<a href="https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#auth_user_role">AUTH_USER_ROLE</a>)</td>
+        <td rowspan="1">User role required to access the UI and REST APIs of the Archive</td>
+        <td colspan="2">Mandatory - required for login / access</td>
     </tr>    
     <tr>
         <td rowspan="1">admin (<a href="https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#admin_user_role">ADMIN_USER_ROLE</a>)</td>
-        <td rowspan="1">Access to extended functionality / RESTful services in archive UI.</td>
+        <td rowspan="1">Enables access to administrative functions of the UI</td>
         <td colspan="2">Eg. Export / Retrieve / Reject studies / series etc. Requires [[UI Permission Configuration]] with assignment of <i>admin</i> role</td>
     </tr>
     <tr>
         <td rowspan="5">root (<a href="https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#super_user">SUPER_USER</a>)</td>
-        <td>user (<a href="https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#auth_user_role">AUTH_USER_ROLE</a>)</td>
-        <td rowspan="1">Enable access to UI and basic RESTful services in archive</td>
-        <td colspan="2">Eg. View / Count studies / patients etc. Requires [[UI Permission Configuration]] with assignment of <i>user</i> role</td>
+        <td>auth (<a href="https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#auth_user_role">AUTH_USER_ROLE</a>)</td>
+        <td rowspan="1">User role required to access the UI and REST APIs of the Archive</td>
+        <td colspan="2">Mandatory - required for login / access</td>
     </tr>    
     <tr>
         <td rowspan="1">root (<a href="https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#super_user_role">SUPER_USER_ROLE</a>)</td>
