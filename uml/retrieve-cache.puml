@@ -1,10 +1,10 @@
 @startuml
 participant "MOVESCU/\nSTORESCP" as QRSCU
-QRSCU -> DCM4CHEE: A-ASSOCIATE-RQ(MOVESCU,QRSCP)
+QRSCU -> DCM4CHEE: A-ASSOCIATE-RQ(MOVESCU,DCM4CHEE)
 QRSCU <-- DCM4CHEE: A-ASSOCIATE-AC
 QRSCU -> DCM4CHEE: C-MOVE-RQ(study-uid,STORESCP)
 alt study with study-uid on DCM4CHEE
-    QRSCU <- DCM4CHEE: A-ASSOCIATE-RQ(QRSCP,STORESCP)
+    QRSCU <- DCM4CHEE: A-ASSOCIATE-RQ(DCM4CHEE,STORESCP)
     QRSCU --> DCM4CHEE: A-ASSOCIATE-AC
     loop for each object of study
         QRSCU <- DCM4CHEE: C-STORE-RQ(object)
@@ -22,7 +22,7 @@ else no study with study-uid on DCM4CHEE
         DCM4CHEE <- QRSCP: C-STORE-RQ(object)
         DCM4CHEE --> QRSCP: C-STORE-RSP
         opt first object of study
-            QRSCU <- DCM4CHEE: A-ASSOCIATE-RQ(QRSCP,STORESCP)
+            QRSCU <- DCM4CHEE: A-ASSOCIATE-RQ(DCM4CHEE,STORESCP)
             QRSCU --> DCM4CHEE: A-ASSOCIATE-AC
         end
         QRSCU <- DCM4CHEE: C-STORE-RQ(object)
