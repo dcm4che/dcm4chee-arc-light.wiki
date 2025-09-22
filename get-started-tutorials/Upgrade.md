@@ -1,6 +1,6 @@
 For older releases go [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-older-releases)
 
-Upgrade DCM4CHEE Archive 5.34.0
+Upgrade DCM4CHEE Archive 5.34.1
 ===============================
 Content
 - [Update Database Schema](#update-database-schema)
@@ -25,7 +25,7 @@ SQL scripts for updating the database schema from previous versions can be found
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
 of the version number (e.g. from 5.33.x to 5.34.y). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
-(e.g. from 5.33.0 to 5.33.1). For upgrading from an older version which second component of the version
+(e.g. from 5.34.0 to 5.34.1). For upgrading from an older version which second component of the version
 number in not the previous number, one has to first update the database schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version. 
@@ -137,28 +137,28 @@ Update LDAP Data
   in `$DCM4CHEE_ARC/ldap` according to one's changes, before applying them, using the LDIF import function of
   Apache Directory Studio LDAP Browser or using LDAP CLI utility `ldapmodify` of OpenLDAP. Version 5.23.0 onwards,
   [individual ldif files are provided for an update of device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-light/issues/2865). 
-  To update from an older version than the most-recent previous version, e.g. from 5.32.0 to 5.34.0, one has to apply the 
+  To update from an older version than the most-recent previous version, e.g. from 5.33.0 to 5.34.1, one has to apply the 
   update scripts for the previous versions, e.g.:
 
         > $ cd $DCM4CHEE_ARC/ldap
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.33.0/update-AS_RECEIVED-5.33.0.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.33.0/update-DCM4CHEE-5.33.0.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.33.0/update-dev-5.33.0.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.33.0/update-IOCM_REGULAR_USE-5.33.0.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.33.0/update-storescp-5.33.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.33.1/update-AS_RECEIVED-5.33.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.33.1/update-DCM4CHEE-5.33.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.33.1/update-dev-5.33.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.33.1/update-IOCM_REGULAR_USE-5.33.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.33.1/update-storescp-5.33.1.ldif
-
-    before one can update the LDAP configuration for the current version by:
-
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.0/update-AS_RECEIVED-5.34.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.0/update-DCM4CHEE-5.34.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.0/update-dev-5.34.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.0/update-IOCM_REGULAR_USE-5.34.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.0/update-storescp-5.34.0.ldif
+
+    before one can update the LDAP configuration for the current version by:
+
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.1/update-AS_RECEIVED-5.34.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.1/update-DCM4CHEE-5.34.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.1/update-dev-5.34.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.1/update-IOCM_REGULAR_USE-5.34.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.1/update-storescp-5.34.1.ldif
         Enter LDAP Password:
         modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
         :
@@ -186,7 +186,7 @@ Update WildFly Deployment
 
         > cd  $WILDFLY_HOME
         > rm -r modules/org/dcm4che
-        > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-dcm4chee-arc-light-5.34.0.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-dcm4chee-arc-light-5.34.1.zip
         
 - Update JClouds libraries as JBoss modules:
 
@@ -208,8 +208,8 @@ Update WildFly Deployment
 
 - Deploy new DCM4CHEE Archive Backend and UI using JBoss CLI, e.g.:
 
-        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.34.0-psql.ear
-        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.34.0.war
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.34.1-psql.ear
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.34.1.war
 
 - If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](Upgrade-Secured#wildfly-configuration)
 
