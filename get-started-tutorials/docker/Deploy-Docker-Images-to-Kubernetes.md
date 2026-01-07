@@ -465,7 +465,7 @@ spec:
         kubernetes.io/hostname: <db-node>
       containers:
         - name: ldap
-          image: dcm4che/slapd-dcm4chee:2.6.8-34.1
+          image: dcm4che/slapd-dcm4chee:2.6.10-34.2
           env:
             - name: LDAP_URLS
               value: ldap:/// ldaps:///
@@ -1031,7 +1031,7 @@ spec:
         kubernetes.io/hostname: <arc-node>
       containers:
         - name: arc
-          image: dcm4che/dcm4chee-arc-psql:5.34.1-secure
+          image: dcm4che/dcm4chee-arc-psql:5.34.2-secure
           env:
             - name: HTTP_PORT
               value: "8080"
@@ -1222,12 +1222,12 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     elasticsearch       1/1     1            1           133m    elasticsearch       elasticsearch:8.15.1                      app=elasticsearch
     logstash            1/1     1            1           130m    logstash            dcm4che/logstash-dcm4chee:8.15.1-18       app=logstash
     kibana              1/1     1            1           129m    kibana              kibana:8.15.1                             app=kibana
-    ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.8-34.1         app=ldap
+    ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.10-34.2         app=ldap
     db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:17.4-34         app=db
     keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:26.0.6                   app=keycloak
     mariadb             1/1     1            1           54m     mariadb             mariadb:10.7.3                            app=mariadb
     kibana-oauth2proxy  1/1     1            1           9m56s   kibana-oauth2proxy  dcm4che/oauth2-proxy:7.7.1                app=kibana-oauth2proxy
-    arc                 1/1     1            1           6m25s   arc                 dcm4che/dcm4chee-arc-psql:5.34.1-secure   app=arc
+    arc                 1/1     1            1           6m25s   arc                 dcm4che/dcm4chee-arc-psql:5.34.2-secure   app=arc
     ```
 
 - List all deployed Pods
