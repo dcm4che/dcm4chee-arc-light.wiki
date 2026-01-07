@@ -19,7 +19,7 @@ spec:
         kubernetes.io/hostname: gunter-nb
       containers:
         - name: arc
-          image: dcm4che/dcm4chee-arc-psql:5.34.1-secure
+          image: dcm4che/dcm4chee-arc-psql:5.34.2-secure
           env:
             - name: HTTP_PORT
               value: "8080"

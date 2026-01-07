@@ -11,7 +11,7 @@
     <tr>
         <td>dcm4che.org</td>
         <td>dcm4chee-arc-light</td>
-        <td>V5.34.1</td>
+        <td>V5.34.2</td>
         <td>Jun 2025</td>
     </tr>
     <tr>
