@@ -1,3 +1,5 @@
+- [5.34.1](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade/121a6a72ef0a44bbf03a899c9920576e2bcf42eb)
+- [5.34.0](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade/aebea069887132a3bf23eb4e8c0e3f23b70c5ae6)
 - [5.33.1](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade/44006db19569f948868a39c3d4a7e5a49ea483c9)
 - [5.33.0](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade/fd8aa6760aadbac6206415365db7b2deb4fab016)
 - [5.32.0](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade/996e743d364c3877f2e64dee9a9916e81fae4c81)

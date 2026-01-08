@@ -151,6 +151,7 @@ Update LDAP Data
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.0/update-dev-5.34.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.0/update-IOCM_REGULAR_USE-5.34.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.0/update-storescp-5.34.0.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.34.1/update-dev-5.34.1.ldif
 
     before one can update the LDAP configuration for the current version by:
 
