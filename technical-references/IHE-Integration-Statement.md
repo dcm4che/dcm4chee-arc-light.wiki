@@ -264,7 +264,7 @@
         <td colspan="2"></td>
     </tr>
     <tr>
-        <td><a href="https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol1.pdf#page=24">Cross-Enterprise Document Sharing for Imaging (XDS-I.b)</a></td>
+        <td><a href="https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol1.pdf#page=25">Cross-Enterprise Document Sharing for Imaging (XDS-I.b)</a></td>
         <td>Imaging Document Source</td>
         <td colspan="2"></td>
     </tr>
