@@ -229,6 +229,20 @@
         <td colspan="2">Merge</td>
     </tr>
     <tr>
+        <td rowspan="4"><a href="https://profiles.ihe.net/ITI/TF/Volume2/ITI-31.html">Patient Encounter Management ITI-31</a></td>
+        <td rowspan="4">Patient Encounter Consumer</td>
+        <td colspan="2">Basic Subset</td>
+    </tr>
+    <tr>
+        <td colspan="2">Inpatient/Outpatient Encounter Management Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Temporary Patient Transfers Tracking Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Maintain Demographics Option</td>
+    </tr>
+    <tr>
         <th colspan="4"><a href="https://www.ihe.net/uploadedFiles/Documents/PaLM/IHE_PaLM_Suppl_DPIA.pdf">Pathology</a></th>
     </tr>
     <tr>
