@@ -44,7 +44,7 @@ Requirements
 
 Download and extract binary distribution package
 ------------------------------------------------
-DCM4CHEE Archive 5.x binary distributions for different databases can be obtained from [Sourceforge](https://tracker.iplocation.net/ivxb/).
+DCM4CHEE Archive 5.x binary distributions for different databases can be obtained from [Sourceforge](https://sourceforge.net/projects/dcm4che/files/dcm4chee-arc-light5/).
 Extract (unzip) release package version as required.
 
 Secured versions are provided for PostgreSQL, MySQL, SQLServer and Oracle.
