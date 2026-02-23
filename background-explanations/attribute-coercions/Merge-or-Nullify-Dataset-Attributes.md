@@ -58,24 +58,7 @@ fields
 See
 - [Important Notes](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Archive-Coercions-Basic-Overview#important-notes)
 
-## Merge Attributes Formatting Options
-
-- Applicable format _{attributeID}={value}_ wherein specified _{attributeID}_ can be a _Keyword_ or _Tag_ number, some examples :
-    - `PatientID=JMS{PatientID}`
-    - `PatientID={PatientID,slice,3}`
-    - `IssuerOfPatientID={00100010,hash}-{00100030}`
-- _{attributeID}_ inside _{value}_ will be replaced by the value of that attribute in the original dataset.
-- To nullify an attribute **value**, just specify attribute without any value _{attributeID}=_, for example :
-    - `AccessionNumber=`
-    - similar to [Legacy archive attribute coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html)'s - [Nullify Attribute Tag(s)](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#dcmnullifytag)
-- To remove the attribute from the dataset, specify the attribute name/tag followed by `!` - example:
-    - `AccessionNumber!`
-
-
-Formatting options available to merge DICOM dataset attributes are :
-
-| Attributes format | Meaning | Example |
-| --- | --- | --- |
-| `slice` | Slice attribute value from a certain index / position <br>(optionally upto an end index / position) | `PatientID={PatientID,slice,3}` <br>`PatientID={PatientID,slice,3[,7]}` |
-| `hash` | Hash the value of specified attribute | `IssuerOfPatientID={00100010,hash}-{00100030}` <br>`AccessionNumber=ACC-{StudyInstanceUID,hash}` |
-| `upper` | Convert specified attribute's value to upper case | `AccessionNumber={AccessionNumber,upper}` |
+See [[DICOM Attribute Coercion Parameters]] for : 
+- Merge Attributes Options 
+- Available Formatting Options
+- Examples
