@@ -40,7 +40,7 @@ Configurations you can do on [Device Extension](https://dcm4chee-arc-cs.readthed
 
 Configurations you can do on an [Archive Device Extension](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html) level
 
-- [[Attribute Coercion]]
+- [[Attribute Coercion]] 
 - [[Export Rule]]
 - [[PDQ Service]]
 - [[Query Retrieve View]]
@@ -75,3 +75,4 @@ Configurations you can do on an [Archive Device Extension](https://dcm4chee-arc-
 - [[Attribute Update Policy]]
 - [[Conditions]]
 - [[HL7 Referred Merged Patient Policy]]
+- [[DICOM Attribute Coercion Parameters]]
