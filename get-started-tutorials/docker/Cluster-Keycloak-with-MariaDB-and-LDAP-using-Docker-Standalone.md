@@ -30,7 +30,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host1-ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.10-34.2
+        image: dcm4che/slapd-dcm4chee:2.6.10-34.3
         logging:
           driver: json-file
           options:
@@ -115,7 +115,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.34.2-secure
+        image: dcm4che/dcm4chee-arc-psql:5.34.3-secure
         logging:
           driver: json-file
           options:
@@ -153,7 +153,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host2-ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.10-34.2
+        image: dcm4che/slapd-dcm4chee:2.6.10-34.3
         logging:
           driver: json-file
           options:
@@ -233,7 +233,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.34.2-secure
+        image: dcm4che/dcm4chee-arc-psql:5.34.3-secure
         ports:
           - "8080:8080"
           - "8443:8443"

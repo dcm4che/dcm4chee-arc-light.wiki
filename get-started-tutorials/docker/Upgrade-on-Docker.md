@@ -82,7 +82,7 @@ $ docker run --rm \
    -v /tmp/backup:/backup \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.6.10-34.2
+   dcm4che/slapd-dcm4chee:2.6.10-34.3
 66f1909b.00a06d65 0x7a04e861eb28 @(#) $OpenLDAP: slapd 2.6.8 (Sep 25 2024 06:46:47) $
 	openldap
 66f1909b.01f40f80 0x7a04e861eb28 slapd starting
@@ -109,7 +109,7 @@ $ docker run --network=dcm4chee_default --name ldap \
            -e ARCHIVE_HOST=<archive-host> \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.6.10-34.2
+           -d dcm4che/slapd-dcm4chee:2.6.10-34.3
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
@@ -132,24 +132,24 @@ modifying entry "cn={7}dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive Devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.33.1 to 5.34.2,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.34.0 to 5.34.2,
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec slapd-container-name update-data 5.34.0
 $ docker exec slapd-container-name update-data 5.34.1
+$ docker exec slapd-container-name update-data 5.34.2
 ```
 before one can update the LDAP configuration to the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.34.2
+$ docker exec slapd-container-name update-data 5.34.3
 adding entry "cn=dicom-tls,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
 
 If you have added additional Network Application Entities to the Archive Device, you have to additionally apply
 ```
-$ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.34.0
 $ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.34.1
 $ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.34.2
+$ docker exec -e ARCHIVE_AET=<additional-archive-aet> slapd-container-name update-comp DCM4CHEE 5.34.3
 ```
 for each added Network Application Entity of the Archive Device.
 
@@ -165,7 +165,7 @@ $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e AE_TITLE_IOCM_EXPIRED=<iocm-expired-aet-of-additional-archive> \
               -e AE_TITLE_AS_RECEIVED=<as-received-aet-of-additional-archive> \
               -e AE_TITLE_WORKLIST=<worklist-aet-of-additional-archive> \
-              slapd-container-name update-data 5.34.2
+              slapd-container-name update-data 5.34.3
 $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e ARCHIVE_AET=<aet-of-additional-archive> \
               -e ARCHIVE_HOST=<host-of-additional-archive> \
@@ -176,7 +176,7 @@ $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e AE_TITLE_IOCM_EXPIRED=<iocm-expired-aet-of-additional-archive> \
               -e AE_TITLE_AS_RECEIVED=<as-received-aet-of-additional-archive> \
               -e AE_TITLE_WORKLIST=<worklist-aet-of-additional-archive> \
-              slapd-container-name update-data 5.34.2
+              slapd-container-name update-data 5.34.3
 $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e ARCHIVE_AET=<aet-of-additional-archive> \
               -e ARCHIVE_HOST=<host-of-additional-archive> \
@@ -187,7 +187,7 @@ $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e AE_TITLE_IOCM_EXPIRED=<iocm-expired-aet-of-additional-archive> \
               -e AE_TITLE_AS_RECEIVED=<as-received-aet-of-additional-archive> \
               -e AE_TITLE_WORKLIST=<worklist-aet-of-additional-archive> \
-              slapd-container-name update-data 5.34.2
+              slapd-container-name update-data 5.34.3
 ```
 for each added Archive Device.
 
@@ -195,13 +195,13 @@ And if you have added additional Network Application Entities to the additional 
 ```
 $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e ARCHIVE_AET=<additional-aet-of-additional-archive> \
-              slapd-container-name update-comp DCM4CHEE 5.34.2
+              slapd-container-name update-comp DCM4CHEE 5.34.3
 $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e ARCHIVE_AET=<additional-aet-of-additional-archive> \
-              slapd-container-name update-comp DCM4CHEE 5.34.2
+              slapd-container-name update-comp DCM4CHEE 5.34.3
 $ docker exec -e ARCHIVE_DEVICE_NAME=<additional-archive-device-name> \
               -e ARCHIVE_AET=<additional-aet-of-additional-archive> \
-              slapd-container-name update-comp DCM4CHEE 5.34.2
+              slapd-container-name update-comp DCM4CHEE 5.34.3
 ```
 for each added Network Application Entity of the additional Archive Device.
 
@@ -370,7 +370,7 @@ Creating dcm4cheearc_db_1   ... done
 ```
 
 ## Update PostgreSQL
-Generally not needed for upgrading from a version which differs only in the third component of the version number (e.g. from 5.34.1 to 5.34.2).
+Generally not needed for upgrading from a version which differs only in the third component of the version number (e.g. from 5.34.2 to 5.34.3).
 The only exception is for upgrading 5.31.0 to 5.31.1, for which you should [create a missing index](https://github.com/dcm4che/dcm4chee-arc-light/issues/4203) by
 ```
 $ docker exec postgres-container-name update-schema 5.31.1
@@ -452,7 +452,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.34.2
+           -d dcm4che/dcm4chee-arc-psql:5.34.3
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
