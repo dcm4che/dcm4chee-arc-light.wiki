@@ -95,7 +95,7 @@ $ docker run --network=default --name ldap \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.6.10-34.3
+           -d dcm4che/slapd-dcm4chee:2.6.13-35.0
            
 $ docker run --network=default --name keycloak \
            -p 8880:8880 \
@@ -125,7 +125,7 @@ and environment variables accordingly,
 version: "3"
 services:
   ldap:
-    image: dcm4che/slapd-dcm4chee:2.6.10-34.3
+    image: dcm4che/slapd-dcm4chee:2.6.13-35.0
     logging:
       driver: json-file
       options:
