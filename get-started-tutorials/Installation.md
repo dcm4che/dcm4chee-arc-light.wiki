@@ -1,6 +1,6 @@
 For older releases go [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-older-releases)
 
-Install DCM4CHEE Archive 5.35.0
+Install DCM4CHEE Archive 5.35.1
 ===============================
 Content
 - [Requirements](#requirements)
@@ -625,19 +625,19 @@ Setup WildFly
 
 16. Deploy DCM4CHEE Archive Backend 5.x and DCM4CHEE Archive UI 5.x using JBoss CLI, e.g.:
 
-        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.35.0-psql.ear
-        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.35.0.war
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.35.1-psql.ear
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.35.1.war
 
     Verify that DCM4CHEE Archive Backend and UI was deployed and started successfully, e.g.:
 
         12:38:53,901 INFO  [org.jboss.as.repository] (management-handler-thread - 2) WFLYDR0001: Content added at location /home/work/archive/wildfly-ee-10-41.0.0.Final/standalone/data/content/d9/819da6d542334b7b03425d314c097aaffb02ea/content
-        12:38:53,914 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-6) WFLYSRV0027: Starting deployment of "dcm4chee-arc-ear-5.35.0-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.35.0-psql.ear")
+        12:38:53,914 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-6) WFLYSRV0027: Starting deployment of "dcm4chee-arc-ear-5.35.1-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.35.1-psql.ear")
         :
-        12:38:59,806 INFO  [org.jboss.as.jpa] (ServerService Thread Pool -- 84) WFLYJPA0010: Starting Persistence Unit (phase 2 of 2) Service 'dcm4chee-arc-ear-5.35.0-psql.ear#dcm4chee-arc'
+        12:38:59,806 INFO  [org.jboss.as.jpa] (ServerService Thread Pool -- 84) WFLYJPA0010: Starting Persistence Unit (phase 2 of 2) Service 'dcm4chee-arc-ear-5.35.1-psql.ear#dcm4chee-arc'
         12:39:00,324 INFO  [org.apache.cxf.wsdl.service.factory.ReflectionServiceFactoryBean] (MSC service thread 1-3) Creating Service {urn:ihe:rad:xdsi-b:2009}ImagingDocumentSource from WSDL: /wsdl/XDS-I.b_ImagingDocumentSource.wsdl
         12:39:01,094 INFO  [org.apache.cxf.endpoint.ServerImpl] (MSC service thread 1-3) Setting the server's publish address to be http://localhost:8080/dcm4chee-arc/xdsi/ImagingDocumentSource
-        12:39:01,187 INFO  [org.jboss.ws.cxf.deployment] (MSC service thread 1-3) JBWS024074: WSDL published to: file:/home/work/archive/wildfly-ee-10-41.0.0.Final/standalone/data/wsdl/dcm4chee-arc-ear-5.35.0-psql.ear/dcm4chee-arc-retrieve-xdsi-5.35.0.war/wsdl/XDS-I.b_ImagingDocumentSource.wsdl
-        12:39:01,356 INFO  [org.jboss.as.webservices] (MSC service thread 1-2) WFLYWS0003: Starting service jboss.ws.endpoint."dcm4chee-arc-ear-5.35.0-psql.ear"."dcm4chee-arc-retrieve-xdsi-5.35.0.war"."org.dcm4chee.arc.retrieve.xdsi.ImageDocumentSource"
+        12:39:01,187 INFO  [org.jboss.ws.cxf.deployment] (MSC service thread 1-3) JBWS024074: WSDL published to: file:/home/work/archive/wildfly-ee-10-41.0.0.Final/standalone/data/wsdl/dcm4chee-arc-ear-5.35.1-psql.ear/dcm4chee-arc-retrieve-xdsi-5.35.1.war/wsdl/XDS-I.b_ImagingDocumentSource.wsdl
+        12:39:01,356 INFO  [org.jboss.as.webservices] (MSC service thread 1-2) WFLYWS0003: Starting service jboss.ws.endpoint."dcm4chee-arc-ear-5.35.1-psql.ear"."dcm4chee-arc-retrieve-xdsi-5.35.1.war"."org.dcm4chee.arc.retrieve.xdsi.ImageDocumentSource"
         12:39:05,800 INFO  [io.undertow.websockets.jsr] (ServerService Thread Pool -- 102) UT026003: Adding annotated server endpoint class org.dcm4chee.arc.ups.rs.EventReportSender for path /aets/{AETitle}/ws/subscribers/{SubscriberAET}
         12:39:05,861 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 102) WFLYUT0021: Registered web context: '/dcm4chee-arc' for server 'default-server'
         12:39:05,861 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 108) WFLYUT0021: Registered web context: '/dcm4chee-arc/xdsi' for server 'default-server'
@@ -649,23 +649,23 @@ Setup WildFly
         12:39:06,968 INFO  [org.dcm4che3.net.Connection] (ServerService Thread Pool -- 97) No TCP Protocol Handler for protocol HTTP
         12:39:06,968 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Start TCP Listener on /0.0.0.0:12575
         12:39:06,968 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Start TCP Listener on /0.0.0.0:2762
-        12:39:07,293 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.35.0-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.35.0-psql.ear")
+        12:39:07,293 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.35.1-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.35.1-psql.ear")
         .........
         .........
         .........
         12:41:25,308 INFO  [org.jboss.as.repository] (management-handler-thread - 2) WFLYDR0001: Content added at location /home/work/archive/wildfly-ee-10-41.0.0.Final/standalone/data/content/73/ceac48dc8573d6d322d53e555c74d49692cbe1/content
-        12:41:25,315 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-6) WFLYSRV0027: Starting deployment of "dcm4chee-arc-ui2-5.35.0.war" (runtime-name: "dcm4chee-arc-ui2-5.35.0.war")
-        12:41:26,038 WARN  [org.jboss.as.dependency.private] (MSC service thread 1-3) WFLYSRV0018: Deployment "deployment.dcm4chee-arc-ui2-5.35.0.war" is using a private module ("org.wildfly.security.elytron-http-oidc") which may be changed or removed in future versions without notice.
-        12:41:26,044 INFO  [org.jboss.weld.deployer] (MSC service thread 1-6) WFLYWELD0003: Processing weld deployment dcm4chee-arc-ui2-5.35.0.war
+        12:41:25,315 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-6) WFLYSRV0027: Starting deployment of "dcm4chee-arc-ui2-5.35.1.war" (runtime-name: "dcm4chee-arc-ui2-5.35.1.war")
+        12:41:26,038 WARN  [org.jboss.as.dependency.private] (MSC service thread 1-3) WFLYSRV0018: Deployment "deployment.dcm4chee-arc-ui2-5.35.1.war" is using a private module ("org.wildfly.security.elytron-http-oidc") which may be changed or removed in future versions without notice.
+        12:41:26,044 INFO  [org.jboss.weld.deployer] (MSC service thread 1-6) WFLYWELD0003: Processing weld deployment dcm4chee-arc-ui2-5.35.1.war
         12:41:26,354 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 118) WFLYUT0021: Registered web context: '/dcm4chee-arc/ui2' for server 'default-server'
-        12:41:26,380 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0010: Deployed "dcm4chee-arc-ui2-5.35.0.war" (runtime-name : "dcm4chee-arc-ui2-5.35.0.war")
+        12:41:26,380 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0010: Deployed "dcm4chee-arc-ui2-5.35.1.war" (runtime-name : "dcm4chee-arc-ui2-5.35.1.war")
 
     Verify that the archive web UI is accessible at `http://localhost:8080/dcm4chee-arc/ui2`.
 
     Undeploy DCM4CHEE Archive Backend and UI at any time using JBoss CLI, e.g.:
 
-        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.35.0-psql.ear
-        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ui2-5.35.0.war
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.35.1-psql.ear
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ui2-5.35.1.war
 
         12:43:39,031 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 119) WFLYUT0022: Unregistered web context: '/dcm4chee-arc/xdsi' from server 'default-server'
         12:43:39,031 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 133) WFLYUT0022: Unregistered web context: '/dcm4chee-proxy' from server 'default-server'
@@ -675,26 +675,26 @@ Setup WildFly
         12:43:39,034 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Stop TCP Listener on /0.0.0.0:12575
         12:43:39,034 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Stop TCP Listener on /0.0.0.0:2762
         12:43:39,036 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 139) WFLYUT0022: Unregistered web context: '/dcm4chee-arc' from server 'default-server'
-        12:43:39,040 INFO  [org.jboss.as.webservices] (MSC service thread 1-3) WFLYWS0004: Stopping service jboss.ws.endpoint."dcm4chee-arc-ear-5.35.0-psql.ear"."dcm4chee-arc-retrieve-xdsi-5.35.0.war"."org.dcm4chee.arc.retrieve.xdsi.ImageDocumentSource"
+        12:43:39,040 INFO  [org.jboss.as.webservices] (MSC service thread 1-3) WFLYWS0004: Stopping service jboss.ws.endpoint."dcm4chee-arc-ear-5.35.1-psql.ear"."dcm4chee-arc-retrieve-xdsi-5.35.1.war"."org.dcm4chee.arc.retrieve.xdsi.ImageDocumentSource"
         .........
         .........
-        12:43:39,126 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-8) WFLYSRV0208: Stopped subdeployment (runtime-name: dcm4chee-arc-qmgt-5.35.0.jar) in 117ms
-        12:43:39,127 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-6) WFLYSRV0208: Stopped subdeployment (runtime-name: dcm4chee-arc-procedure-5.35.0.jar) in 118ms
-        12:43:39,126 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-9) WFLYSRV0208: Stopped subdeployment (runtime-name: dcm4chee-arc-retrieve-xdsi-5.35.0.war) in 118ms
-        12:43:39,127 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-8) WFLYSRV0208: Stopped subdeployment (runtime-name: dcm4chee-arc-keyvalue-5.35.0.jar) in 119ms
+        12:43:39,126 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-8) WFLYSRV0208: Stopped subdeployment (runtime-name: dcm4chee-arc-qmgt-5.35.1.jar) in 117ms
+        12:43:39,127 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-6) WFLYSRV0208: Stopped subdeployment (runtime-name: dcm4chee-arc-procedure-5.35.1.jar) in 118ms
+        12:43:39,126 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-9) WFLYSRV0208: Stopped subdeployment (runtime-name: dcm4chee-arc-retrieve-xdsi-5.35.1.war) in 118ms
+        12:43:39,127 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-8) WFLYSRV0208: Stopped subdeployment (runtime-name: dcm4chee-arc-keyvalue-5.35.1.jar) in 119ms
         .........
         .........
         .........
-        12:43:39,144 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-2) WFLYSRV0028: Stopped deployment dcm4chee-arc-ear-5.35.0-psql.ear (runtime-name: dcm4chee-arc-ear-5.35.0-psql.ear) in 135ms
+        12:43:39,144 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-2) WFLYSRV0028: Stopped deployment dcm4chee-arc-ear-5.35.1-psql.ear (runtime-name: dcm4chee-arc-ear-5.35.1-psql.ear) in 135ms
         12:43:39,165 INFO  [org.jboss.as.repository] (management-handler-thread - 2) WFLYDR0002: Content removed from location /home/work/archive/wildfly-ee-10-41.0.0.Final/standalone/data/content/d9/819da6d542334b7b03425d314c097aaffb02ea/content
-        12:43:39,165 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.35.0-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.35.0-psql.ear")
+        12:43:39,165 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.35.1-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.35.1-psql.ear")
         .........
         .........
         .........
         12:47:28,648 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 120) WFLYUT0022: Unregistered web context: '/dcm4chee-arc/ui2' from server 'default-server'
-        12:47:28,755 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-3) WFLYSRV0028: Stopped deployment dcm4chee-arc-ui2-5.35.0.war (runtime-name: dcm4chee-arc-ui2-5.35.0.war) in 110ms
+        12:47:28,755 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-3) WFLYSRV0028: Stopped deployment dcm4chee-arc-ui2-5.35.1.war (runtime-name: dcm4chee-arc-ui2-5.35.1.war) in 110ms
         12:47:28,771 INFO  [org.jboss.as.repository] (management-handler-thread - 2) WFLYDR0002: Content removed from location /home/work/archive/wildfly-ee-10-41.0.0.Final/standalone/data/content/73/ceac48dc8573d6d322d53e555c74d49692cbe1/content
-        12:47:28,771 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0009: Undeployed "dcm4chee-arc-ui2-5.35.0.war" (runtime-name: "dcm4chee-arc-ui2-5.35.0.war")
+        12:47:28,771 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0009: Undeployed "dcm4chee-arc-ui2-5.35.1.war" (runtime-name: "dcm4chee-arc-ui2-5.35.1.war")
 
 
 17. Archive server log may contain several occurrences INFO messages from underlying Wildfly cached connection manager
